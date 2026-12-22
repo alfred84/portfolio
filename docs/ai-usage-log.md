@@ -36,3 +36,30 @@ and CI.
 that commitlint later enforced.
 
 **Author review:** `TODO(me)`
+
+## 2026-12-22: Phase 1, specs, rules and skills
+
+**Asked:** write the specifications, architecture decision, plan, tasks, agent
+guide, rules and skills, then stop for review.
+
+**Produced:** the commits on `docs/sdd-setup`. All specs have the status `Draft`.
+
+**Decided by the author:** nothing yet. The specs are waiting for review.
+
+**Proposed by the assistant, not in the brief:**
+
+- Client and product names stay out of the repository until their disclosure is
+  confirmed. All seed projects start as `anonymized`.
+- A Content Security Policy without nonces, so that pages can stay static.
+- Security headers and performance budgets move forward to Phase 2.
+- Palette, form limits, time check and JavaScript budget values.
+
+**Corrected by the assistant during the work:**
+
+- Some commits failed on a temporary Git index error, and filtered output hid
+  it. One spec commit then included the files of another. It was split on the
+  local, unpushed branch, and the commit rule now requires checking each result.
+- A script compared requirement IDs with the task list and found seven without a
+  task. They were added.
+
+**Author review:** `TODO(me)`

@@ -16,7 +16,7 @@ table of its spec.
 - [x] T-101 Core specs and ADR 001
 - [x] T-102 Feature specs
 - [x] T-103 Plan and tasks
-- [ ] T-104 `AGENTS.md`, rules and skills
+- [x] T-104 `AGENTS.md`, rules and skills
 - [ ] T-105 Author review of all specs
 
 ## Phase 2: foundation
