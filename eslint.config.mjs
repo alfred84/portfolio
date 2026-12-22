@@ -1,6 +1,8 @@
+import vitest from '@vitest/eslint-plugin';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import prettier from 'eslint-config-prettier/flat';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
+import testingLibrary from 'eslint-plugin-testing-library';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
@@ -28,6 +30,12 @@ export default defineConfig([
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
     },
+  },
+
+  {
+    name: 'portfolio/unit-tests',
+    files: ['src/**/*.test.{ts,tsx}'],
+    extends: [vitest.configs.recommended, testingLibrary.configs['flat/react']],
   },
 
   // Must stay last: turns off rules that conflict with Prettier.
