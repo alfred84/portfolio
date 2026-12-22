@@ -1,0 +1,19 @@
+---
+description: Commit, branch and history rules
+alwaysApply: true
+---
+
+# Git Conventions
+
+- Conventional Commits: `type(scope): subject`. Imperative, lower case, no final
+  period, header up to 72 characters. Scope in kebab-case.
+- One logical change per commit. Never mix a refactor with a behavior change.
+- The body explains why when the reason is not obvious. Lines up to 100
+  characters.
+- Every AI-assisted commit ends with exactly this trailer:
+  `Co-authored-by: Cursor <cursoragent@cursor.com>`
+- Stage files by name and review `git diff --staged`. No `git add .`.
+- After each commit, check its exit code and `git status` before the next one.
+- Branches: `feat/<name>`, `fix/<name>`, `docs/<name>`, `chore/<name>`.
+- Never use `--no-verify`, force-push or rewrite published history.
+- Never push. Give the author the exact command.

@@ -1,0 +1,26 @@
+---
+description: Red, green, refactor cycle and its commits
+globs: src/**/*.ts,src/**/*.tsx,e2e/**/*.ts
+alwaysApply: false
+---
+
+# TDD Workflow
+
+1. **Red.** Write tests from the acceptance criteria. Add a typed stub that
+   throws `not implemented`. Run the tests and confirm that each new test fails
+   on its assertion, not on an import or type error. Commit `test(scope)`.
+2. **Green.** Write the minimum that passes. Commit `feat(scope)`.
+3. **Refactor.** Improve structure without touching tests. Commit
+   `refactor(scope)`.
+
+A new test that passes against the stub proves nothing. Make it stricter before
+committing.
+
+```ts
+// Red commit: typed, lints, fails on behavior
+export function listProjects(_projects: readonly Project[]): Project[] {
+  throw new Error('not implemented');
+}
+```
+
+Bug fixes start with a test that reproduces the bug.

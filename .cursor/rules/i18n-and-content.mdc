@@ -1,0 +1,19 @@
+---
+description: Content integrity, translations and message handling
+globs: content/**/*,messages/**/*.json,src/**/*.tsx
+alwaysApply: false
+---
+
+# Internationalization and Content
+
+- Facts about the author live in `content/`. Interface text lives in `messages/`.
+  Components contain neither.
+- Every key, content file and slug exists in both locales.
+- A missing fact is `TODO(me)`, followed by what is needed:
+  `TODO(me): measured result of the migration`.
+- Drafted Spanish carries `needsReview: true`. Only the author removes it.
+- Never invent or estimate metrics, dates, employers or testimonials.
+- New projects start as `anonymized` until the author says otherwise.
+- Use full sentences with placeholders in messages. Do not join fragments,
+  because word order differs between languages.
+- Links between pages use the locale-aware `Link`.

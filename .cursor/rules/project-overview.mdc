@@ -1,0 +1,23 @@
+---
+description: Project purpose, sources of truth and hard limits
+alwaysApply: true
+---
+
+# Project Overview
+
+Bilingual portfolio site for a senior software engineer. The repository itself is
+part of the portfolio, so code, tests and history are read by reviewers.
+
+## Sources of truth, in order
+
+1. `specs/constitution.md`
+2. `specs/architecture.md` and `specs/design-system.md`
+3. `specs/features/*.md`
+4. `AGENTS.md` for commands and the definition of done
+
+## Hard limits
+
+- Never invent facts about the author, clients or results. Write `TODO(me)`.
+- Do not write client or product names unless content marks them `public`.
+- Do not push or create remotes. Give the author the exact command.
+- Work beyond the current task goes to the README roadmap, not into the code.

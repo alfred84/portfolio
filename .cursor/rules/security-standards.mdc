@@ -1,0 +1,21 @@
+---
+description: Input handling, secrets, headers and dependencies
+globs: src/**/*.ts,src/**/*.tsx,next.config.ts,.github/**/*.yml,.env.example
+alwaysApply: false
+---
+
+# Security Standards
+
+- Validate every input on the server with its Zod schema, also when the client
+  already did.
+- Read environment variables only through `src/shared/config`. Secrets go in the
+  `server-only` module and in `.env.example` without a value.
+- Logs contain a request id and a result code. Never names, emails, messages, IPs
+  or tokens.
+- Users see generic errors. Details stay on the server.
+- No `dangerouslySetInnerHTML`, except the escaped JSON-LD component.
+- A new external origin needs a CSP change and a spec change.
+- Pin GitHub Actions to a commit hash with the version in a comment. Give each job
+  the least permissions.
+- Before adding a dependency, check maintenance, size, peer ranges and
+  `npm audit`.
