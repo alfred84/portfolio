@@ -1,0 +1,69 @@
+# Design System
+
+Status: Draft
+
+Restrained and professional: neutral base, one accent, generous spacing, clear
+hierarchy. Tokens live in `@theme` in `src/app/globals.css`.
+
+## Color tokens
+
+Ratios are WCAG contrast against `bg` / `surface`.
+
+| Token        | Light                   | Dark                    | Use                          |
+| ------------ | ----------------------- | ----------------------- | ---------------------------- |
+| `bg`         | `#ffffff`               | `#0b1120`               | Page                         |
+| `surface`    | `#f8fafc`               | `#131c2e`               | Cards, code                  |
+| `text`       | `#0f172a` (17.85/17.06) | `#e6edf6` (15.97/14.44) | Body, headings               |
+| `text-muted` | `#475569` (7.58/7.24)   | `#a3b1c6` (8.66/7.83)   | Secondary text               |
+| `control`    | `#64748b` (4.76/4.55)   | `#7486a3` (5.09/4.61)   | Input and button borders     |
+| `border`     | `#e2e8f0`               | `#25324a`               | Decorative separators only   |
+| `accent`     | `#0f766e` (5.47/5.23)   | `#5eead4` (12.73/11.51) | Links, primary button, focus |
+| `on-accent`  | `#ffffff` (5.47)        | `#0b1120` (12.73)       | Text on `accent`             |
+| `danger`     | `#b91c1c` (6.47/6.18)   | `#fca5a5` (9.92/8.97)   | Errors                       |
+
+## Type, spacing and shape
+
+- Inter variable for text and JetBrains Mono for code, through `next/font`.
+- Fluid sizes with `clamp`: `display` 2.25 to 3.75rem, `h2` 1.75 to 2.5rem, `h3`
+  1.25 to 1.5rem, `body` 1 to 1.125rem, `small` 0.875rem.
+- Long text is at most 70 characters wide. Page content is at most 72rem wide.
+- Spacing uses the Tailwind scale. Section padding is fluid, 4 to 7rem.
+- Radius: `sm` 0.375rem, `md` 0.75rem. Shadows: one resting, one raised.
+
+## Primitives (`src/shared/ui`)
+
+`Container`, `Section`, `Heading`, `Button`, `Link`, `Card`, `Badge`, `Icon`,
+`Prose`, `Skeleton`, `Placeholder`.
+
+## Rules
+
+| ID      | Rule                                                                                              |
+| ------- | ------------------------------------------------------------------------------------------------- |
+| `DS-01` | Text pairs reach 4.5:1. Control borders and focus indicators reach 3:1. Both themes.              |
+| `DS-02` | Components use tokens. No raw color values outside `globals.css`.                                 |
+| `DS-03` | `Heading` separates level from visual size, so heading order stays correct.                       |
+| `DS-04` | `Link` handles internal, external and download links, including `rel="noopener noreferrer"`.      |
+| `DS-05` | Interactive targets are at least 24 by 24 CSS px; primary controls are at least 44 px high.       |
+| `DS-06` | Focus is a 2 px outline with a 2 px offset in `accent`. It is never removed.                      |
+| `DS-07` | `Icon` is decorative (`aria-hidden`) unless it gets a label.                                      |
+| `DS-08` | `Placeholder` is a neutral labeled frame that reserves its aspect ratio.                          |
+| `DS-09` | Theme follows the system by default. A manual choice persists and causes no flash.                |
+| `DS-10` | Motion uses only `opacity` and `transform`, lasts at most 300 ms, and stops under reduced motion. |
+| `DS-11` | Content is visible without JavaScript. Server HTML never starts hidden for an entrance animation. |
+
+`DS-11` exists because animation libraries can render `opacity: 0` on the
+server, which hides content until hydration and delays LCP. The largest element
+of a page is never animated.
+
+## Traceability
+
+| Requirement                        | Test                                 | Status  |
+| ---------------------------------- | ------------------------------------ | ------- |
+| `DS-01`                            | `src/shared/ui/tokens.test.ts`, axe  | Planned |
+| `DS-02`                            | `src/shared/ui/tokens.test.ts`       | Planned |
+| `DS-03`                            | `src/shared/ui/heading.test.tsx`     | Planned |
+| `DS-04`                            | `src/shared/ui/link.test.tsx`        | Planned |
+| `DS-05`, `DS-06`, `DS-10`, `DS-11` | `e2e/design-system.spec.ts`          | Planned |
+| `DS-07`                            | `src/shared/ui/icon.test.tsx`        | Planned |
+| `DS-08`                            | `src/shared/ui/placeholder.test.tsx` | Planned |
+| `DS-09`                            | `e2e/theme.spec.ts`                  | Planned |
