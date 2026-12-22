@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { env } from '@/shared/config/env';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
   title: 'Portfolio',
   description: 'Portfolio website, in development.',
 };
