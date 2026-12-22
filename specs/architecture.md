@@ -82,3 +82,11 @@ e2e/                      # Playwright journeys
 - Use cases return a typed result for expected failures such as invalid input,
   rate limits or failed delivery. They throw only on programming errors.
 - Invalid content fails the build and names the file and field.
+
+## Traceability
+
+| Requirement        | Test                                        | Status  |
+| ------------------ | ------------------------------------------- | ------- |
+| `AR-01` to `AR-06` | `npm run lint` (`eslint-plugin-boundaries`) | Planned |
+| `AR-07`            | `npm run build` (`server-only`)             | Planned |
+| `AR-08`            | Checked in review                           | Planned |
