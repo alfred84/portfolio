@@ -33,6 +33,6 @@ describe('parseEnv', () => {
     const parse = () =>
       parseEnv({ NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: 'secret-looking-value' });
 
-    expect(parse).toThrow(/^(?!.*secret-looking-value)/s);
+    expect(parse).toThrow(/^(?!.*secret-looking-value).*NEXT_PUBLIC_SITE_URL/s);
   });
 });
