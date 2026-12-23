@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { locales } from '@/composition/locales';
+import { locales } from '@/composition/site';
 import { env } from '@/shared/config/env';
 import { fontVariables } from '@/shared/ui/fonts';
 import { ThemeProvider } from '@/shared/ui/theme-provider';
