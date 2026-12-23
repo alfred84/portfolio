@@ -1,0 +1,30 @@
+---
+description: Layer responsibilities and allowed imports
+globs: src/**/*.ts,src/**/*.tsx
+alwaysApply: false
+---
+
+# Clean Architecture Boundaries
+
+| From                       | May import                                          |
+| -------------------------- | --------------------------------------------------- |
+| `domain`                   | `domain`, Zod                                       |
+| `application`              | `domain`, `application`                             |
+| `infrastructure`           | `application`, `domain`, `shared`                   |
+| `composition`              | `application`, `infrastructure`, `domain`, `shared` |
+| `app`, `features`          | `composition`, `application`, `domain`, `shared`    |
+| `shared`                   | `shared`, `domain`                                  |
+
+- One feature never imports another. Move shared UI to `src/shared/ui`.
+- Only `composition` creates adapters. It imports `server-only`.
+- Add a port only for a second adapter or a needed test seam.
+- Expected failures are typed results. Exceptions are for programming errors.
+- Never disable a boundary lint rule. If it blocks you, the design needs review.
+
+```ts
+// Bad: a component creates an adapter
+const notifier = new ResendNotifier(process.env.RESEND_API_KEY);
+
+// Good: the action asks composition for a ready use case
+const sendContactMessage = createSendContactMessage();
+```

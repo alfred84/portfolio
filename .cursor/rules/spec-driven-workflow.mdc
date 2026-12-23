@@ -1,0 +1,16 @@
+---
+description: How specs drive every behavior change
+globs: specs/**/*.md,src/**/*.ts,src/**/*.tsx
+alwaysApply: false
+---
+
+# Spec-Driven Workflow
+
+- Behavior changes start in `specs/`, in their own `docs(spec)` commit.
+- Requirement IDs are stable. Never renumber or reuse one.
+- Acceptance criteria use Given/When/Then and describe observable behavior.
+- When a test turns green, change its row from `Planned` to `Covered` in the same
+  commit.
+- If code and spec disagree, stop and ask which one is right. Do not adjust the
+  spec silently to match the code.
+- Pure refactors, dependency updates and tooling need no spec change.

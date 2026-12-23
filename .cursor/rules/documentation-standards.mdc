@@ -1,0 +1,24 @@
+---
+description: TSDoc, ADRs, README and AI log rules
+globs: src/**/*.ts,src/**/*.tsx,docs/**/*.md,README.md
+alwaysApply: false
+---
+
+# Documentation Standards
+
+- TSDoc on exports where it adds meaning: purpose, constraints, errors. Do not
+  repeat the name or the types.
+- Comments explain why. Delete comments that describe what the code says.
+- A decision that is costly to reverse gets an ADR in `docs/adr/NNN-title.md` with
+  Context, Decision, Alternatives considered and Consequences.
+- Document only what exists. Plans belong to the roadmap.
+- `docs/ai-usage-log.md` records only real events: asked, produced, accepted,
+  corrected and by whom. The author's opinions stay `TODO(me)`.
+
+```ts
+// Bad
+/** Gets the projects. */
+
+// Good
+/** Projects for the current locale, by `order`. Drafts are excluded in production. */
+```

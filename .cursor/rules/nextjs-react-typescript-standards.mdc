@@ -1,0 +1,27 @@
+---
+description: Next.js, React and TypeScript conventions
+globs: src/**/*.ts,src/**/*.tsx
+alwaysApply: false
+---
+
+# Next.js, React and TypeScript
+
+- Server Components by default. Put `'use client'` on the smallest leaf that
+  needs state, effects or browser APIs.
+- Fetch and parse data on the server. Pass client components plain, minimal props.
+- Keep pages static. Do not read `headers()`, `cookies()` or `searchParams` in a
+  content page.
+- No `any` and no non-null `!`. Parse unknown data with Zod. Avoid `as`.
+- Props are a named `interface`, `readonly` where it helps.
+- `useEffect` only to synchronize with an external system. No `useMemo` or
+  `useCallback` without a measured reason.
+- Named exports, except where Next.js requires a default export.
+- Files in kebab-case, components in PascalCase.
+
+```tsx
+// Bad: derived state in an effect
+useEffect(() => setCount(items.length), [items]);
+
+// Good
+const count = items.length;
+```

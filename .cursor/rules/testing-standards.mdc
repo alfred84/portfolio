@@ -1,0 +1,22 @@
+---
+description: What and how to test
+globs: src/**/*.test.ts,src/**/*.test.tsx,e2e/**/*.ts
+alwaysApply: false
+---
+
+# Testing Standards
+
+| Level     | Tool                     | Use for                                        |
+| --------- | ------------------------ | ---------------------------------------------- |
+| Unit      | Vitest                   | Domain rules, use cases, builders              |
+| Component | Testing Library          | Interaction, states, accessible names          |
+| E2E       | Playwright and axe       | Journeys, focus, themes, locales               |
+
+- Titles start with the requirement ID: `it('CT-05: rejects a filled honeypot')`.
+- Query by role and name first. Use a test id only when nothing else works.
+- Use cases run with small hand-written fakes of their ports. Do not mock modules
+  that this project owns.
+- MSW simulates external HTTP services.
+- Control time with the `Clock` port or fake timers. No sleeps, no retries.
+- Assert what the user or caller observes, not internal calls or class names.
+- Do not exclude a file from coverage without a comment that explains why.

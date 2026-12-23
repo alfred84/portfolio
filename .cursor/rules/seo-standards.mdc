@@ -1,0 +1,16 @@
+---
+description: Metadata, structured data and URL rules
+globs: src/app/**/*.ts,src/app/**/*.tsx,src/shared/seo/**/*.ts
+alwaysApply: false
+---
+
+# SEO Standards
+
+- Every page builds metadata with the shared helper: unique title (up to 60
+  characters), description (up to 160), canonical and `hreflang`.
+- `x-default` points to the English URL.
+- A new route is added to the sitemap in the same commit. Drafts never are.
+- JSON-LD comes from the typed builders and is escaped.
+- Metadata of a confidential project shows only what its page shows.
+- Slugs are descriptive, in kebab-case and equal in both locales. A published slug
+  changes only together with a permanent redirect.

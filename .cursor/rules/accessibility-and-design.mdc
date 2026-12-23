@@ -1,0 +1,20 @@
+---
+description: Accessibility and design-system rules for UI code
+globs: src/**/*.tsx,src/**/*.css
+alwaysApply: false
+---
+
+# Accessibility and Design
+
+- Target WCAG 2.2 AA in both themes and locales. See
+  `specs/features/accessibility.md`.
+- Native elements first: `button` for actions, `a` for navigation. ARIA only when
+  HTML has no equivalent.
+- Use design tokens and primitives from `src/shared/ui`. No raw colors.
+- Set heading level by structure and size by the `Heading` size prop.
+- Never remove the focus outline. Move focus on purpose after dialogs, errors and
+  confirmations.
+- Color is never the only signal.
+- Animate only `opacity` and `transform`, up to 300 ms, and respect reduced motion.
+- Server HTML is visible as delivered. Never start content at `opacity: 0`.
+- Design at 360 px first. Nothing scrolls sideways at 320 px.

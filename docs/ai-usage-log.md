@@ -36,3 +36,63 @@ and CI.
 that commitlint later enforced.
 
 **Author review:** `TODO(me)`
+
+## 2026-12-22: Phase 1, specs, rules and skills
+
+**Asked:** write the specifications, architecture decision, plan, tasks, agent
+guide, rules and skills, then stop for review.
+
+**Produced:** the commits on `docs/sdd-setup`. All specs have the status `Draft`.
+
+**Decided by the author:** nothing yet. The specs are waiting for review.
+
+**Proposed by the assistant, not in the brief:**
+
+- Client and product names stay out of the repository until their disclosure is
+  confirmed. All seed projects start as `anonymized`.
+- A Content Security Policy without nonces, so that pages can stay static.
+- Security headers and performance budgets move forward to Phase 2.
+- Palette, form limits, time check and JavaScript budget values.
+
+**Corrected by the assistant during the work:**
+
+- Some commits failed on a temporary Git index error, and filtered output hid
+  it. One spec commit then included the files of another. It was split on the
+  local, unpushed branch, and the commit rule now requires checking each result.
+- A script compared requirement IDs with the task list and found seven without a
+  task. They were added.
+
+**Author review:** `TODO(me)`
+
+## 2026-12-23: Review decisions on the specs
+
+**Asked:** apply the author's decisions, mark the MVP cut line, and wait for a green
+CI before Phase 2.
+
+**Produced:** the publishing spec, ADR 002, and updates to the affected specs, plan
+and tasks, in one commit per decision.
+
+**Decided by the author:**
+
+- Drafts stay out of production everywhere and are visible in development and
+  preview. The strict check fails on placeholders in published content and when
+  fewer than 3 featured projects are published.
+- Unreviewed Spanish blocks production. An `enabledLocales` setting allows an
+  English-only release.
+- Static pages with a CSP without nonces, as the assistant proposed. The author
+  required the fixed directives, tight source lists, a Report-Only start and an ADR.
+- The palette is approved as a starting point. The author asked for a development
+  page to review it before Phase 3.
+
+**Added by the assistant, open to correction:**
+
+- Development and preview show all locales, so Spanish can be reviewed before it is
+  enabled.
+- The strict content check moved from Phase 6 to Phase 4, because the MVP needs it.
+- A production deployment runs the strict check itself, so it cannot bypass CI.
+
+**Checked by the assistant:** the Next.js documentation on hash-based CSP. The
+option is experimental and covers script files. The current build also has inline
+scripts, so a test in Phase 2 decides how to treat them.
+
+**Author review:** `TODO(me)`
