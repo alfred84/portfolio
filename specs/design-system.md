@@ -37,33 +37,41 @@ Ratios are WCAG contrast against `bg` / `surface`.
 
 ## Rules
 
-| ID      | Rule                                                                                              |
-| ------- | ------------------------------------------------------------------------------------------------- |
-| `DS-01` | Text pairs reach 4.5:1. Control borders and focus indicators reach 3:1. Both themes.              |
-| `DS-02` | Components use tokens. No raw color values outside `globals.css`.                                 |
-| `DS-03` | `Heading` separates level from visual size, so heading order stays correct.                       |
-| `DS-04` | `Link` handles internal, external and download links, including `rel="noopener noreferrer"`.      |
-| `DS-05` | Interactive targets are at least 24 by 24 CSS px; primary controls are at least 44 px high.       |
-| `DS-06` | Focus is a 2 px outline with a 2 px offset in `accent`. It is never removed.                      |
-| `DS-07` | `Icon` is decorative (`aria-hidden`) unless it gets a label.                                      |
-| `DS-08` | `Placeholder` is a neutral labeled frame that reserves its aspect ratio.                          |
-| `DS-09` | Theme follows the system by default. A manual choice persists and causes no flash.                |
-| `DS-10` | Motion uses only `opacity` and `transform`, lasts at most 300 ms, and stops under reduced motion. |
-| `DS-11` | Content is visible without JavaScript. Server HTML never starts hidden for an entrance animation. |
+| ID      | Rule                                                                                                                     |
+| ------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `DS-01` | Text pairs reach 4.5:1. Control borders and focus indicators reach 3:1. Both themes.                                     |
+| `DS-02` | Components use tokens. No raw color values outside `globals.css`.                                                        |
+| `DS-03` | `Heading` separates level from visual size, so heading order stays correct.                                              |
+| `DS-04` | `Link` handles internal, external and download links, including `rel="noopener noreferrer"`.                             |
+| `DS-05` | Interactive targets are at least 24 by 24 CSS px; primary controls are at least 44 px high.                              |
+| `DS-06` | Focus is a 2 px outline with a 2 px offset in `accent`. It is never removed.                                             |
+| `DS-07` | `Icon` is decorative (`aria-hidden`) unless it gets a label.                                                             |
+| `DS-08` | `Placeholder` is a neutral labeled frame that reserves its aspect ratio.                                                 |
+| `DS-09` | Theme follows the system by default. A manual choice persists and causes no flash.                                       |
+| `DS-10` | Motion uses only `opacity` and `transform`, lasts at most 300 ms, and stops under reduced motion.                        |
+| `DS-11` | Content is visible without JavaScript. Server HTML never starts hidden for an entrance animation.                        |
+| `DS-12` | `/design` shows every token with its contrast ratio and every primitive with its states, in light and dark side by side. |
+| `DS-13` | `/design` exists only in development. In preview and production it returns 404 and is never linked or listed.            |
 
 `DS-11` exists because animation libraries can render `opacity: 0` on the
 server, which hides content until hydration and delays LCP. The largest element
 of a page is never animated.
 
+The palette is approved as a starting point. The author reviews it on `/design`
+before Phase 3. The page is a tool, so it is in English only and outside the
+locale routes.
+
 ## Traceability
 
-| Requirement                        | Test                                 | Status  |
-| ---------------------------------- | ------------------------------------ | ------- |
-| `DS-01`                            | `src/shared/ui/tokens.test.ts`, axe  | Planned |
-| `DS-02`                            | `src/shared/ui/tokens.test.ts`       | Planned |
-| `DS-03`                            | `src/shared/ui/heading.test.tsx`     | Planned |
-| `DS-04`                            | `src/shared/ui/link.test.tsx`        | Planned |
-| `DS-05`, `DS-06`, `DS-10`, `DS-11` | `e2e/design-system.spec.ts`          | Planned |
-| `DS-07`                            | `src/shared/ui/icon.test.tsx`        | Planned |
-| `DS-08`                            | `src/shared/ui/placeholder.test.tsx` | Planned |
-| `DS-09`                            | `e2e/theme.spec.ts`                  | Planned |
+| Requirement                        | Test                                                  | Status  |
+| ---------------------------------- | ----------------------------------------------------- | ------- |
+| `DS-01`                            | `src/shared/ui/tokens.test.ts`, axe                   | Planned |
+| `DS-02`                            | `src/shared/ui/tokens.test.ts`                        | Planned |
+| `DS-03`                            | `src/shared/ui/heading.test.tsx`                      | Planned |
+| `DS-04`                            | `src/shared/ui/link.test.tsx`                         | Planned |
+| `DS-05`, `DS-06`, `DS-10`, `DS-11` | `e2e/design-system.spec.ts`                           | Planned |
+| `DS-07`                            | `src/shared/ui/icon.test.tsx`                         | Planned |
+| `DS-08`                            | `src/shared/ui/placeholder.test.tsx`                  | Planned |
+| `DS-09`                            | `e2e/theme.spec.ts`                                   | Planned |
+| `DS-12`                            | `src/features/design-preview/design-preview.test.tsx` | Planned |
+| `DS-13`                            | `e2e/design-system.spec.ts`                           | Planned |
