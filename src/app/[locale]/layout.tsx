@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { locales } from '@/composition/locales';
 import { env } from '@/shared/config/env';
 import { fontVariables } from '@/shared/ui/fonts';
+import { ThemeProvider } from '@/shared/ui/theme-provider';
 import '../globals.css';
 
 // A locale that is not active has no page at all.
@@ -27,8 +28,10 @@ export default async function LocaleLayout({ children }: Readonly<{ children: Re
   const locale = await getLocale();
 
   return (
-    <html lang={locale} className={fontVariables}>
-      <body>{children}</body>
+    <html lang={locale} className={fontVariables} suppressHydrationWarning>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }
