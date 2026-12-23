@@ -18,8 +18,13 @@ export default defineConfig({
       include: ['src/**/*.{ts,tsx}'],
       exclude: [
         'src/**/*.test.{ts,tsx}',
-        // Root layouts render <html>, which jsdom cannot mount. Covered by E2E.
-        'src/app/**/layout.tsx',
+        // Wiring that only runs inside Next.js. It holds no logic (AR-08) and E2E covers it.
+        'src/app/**',
+        'src/composition/**',
+        'src/proxy.ts',
+        'src/shared/config/env.server.ts',
+        'src/shared/i18n/request.ts',
+        'src/shared/ui/fonts.ts',
       ],
       reporter: ['text', 'html', 'lcov'],
       thresholds: {
