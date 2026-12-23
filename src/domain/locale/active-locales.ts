@@ -1,15 +1,19 @@
 import { z } from 'zod';
-import type { Locale } from './locale';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from './locale';
 
-export const enabledLocalesSchema: z.ZodType<Locale[]> = z.custom<Locale[]>(() => {
-  throw new Error('not implemented');
-});
+/** Locales that production serves. English is the default, so it cannot be left out. */
+export const enabledLocalesSchema = z
+  .array(z.enum(LOCALES))
+  .refine((locales) => locales.includes(DEFAULT_LOCALE), {
+    error: `must contain "${DEFAULT_LOCALE}"`,
+  });
 
 interface ActiveLocalesInput {
   readonly enabledLocales: readonly Locale[];
   readonly isProduction: boolean;
 }
 
-export function activeLocales(_input: ActiveLocalesInput): Locale[] {
-  throw new Error('not implemented');
+/** Locales with routes, default first. Outside production all are active, for review. */
+export function activeLocales({ enabledLocales, isProduction }: ActiveLocalesInput): Locale[] {
+  return LOCALES.filter((locale) => !isProduction || enabledLocales.includes(locale));
 }
