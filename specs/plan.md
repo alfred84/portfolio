@@ -2,15 +2,34 @@
 
 Status: Draft. The atomic breakdown is in [tasks.md](tasks.md).
 
-| Phase | Goal                      | Branches                                                        | Exit condition                                              |
-| ----- | ------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |
-| 0     | Repository and tooling    | `chore/tooling`                                                 | All local checks pass                                       |
-| 1     | Specs, rules, skills      | `docs/sdd-setup`                                                | **Author approves the specs**                               |
-| 2     | Foundation                | `feat/design-system`, `feat/i18n`, `feat/content`, `feat/shell` | Empty bilingual site with shell, themes and `content:check` |
-| 3     | Home sections             | One per section                                                 | Home complete except projects                               |
-| 4     | Projects and case studies | `feat/projects`                                                 | **Deployable MVP**, tag `v0.1.0`                            |
-| 5     | Contact, blog, SEO        | `feat/contact-form`, `feat/blog`, `feat/seo`                    | Feature complete, tag `v0.2.0`                              |
-| 6     | Hardening and release     | `chore/hardening`                                               | Definition of done met, tag `v1.0.0`                        |
+| Phase | Goal                                           | Branches                                                        | Exit condition                                              |
+| ----- | ---------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |
+| 0     | Repository and tooling                         | `chore/tooling`                                                 | All local checks pass                                       |
+| 1     | Specs, rules, skills                           | `docs/sdd-setup`                                                | **Author approves the specs**                               |
+| 2     | Foundation                                     | `feat/design-system`, `feat/i18n`, `feat/content`, `feat/shell` | Empty bilingual site with shell, themes and `content:check` |
+| 3     | Home sections                                  | One per section                                                 | Home complete except projects                               |
+| 4     | Projects and case studies                      | `feat/projects`                                                 | **Deployable MVP**, tag `v0.1.0`                            |
+|       | **MVP cut line: everything above ships first** |                                                                 |                                                             |
+| 5     | Contact, blog, SEO                             | `feat/contact-form`, `feat/blog`, `feat/seo`                    | Feature complete, tag `v0.2.0`                              |
+| 6     | Hardening and release                          | `chore/hardening`                                               | Definition of done met, tag `v1.0.0`                        |
+
+## MVP cut line
+
+The MVP is Phases 0 to 4, released as `v0.1.0`. It can go to production when:
+
+- the strict content check passes, with at least 3 published featured projects;
+- CI is green, including axe and the performance budgets.
+
+| In the MVP                                     | After the MVP                                             |
+| ---------------------------------------------- | --------------------------------------------------------- |
+| Home, projects and case studies, resume        | Contact form (email and profile links ship in the MVP)    |
+| English, and Spanish once approved and enabled | Blog, RSS and the Blog link in the header                 |
+| Themes, accessibility checks, security headers | Full metadata, social images, sitemap, robots and JSON-LD |
+| Drafts, strict content check, budgets in CI    | Enforced CSP (Report-Only in the MVP)                     |
+
+If scope must shrink, it is cut in this order: motion (T-409), Mermaid rendering
+(T-407, static diagrams stay), pinned repositories (T-310). Tests, accessibility
+and content integrity are never cut.
 
 ## Order and dependencies
 

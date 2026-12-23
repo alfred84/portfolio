@@ -60,18 +60,21 @@ table of its spec.
 
 ## Phase 4: projects
 
-| Task  | Work                                                 | Spec                                                 | Commit               |
-| ----- | ---------------------------------------------------- | ---------------------------------------------------- | -------------------- |
-| T-401 | Project schema and confidentiality rules             | `FP-01`, `FP-11`                                     | Red/green `projects` |
-| T-402 | Seed seven project files in both locales, all drafts | `FP-12`                                              | `feat(projects)`     |
-| T-403 | Listing use case and cards                           | `FP-02` to `FP-04`, `PB-02`, `PB-03`                 | Red/green `projects` |
-| T-404 | Case study layout                                    | `FP-05`, `FP-07`, `FP-10`, `FP-13`, `PB-02`, `PB-03` | Red/green `projects` |
-| T-405 | Table of contents                                    | `FP-06`                                              | Red/green `projects` |
-| T-406 | Screenshots and placeholders                         | `FP-08`                                              | Red/green `projects` |
-| T-407 | Diagrams with lazy Mermaid                           | `FP-09`, `PF-06`                                     | Red/green `projects` |
-| T-408 | Skill to project links                               | `SK-04`, `SK-05`, `PB-08`                            | Red/green `skills`   |
-| T-409 | Subtle motion, measured against budget               | `DS-10`, `DS-11`, `AX-11`                            | Red/green `motion`   |
-| T-410 | Tag `v0.1.0`                                         | Plan                                                 | Release              |
+| Task  | Work                                                       | Spec                                                 | Commit               |
+| ----- | ---------------------------------------------------------- | ---------------------------------------------------- | -------------------- |
+| T-401 | Project schema and confidentiality rules                   | `FP-01`, `FP-11`                                     | Red/green `projects` |
+| T-402 | Seed seven project files in both locales, all drafts       | `FP-12`                                              | `feat(projects)`     |
+| T-403 | Listing use case and cards                                 | `FP-02` to `FP-04`, `PB-02`, `PB-03`                 | Red/green `projects` |
+| T-404 | Case study layout                                          | `FP-05`, `FP-07`, `FP-10`, `FP-13`, `PB-02`, `PB-03` | Red/green `projects` |
+| T-405 | Table of contents                                          | `FP-06`                                              | Red/green `projects` |
+| T-406 | Screenshots and placeholders                               | `FP-08`                                              | Red/green `projects` |
+| T-407 | Diagrams with lazy Mermaid                                 | `FP-09`, `PF-06`                                     | Red/green `projects` |
+| T-408 | Skill to project links                                     | `SK-04`, `SK-05`, `PB-08`                            | Red/green `skills`   |
+| T-409 | Subtle motion, measured against budget                     | `DS-10`, `DS-11`, `AX-11`                            | Red/green `motion`   |
+| T-411 | Strict content check in CI and before the production build | `IN-07`, `PB-09`                                     | `ci(content)`        |
+| T-410 | Tag `v0.1.0`                                               | Plan                                                 | Release              |
+
+**MVP cut line.** Everything above ships in `v0.1.0`.
 
 ## Phase 5: contact, blog, SEO
 
@@ -84,7 +87,7 @@ table of its spec.
 | T-505 | Upstash and in-memory rate limiters         | `CT-07`, `CT-08`                                       | Red/green `contact` |
 | T-506 | Server Action and redacted logs             | `CT-13`                                                | Red/green `contact` |
 | T-507 | Accessible form                             | `CT-04`, `CT-10`, `CT-11`, `CT-14`, `AX-08`            | Red/green `contact` |
-| T-508 | Post schema, listing, tags                  | `BL-01` to `BL-03`, `BL-06`, `BL-09`, `PB-02`, `PB-03` | Red/green `blog`    |
+| T-508 | Post schema, listing, tags, header link     | `BL-01` to `BL-03`, `BL-06`, `BL-09`, `PB-02`, `PB-03` | Red/green `blog`    |
 | T-509 | Post page with highlighting and contents    | `BL-04`, `BL-05`                                       | Red/green `blog`    |
 | T-510 | RSS and empty state                         | `BL-07`, `BL-08`, `PB-02`                              | Red/green `blog`    |
 | T-511 | Example draft and `docs/content-backlog.md` | `BL-03`                                                | `docs(blog)`        |
@@ -105,6 +108,6 @@ table of its spec.
 | T-605 | Bundle secret check                                | `SC-04`                   | `test(security)`     |
 | T-606 | `SECURITY.md`, `CONTRIBUTING.md`, deployment guide | `SC-08`                   | `docs(...)`          |
 | T-607 | Full README                                        | Brief                     | `docs(readme)`       |
-| T-608 | Strict content check before production in CI       | `IN-07`                   | `ci(content)`        |
+| T-608 | Removed: moved to T-411, because the MVP needs it  | -                         | -                    |
 | T-609 | Tag `v1.0.0`                                       | Definition of done        | Release              |
 | T-610 | Enforce the CSP, before T-609                      | `SC-09`                   | Red/green `security` |
