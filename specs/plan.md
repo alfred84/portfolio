@@ -49,9 +49,9 @@ only the production deployment.
 
 ## Risks
 
-| Risk                                            | Response                                                  |
-| ----------------------------------------------- | --------------------------------------------------------- |
-| Client confidentiality is broken by a commit    | Neutral slugs and `anonymized` by default until confirmed |
-| Hash-based CSP is unreliable with static pages  | Tested early in Phase 2, documented fallback              |
-| Animation library exceeds the JavaScript budget | CSS first; measure before and after adding `motion`       |
-| Tooling lags behind TypeScript 7 and ESLint 10  | Dependabot ignores those majors; reviewed at each release |
+| Risk                                                  | Response                                                            |
+| ----------------------------------------------------- | ------------------------------------------------------------------- |
+| Client confidentiality is broken by a commit          | Neutral slugs and `anonymized` by default until confirmed           |
+| Inline script hashes prove unreliable on static pages | Tested in T-208. Fallback is `'unsafe-inline'`, recorded in ADR 002 |
+| Animation library exceeds the JavaScript budget       | CSS first; measure before and after adding `motion`                 |
+| Tooling lags behind TypeScript 7 and ESLint 10        | Dependabot ignores those majors; reviewed at each release           |
