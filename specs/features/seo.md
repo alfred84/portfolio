@@ -19,7 +19,7 @@ Search engines and link previews must show the right page in the right language.
 | `SE-02` | Every page has a canonical URL and `hreflang` for `en`, `es` and `x-default` (the English URL).                               |
 | `SE-03` | Open Graph and Twitter tags use a generated 1200 by 630 image per page, project and post.                                     |
 | `SE-04` | `sitemap.xml` lists every public page in both locales with alternates. No drafts.                                             |
-| `SE-05` | `robots.txt` allows production and links the sitemap. Any other deployment disallows everything.                              |
+| `SE-05` | `robots.txt` allows production and links the sitemap. Any other `DEPLOY_ENV` disallows everything.                            |
 | `SE-06` | JSON-LD: `Person` and `WebSite` on Home, `BlogPosting` on posts, `CreativeWork` on projects, `BreadcrumbList` on inner pages. |
 | `SE-07` | JSON-LD is escaped so that content cannot close the script element.                                                           |
 | `SE-08` | Confidential projects show nothing in metadata, images or JSON-LD that the page itself hides.                                 |

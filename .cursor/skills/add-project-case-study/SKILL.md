@@ -29,6 +29,8 @@ Without an answer, use `anonymized`.
 2. Write `TODO(me): <what is needed>` for every unknown fact. Never estimate a
    metric.
 3. Set `needsReview: true` in the Spanish file.
+4. Set `draft: true` in both files. Only the author decides to publish. A draft is
+   still readable in a public repository, so it never holds confidential facts.
 
 ## 3. Add assets
 

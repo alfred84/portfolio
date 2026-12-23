@@ -25,6 +25,7 @@ Frontmatter holds the structured fields. The body holds the long sections.
 | `period`          | start `YYYY-MM`, optional end                               | yes      |
 | `featured`        | boolean                                                     | yes      |
 | `order`           | positive integer, unique                                    | yes      |
+| `draft`           | boolean, see [publishing.md](publishing.md)                 | yes      |
 | `overview`        | text, up to 240 characters                                  | yes      |
 | `role`            | text                                                        | yes      |
 | `techStack`       | groups of `category` and `items`                            | yes      |
@@ -43,7 +44,7 @@ Body sections: Challenge, Solution, Architecture.
 | ID      | Requirement                                                                                                                    |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `FP-01` | Every project is validated by the schema above. Invalid content fails the build with file and field.                           |
-| `FP-02` | Home shows featured projects by `order`. `/projects` shows all of them.                                                        |
+| `FP-02` | Home shows featured projects by `order`. `/projects` shows all of them. Drafts follow [publishing.md](publishing.md).          |
 | `FP-03` | A card shows title, role, overview, main technologies (up to 5), the first result and a link to the case study.                |
 | `FP-04` | The whole card is clickable but contains one link, named after the project.                                                    |
 | `FP-05` | A case study has, in order: Overview, Role, Challenge, Solution, Architecture, Tech Stack, Key Features, Results, Screenshots. |
@@ -71,7 +72,8 @@ Body sections: Challenge, Solution, Architecture.
 ## Seed content
 
 Structure only, with neutral slugs. Client and product names are not written in
-the repository until the author confirms what may be disclosed.
+the repository until the author confirms what may be disclosed. Every seed project
+starts with `draft: true`.
 
 | Slug                                      | Initial `confidentiality` |
 | ----------------------------------------- | ------------------------- |

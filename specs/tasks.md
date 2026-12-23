@@ -31,9 +31,9 @@ table of its spec.
 | T-206 | Locale-aware dates and numbers                              | `IN-10`                                              | Red/green `i18n`                               |
 | T-207 | Theme provider without flash                                | `DS-09`                                              | Red/green `theme`                              |
 | T-208 | Security headers and CSP experiment, ADR 002                | `SC-01`, `SC-02`                                     | Red/green `security`, then `docs(adr)`         |
-| T-209 | Server-only environment module                              | `SC-04`, `AR-07`                                     | Red/green `env`                                |
-| T-210 | Site config schema and `ContentRepository`                  | `AR-04`, `AV-01`                                     | Red/green `content`                            |
-| T-211 | `content:check` with parity, placeholders and review flags  | `IN-06` to `IN-09`                                   | Red/green `content`                            |
+| T-209 | Server-only environment module                              | `SC-04`, `AR-07`, `PB-04`                            | Red/green `env`                                |
+| T-210 | Site config schema and `ContentRepository`                  | `AR-04`, `AV-01`, `PB-01`                            | Red/green `content`                            |
+| T-211 | `content:check` with parity, placeholders and review flags  | `IN-06` to `IN-09`, `PB-05` to `PB-07`               | Red/green `content`                            |
 | T-212 | Header, footer, skip link                                   | `AR-08`, `SH-01`, `SH-02`, `SH-04`, `SH-08`, `SH-09` | Red/green `shell`                              |
 | T-213 | Mobile menu                                                 | `SH-05`, `SH-06`                                     | Red/green `shell`                              |
 | T-214 | Theme toggle and language switcher                          | `SH-07`, `IN-04`                                     | Red/green `shell`                              |
@@ -58,39 +58,39 @@ table of its spec.
 
 ## Phase 4: projects
 
-| Task  | Work                                     | Spec                               | Commit               |
-| ----- | ---------------------------------------- | ---------------------------------- | -------------------- |
-| T-401 | Project schema and confidentiality rules | `FP-01`, `FP-11`                   | Red/green `projects` |
-| T-402 | Seed seven project files in both locales | `FP-12`                            | `feat(projects)`     |
-| T-403 | Listing use case and cards               | `FP-02` to `FP-04`                 | Red/green `projects` |
-| T-404 | Case study layout                        | `FP-05`, `FP-07`, `FP-10`, `FP-13` | Red/green `projects` |
-| T-405 | Table of contents                        | `FP-06`                            | Red/green `projects` |
-| T-406 | Screenshots and placeholders             | `FP-08`                            | Red/green `projects` |
-| T-407 | Diagrams with lazy Mermaid               | `FP-09`, `PF-06`                   | Red/green `projects` |
-| T-408 | Skill to project links                   | `SK-04`, `SK-05`                   | Red/green `skills`   |
-| T-409 | Subtle motion, measured against budget   | `DS-10`, `DS-11`, `AX-11`          | Red/green `motion`   |
-| T-410 | Tag `v0.1.0`                             | Plan                               | Release              |
+| Task  | Work                                                 | Spec                                                 | Commit               |
+| ----- | ---------------------------------------------------- | ---------------------------------------------------- | -------------------- |
+| T-401 | Project schema and confidentiality rules             | `FP-01`, `FP-11`                                     | Red/green `projects` |
+| T-402 | Seed seven project files in both locales, all drafts | `FP-12`                                              | `feat(projects)`     |
+| T-403 | Listing use case and cards                           | `FP-02` to `FP-04`, `PB-02`, `PB-03`                 | Red/green `projects` |
+| T-404 | Case study layout                                    | `FP-05`, `FP-07`, `FP-10`, `FP-13`, `PB-02`, `PB-03` | Red/green `projects` |
+| T-405 | Table of contents                                    | `FP-06`                                              | Red/green `projects` |
+| T-406 | Screenshots and placeholders                         | `FP-08`                                              | Red/green `projects` |
+| T-407 | Diagrams with lazy Mermaid                           | `FP-09`, `PF-06`                                     | Red/green `projects` |
+| T-408 | Skill to project links                               | `SK-04`, `SK-05`, `PB-08`                            | Red/green `skills`   |
+| T-409 | Subtle motion, measured against budget               | `DS-10`, `DS-11`, `AX-11`                            | Red/green `motion`   |
+| T-410 | Tag `v0.1.0`                                         | Plan                                                 | Release              |
 
 ## Phase 5: contact, blog, SEO
 
-| Task  | Work                                        | Spec                                        | Commit              |
-| ----- | ------------------------------------------- | ------------------------------------------- | ------------------- |
-| T-501 | Contact message schema                      | `CT-02`, `CT-12`                            | Red/green `contact` |
-| T-502 | `SendContactMessage` with fake ports        | `CT-03`, `CT-05` to `CT-09`                 | Red/green `contact` |
-| T-503 | Resend and console notifiers                | `CT-12`, `SC-05`                            | Red/green `contact` |
-| T-504 | Turnstile verifier                          | `CT-06`                                     | Red/green `contact` |
-| T-505 | Upstash and in-memory rate limiters         | `CT-07`, `CT-08`                            | Red/green `contact` |
-| T-506 | Server Action and redacted logs             | `CT-13`                                     | Red/green `contact` |
-| T-507 | Accessible form                             | `CT-04`, `CT-10`, `CT-11`, `CT-14`, `AX-08` | Red/green `contact` |
-| T-508 | Post schema, listing, tags                  | `BL-01` to `BL-03`, `BL-06`, `BL-09`        | Red/green `blog`    |
-| T-509 | Post page with highlighting and contents    | `BL-04`, `BL-05`                            | Red/green `blog`    |
-| T-510 | RSS and empty state                         | `BL-07`, `BL-08`                            | Red/green `blog`    |
-| T-511 | Example draft and `docs/content-backlog.md` | `BL-03`                                     | `docs(blog)`        |
-| T-512 | Metadata and alternates                     | `SE-01`, `SE-02`, `SE-08`                   | Red/green `seo`     |
-| T-513 | Social images                               | `SE-03`                                     | Red/green `seo`     |
-| T-514 | Sitemap and robots                          | `SE-04`, `SE-05`                            | Red/green `seo`     |
-| T-515 | JSON-LD                                     | `SE-06`, `SE-07`                            | Red/green `seo`     |
-| T-516 | Tag `v0.2.0`                                | Plan                                        | Release             |
+| Task  | Work                                        | Spec                                                   | Commit              |
+| ----- | ------------------------------------------- | ------------------------------------------------------ | ------------------- |
+| T-501 | Contact message schema                      | `CT-02`, `CT-12`                                       | Red/green `contact` |
+| T-502 | `SendContactMessage` with fake ports        | `CT-03`, `CT-05` to `CT-09`                            | Red/green `contact` |
+| T-503 | Resend and console notifiers                | `CT-12`, `SC-05`                                       | Red/green `contact` |
+| T-504 | Turnstile verifier                          | `CT-06`                                                | Red/green `contact` |
+| T-505 | Upstash and in-memory rate limiters         | `CT-07`, `CT-08`                                       | Red/green `contact` |
+| T-506 | Server Action and redacted logs             | `CT-13`                                                | Red/green `contact` |
+| T-507 | Accessible form                             | `CT-04`, `CT-10`, `CT-11`, `CT-14`, `AX-08`            | Red/green `contact` |
+| T-508 | Post schema, listing, tags                  | `BL-01` to `BL-03`, `BL-06`, `BL-09`, `PB-02`, `PB-03` | Red/green `blog`    |
+| T-509 | Post page with highlighting and contents    | `BL-04`, `BL-05`                                       | Red/green `blog`    |
+| T-510 | RSS and empty state                         | `BL-07`, `BL-08`, `PB-02`                              | Red/green `blog`    |
+| T-511 | Example draft and `docs/content-backlog.md` | `BL-03`                                                | `docs(blog)`        |
+| T-512 | Metadata and alternates                     | `SE-01`, `SE-02`, `SE-08`                              | Red/green `seo`     |
+| T-513 | Social images                               | `SE-03`, `PB-02`                                       | Red/green `seo`     |
+| T-514 | Sitemap and robots                          | `SE-04`, `SE-05`, `PB-02`                              | Red/green `seo`     |
+| T-515 | JSON-LD                                     | `SE-06`, `SE-07`, `PB-02`                              | Red/green `seo`     |
+| T-516 | Tag `v0.2.0`                                | Plan                                                   | Release             |
 
 ## Phase 6: hardening and release
 

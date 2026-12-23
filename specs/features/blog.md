@@ -14,17 +14,17 @@ the author; the assistant never writes one in the author's name.
 
 ## Requirements
 
-| ID      | Requirement                                                                                                 |
-| ------- | ----------------------------------------------------------------------------------------------------------- |
-| `BL-01` | Frontmatter: `title`, `description`, `publishedAt`, optional `updatedAt`, `tags`, `draft`.                  |
-| `BL-02` | `/blog` lists posts by date, newest first, with reading time and tags.                                      |
-| `BL-03` | Drafts are visible in development only. In production they are not listed, built, in RSS or in the sitemap. |
-| `BL-04` | A post has a table of contents from its `h2` and `h3` headings, each with a stable anchor.                  |
-| `BL-05` | Code is highlighted at build time with Shiki in both themes and can be scrolled with the keyboard.          |
-| `BL-06` | `/blog/tags/[tag]` lists the posts of a tag. An unknown tag returns 404.                                    |
-| `BL-07` | `/[locale]/blog/rss.xml` is a valid RSS 2.0 feed with absolute URLs.                                        |
-| `BL-08` | Without published posts, the page shows a short message and the feed is valid and empty.                    |
-| `BL-09` | Reading time is words divided by 200, rounded up, at least 1 minute. Code blocks are not counted.           |
+| ID      | Requirement                                                                                               |
+| ------- | --------------------------------------------------------------------------------------------------------- |
+| `BL-01` | Frontmatter: `title`, `description`, `publishedAt`, optional `updatedAt`, `tags`, `draft`.                |
+| `BL-02` | `/blog` lists posts by date, newest first, with reading time and tags.                                    |
+| `BL-03` | Drafts follow [publishing.md](publishing.md): visible in development and preview, absent from production. |
+| `BL-04` | A post has a table of contents from its `h2` and `h3` headings, each with a stable anchor.                |
+| `BL-05` | Code is highlighted at build time with Shiki in both themes and can be scrolled with the keyboard.        |
+| `BL-06` | `/blog/tags/[tag]` lists the posts of a tag. An unknown tag returns 404.                                  |
+| `BL-07` | `/[locale]/blog/rss.xml` is a valid RSS 2.0 feed with absolute URLs.                                      |
+| `BL-08` | Without published posts, the page shows a short message and the feed is valid and empty.                  |
+| `BL-09` | Reading time is words divided by 200, rounded up, at least 1 minute. Code blocks are not counted.         |
 
 ## Acceptance criteria
 
@@ -35,7 +35,7 @@ the author; the assistant never writes one in the author's name.
 
 ## Edge cases
 
-- A post dated in the future is treated as a draft at build time.
+- A post dated in the future is treated as a draft when the site is built.
 
 ## Non-functional
 
