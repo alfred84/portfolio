@@ -40,19 +40,19 @@ injected scripts and vulnerable dependencies.
 
 Decision and trade-off: [ADR 002](../../docs/adr/002-content-security-policy.md).
 
-| Directive         | Sources                                                                           |
-| ----------------- | --------------------------------------------------------------------------------- |
-| `default-src`     | `'self'`                                                                          |
-| `script-src`      | `'self'`, `https://challenges.cloudflare.com`, inline scripts as decided by T-208 |
-| `style-src`       | `'self' 'unsafe-inline'`                                                          |
-| `img-src`         | `'self' data:`                                                                    |
-| `font-src`        | `'self'`                                                                          |
-| `connect-src`     | `'self'`                                                                          |
-| `frame-src`       | `https://challenges.cloudflare.com`                                               |
-| `object-src`      | `'none'`                                                                          |
-| `base-uri`        | `'self'`                                                                          |
-| `form-action`     | `'self'`                                                                          |
-| `frame-ancestors` | `'none'`                                                                          |
+| Directive         | Sources                                                       |
+| ----------------- | ------------------------------------------------------------- |
+| `default-src`     | `'self'`                                                      |
+| `script-src`      | `'self' 'unsafe-inline'`, `https://challenges.cloudflare.com` |
+| `style-src`       | `'self' 'unsafe-inline'`                                      |
+| `img-src`         | `'self' data:`                                                |
+| `font-src`        | `'self'`                                                      |
+| `connect-src`     | `'self'`                                                      |
+| `frame-src`       | `https://challenges.cloudflare.com`                           |
+| `object-src`      | `'none'`                                                      |
+| `base-uri`        | `'self'`                                                      |
+| `form-action`     | `'self'`                                                      |
+| `frame-ancestors` | `'none'`                                                      |
 
 **Exit criteria for Report-Only:** E2E finds no violation on any page, in both
 themes and all active locales, including a contact form submission with Turnstile.
@@ -86,7 +86,7 @@ Authentication, web application firewall, penetration testing.
 
 | Requirement      | Test                                                                 | Status  |
 | ---------------- | -------------------------------------------------------------------- | ------- |
-| `SC-01`, `SC-02` | `src/shared/config/security-headers.test.ts`, `e2e/security.spec.ts` | Planned |
+| `SC-01`, `SC-02` | `src/shared/config/security-headers.test.ts`, `e2e/security.spec.ts` | Covered |
 | `SC-03`          | `src/shared/config/env.test.ts`                                      | Covered |
 | `SC-04`          | `scripts/check-build.ts` in CI                                       | Planned |
 | `SC-05`          | `src/shared/config/env.server.test.ts`                               | Planned |
