@@ -63,3 +63,36 @@ guide, rules and skills, then stop for review.
   task. They were added.
 
 **Author review:** `TODO(me)`
+
+## 2026-12-23: Review decisions on the specs
+
+**Asked:** apply the author's decisions, mark the MVP cut line, and wait for a green
+CI before Phase 2.
+
+**Produced:** the publishing spec, ADR 002, and updates to the affected specs, plan
+and tasks, in one commit per decision.
+
+**Decided by the author:**
+
+- Drafts stay out of production everywhere and are visible in development and
+  preview. The strict check fails on placeholders in published content and when
+  fewer than 3 featured projects are published.
+- Unreviewed Spanish blocks production. An `enabledLocales` setting allows an
+  English-only release.
+- Static pages with a CSP without nonces, as the assistant proposed. The author
+  required the fixed directives, tight source lists, a Report-Only start and an ADR.
+- The palette is approved as a starting point. The author asked for a development
+  page to review it before Phase 3.
+
+**Added by the assistant, open to correction:**
+
+- Development and preview show all locales, so Spanish can be reviewed before it is
+  enabled.
+- The strict content check moved from Phase 6 to Phase 4, because the MVP needs it.
+- A production deployment runs the strict check itself, so it cannot bypass CI.
+
+**Checked by the assistant:** the Next.js documentation on hash-based CSP. The
+option is experimental and covers script files. The current build also has inline
+scripts, so a test in Phase 2 decides how to treat them.
+
+**Author review:** `TODO(me)`
