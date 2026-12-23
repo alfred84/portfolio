@@ -9,17 +9,17 @@ hierarchy. Tokens live in `@theme` in `src/app/globals.css`.
 
 Ratios are WCAG contrast against `bg` / `surface`.
 
-| Token        | Light                   | Dark                    | Use                          |
-| ------------ | ----------------------- | ----------------------- | ---------------------------- |
-| `bg`         | `#ffffff`               | `#0b1120`               | Page                         |
-| `surface`    | `#f8fafc`               | `#131c2e`               | Cards, code                  |
-| `text`       | `#0f172a` (17.85/17.06) | `#e6edf6` (15.97/14.44) | Body, headings               |
-| `text-muted` | `#475569` (7.58/7.24)   | `#a3b1c6` (8.66/7.83)   | Secondary text               |
-| `control`    | `#64748b` (4.76/4.55)   | `#7486a3` (5.09/4.61)   | Input and button borders     |
-| `border`     | `#e2e8f0`               | `#25324a`               | Decorative separators only   |
-| `accent`     | `#0f766e` (5.47/5.23)   | `#5eead4` (12.73/11.51) | Links, primary button, focus |
-| `on-accent`  | `#ffffff` (5.47)        | `#0b1120` (12.73)       | Text on `accent`             |
-| `danger`     | `#b91c1c` (6.47/6.18)   | `#fca5a5` (9.92/8.97)   | Errors                       |
+| Token       | Light                   | Dark                    | Use                          |
+| ----------- | ----------------------- | ----------------------- | ---------------------------- |
+| `bg`        | `#ffffff`               | `#0b1120`               | Page                         |
+| `surface`   | `#f8fafc`               | `#131c2e`               | Cards, code                  |
+| `fg`        | `#0f172a` (17.85/17.06) | `#e6edf6` (15.97/14.44) | Body, headings               |
+| `fg-muted`  | `#475569` (7.58/7.24)   | `#a3b1c6` (8.66/7.83)   | Secondary text               |
+| `control`   | `#64748b` (4.76/4.55)   | `#7486a3` (5.09/4.61)   | Input and button borders     |
+| `border`    | `#e2e8f0`               | `#25324a`               | Decorative separators only   |
+| `accent`    | `#0f766e` (5.47/5.23)   | `#5eead4` (12.73/11.51) | Links, primary button, focus |
+| `on-accent` | `#ffffff` (5.47)        | `#0b1120` (12.73)       | Text on `accent`             |
+| `danger`    | `#b91c1c` (6.47/6.18)   | `#fca5a5` (9.92/8.97)   | Errors                       |
 
 ## Type, spacing and shape
 
