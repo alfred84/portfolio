@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "Portafolio",
+    "description": "Sitio de portafolio, en desarrollo."
+  },
+  "home": {
+    "title": "Portafolio",
+    "status": "Este sitio está en desarrollo."
+  }
+}
