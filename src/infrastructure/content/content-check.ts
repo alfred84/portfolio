@@ -1,5 +1,10 @@
+import { z } from 'zod';
 import type { ContentDocument } from '@/domain/content/content-document';
-import type { Locale } from '@/domain/locale/locale';
+import { isPlaceholder } from '@/domain/content/placeholder';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '@/domain/locale/locale';
+import { publishableSchema } from '@/domain/publishing/visibility';
+
+const REQUIRED_FEATURED_PROJECTS = 3;
 
 export interface ContentCheckInput {
   readonly enabledLocales: readonly Locale[];
@@ -17,9 +22,182 @@ export interface Finding {
   readonly message: string;
 }
 
-export function checkContent(
-  _input: ContentCheckInput,
-  _options: { readonly strict: boolean },
+interface TextField {
+  readonly field: string;
+  readonly text: string;
+}
+
+const messagesFile = (locale: Locale) => `messages/${locale}.json`;
+const severityIf = (blocks: boolean): Finding['severity'] => (blocks ? 'error' : 'warning');
+
+/** Every text inside a JSON-like value, with its path such as `results.0.metric`. */
+function textFields(value: unknown, path = ''): TextField[] {
+  if (typeof value === 'string') return [{ field: path, text: value }];
+  if (typeof value !== 'object' || value === null) return [];
+  return Object.entries(value).flatMap(([key, child]) =>
+    textFields(child, path === '' ? key : `${path}.${key}`),
+  );
+}
+
+const messageKeys = (messages: unknown) => new Set(textFields(messages).map(({ field }) => field));
+
+const draftOf = (document: ContentDocument) =>
+  publishableSchema.safeParse(document.data).data?.draft;
+
+const hasFlag = (document: ContentDocument, flag: string) =>
+  z.looseObject({ [flag]: z.literal(true) }).safeParse(document.data).success;
+
+function checkMessageParity({ enabledLocales, messages }: ContentCheckInput): Finding[] {
+  const missingFrom = (target: Locale, source: Locale) => {
+    const present = messageKeys(messages[target]);
+    return [...messageKeys(messages[source])]
+      .filter((key) => !present.has(key))
+      .map((field) => ({ target, source, field }));
+  };
+
+  return LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap((locale) =>
+    [...missingFrom(locale, DEFAULT_LOCALE), ...missingFrom(DEFAULT_LOCALE, locale)].map(
+      ({ target, source, field }) => ({
+        severity: severityIf(enabledLocales.includes(locale)),
+        file: messagesFile(target),
+        field,
+        message: `is missing, but ${messagesFile(source)} has it`,
+      }),
+    ),
+  );
+}
+
+function checkDocumentParity({ enabledLocales, documents }: ContentCheckInput): Finding[] {
+  const files = new Map(documents.map((document) => [document.file, document]));
+
+  return documents.flatMap((document) =>
+    LOCALES.filter((locale) => locale !== document.locale).flatMap((other): Finding[] => {
+      const severity = severityIf(
+        [document.locale, other].every((l) => enabledLocales.includes(l)),
+      );
+      const file = document.file.replace(`content/${document.locale}/`, `content/${other}/`);
+      const translation = files.get(file);
+
+      if (!translation) {
+        return [{ severity, file, message: `is missing, but ${document.file} exists` }];
+      }
+      const drafts = [draftOf(document), draftOf(translation)];
+      const differs = !drafts.includes(undefined) && drafts[0] !== drafts[1];
+      // Reported once per pair, on the translation.
+      return differs && document.locale === DEFAULT_LOCALE
+        ? [{ severity, file, field: 'draft', message: `must equal the value in ${document.file}` }]
+        : [];
+    }),
+  );
+}
+
+function checkDrafts({ documents }: ContentCheckInput): Finding[] {
+  return documents
+    .filter((document) => document.collection !== 'data' && draftOf(document) === undefined)
+    .map(({ file }) => ({
+      severity: 'error',
+      file,
+      field: 'draft',
+      message: 'is required and must be true or false',
+    }));
+}
+
+function checkMinimum({ enabledLocales, documents }: ContentCheckInput): Finding[] {
+  return enabledLocales.flatMap((locale): Finding[] => {
+    const count = documents.filter(
+      (document) =>
+        document.collection === 'projects' &&
+        document.locale === locale &&
+        draftOf(document) === false &&
+        hasFlag(document, 'featured'),
+    ).length;
+
+    return count >= REQUIRED_FEATURED_PROJECTS
+      ? []
+      : [
+          {
+            severity: 'error',
+            file: `content/${locale}/projects`,
+            message: `has ${count} published featured projects, but ${REQUIRED_FEATURED_PROJECTS} are required`,
+          },
+        ];
+  });
+}
+
+/** Names each unreviewed text when it blocks a release. Otherwise one line is enough. */
+function checkMessageReview(
+  { messages, unreviewedMessages }: ContentCheckInput,
+  blocking: boolean,
 ): Finding[] {
-  throw new Error('not implemented');
+  const existing = messageKeys(messages.es);
+  const file = messagesFile('es');
+  const unreviewed = unreviewedMessages.filter((key) => existing.has(key));
+
+  const stale = unreviewedMessages
+    .filter((key) => !existing.has(key))
+    .map((field): Finding => {
+      const message = `is listed, but ${file} does not have it`;
+      return { severity: 'error', file: 'messages/es.needs-review.json', field, message };
+    });
+
+  if (blocking) {
+    const message = 'is a translation that the author has not reviewed';
+    const named = unreviewed.map((field): Finding => ({ severity: 'error', file, field, message }));
+    return [...stale, ...named];
+  }
+  if (unreviewed.length === 0) return stale;
+
+  const message = `has ${unreviewed.length} texts that the author has not reviewed`;
+  return [...stale, { severity: 'warning', file, message }];
+}
+
+/**
+ * Compares the languages and finds unfinished text.
+ *
+ * Strict mode is for production: unfinished text in published content is an error.
+ * Text in a draft or in a language that is not enabled is only a warning.
+ */
+export function checkContent(
+  input: ContentCheckInput,
+  { strict }: { readonly strict: boolean },
+): Finding[] {
+  const { enabledLocales, siteConfig, messages, documents } = input;
+  const blocks = (locale: Locale) => strict && enabledLocales.includes(locale);
+  const documentBlocks = (document: ContentDocument) =>
+    blocks(document.locale) && draftOf(document) !== true;
+
+  const placeholders = (file: string, value: unknown, blocking: boolean): Finding[] =>
+    textFields(value)
+      .filter(({ text }) => isPlaceholder(text))
+      .map(({ field, text }) => ({
+        severity: severityIf(blocking),
+        file,
+        field,
+        message: field === 'body' ? 'contains TODO(me)' : text,
+      }));
+
+  return [
+    ...checkMessageParity(input),
+    ...checkDocumentParity(input),
+    ...checkDrafts(input),
+    ...(strict ? checkMinimum(input) : []),
+
+    ...placeholders('content/site.config.ts', siteConfig, strict),
+    ...LOCALES.flatMap((l) => placeholders(messagesFile(l), messages[l], blocks(l))),
+    ...documents.flatMap((document) => {
+      const data = textFields(document.data).map(({ field, text }) => [field, text] as const);
+      const texts = Object.fromEntries([...data, ['body', document.body]]);
+      return placeholders(document.file, texts, documentBlocks(document));
+    }),
+
+    ...checkMessageReview(input, blocks('es')),
+    ...documents
+      .filter((document) => hasFlag(document, 'needsReview'))
+      .map((document) => ({
+        severity: severityIf(documentBlocks(document)),
+        file: document.file,
+        field: 'needsReview',
+        message: 'the author has not reviewed this text',
+      })),
+  ];
 }

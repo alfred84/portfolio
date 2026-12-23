@@ -67,5 +67,5 @@ Scheduled publishing, private preview links.
 | `PB-01`, `PB-02`, `PB-08` | `src/domain/publishing/visibility.test.ts`, `e2e/publishing.spec.ts` | Planned |
 | `PB-03`                   | `e2e/publishing.spec.ts`                                             | Planned |
 | `PB-04`                   | `src/shared/config/deploy-env.test.ts`                               | Covered |
-| `PB-05`, `PB-06`, `PB-07` | `src/infrastructure/content/content-check.test.ts`                   | Planned |
+| `PB-05`, `PB-06`, `PB-07` | `src/infrastructure/content/content-check.test.ts`                   | Covered |
 | `PB-09`                   | Deployment configuration, checked in review                          | Planned |
