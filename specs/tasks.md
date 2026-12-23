@@ -27,16 +27,16 @@ table of its spec.
 | T-202 | Color, type, spacing tokens with a contrast test            | `DS-01`, `DS-02`                                     | Red/green `tokens`                             |
 | T-203 | `Container`, `Section`, `Heading`, `Link`, `Button`         | `DS-03` to `DS-06`                                   | Red/green `ui`                                 |
 | T-204 | `Card`, `Badge`, `Icon`, `Prose`, `Skeleton`, `Placeholder` | `DS-07`, `DS-08`                                     | Red/green `ui`                                 |
-| T-205 | Locale routing, root redirect, typed messages               | `IN-01` to `IN-03`, `IN-05`                          | Red/green `i18n`                               |
+| T-205 | Locale routing, root redirect, typed messages               | `IN-01` to `IN-03`, `IN-05`, `IN-11` to `IN-14`      | Red/green `i18n`                               |
 | T-206 | Locale-aware dates and numbers                              | `IN-10`                                              | Red/green `i18n`                               |
 | T-207 | Theme provider without flash                                | `DS-09`                                              | Red/green `theme`                              |
 | T-208 | Security headers and CSP experiment, ADR 002                | `SC-01`, `SC-02`                                     | Red/green `security`, then `docs(adr)`         |
 | T-209 | Server-only environment module                              | `SC-04`, `AR-07`, `PB-04`                            | Red/green `env`                                |
 | T-210 | Site config schema and `ContentRepository`                  | `AR-04`, `AV-01`, `PB-01`                            | Red/green `content`                            |
-| T-211 | `content:check` with parity, placeholders and review flags  | `IN-06` to `IN-09`, `PB-05` to `PB-07`               | Red/green `content`                            |
+| T-211 | `content:check` with parity, placeholders and review flags  | `IN-06` to `IN-09`, `PB-05` to `PB-07`, `IN-15`      | Red/green `content`                            |
 | T-212 | Header, footer, skip link                                   | `AR-08`, `SH-01`, `SH-02`, `SH-04`, `SH-08`, `SH-09` | Red/green `shell`                              |
 | T-213 | Mobile menu                                                 | `SH-05`, `SH-06`                                     | Red/green `shell`                              |
-| T-214 | Theme toggle and language switcher                          | `SH-07`, `IN-04`                                     | Red/green `shell`                              |
+| T-214 | Theme toggle and language switcher                          | `SH-07`, `IN-04`, `IN-13`                            | Red/green `shell`                              |
 | T-215 | Localized not-found, error and loading pages                | `SH-10`                                              | Red/green `shell`                              |
 | T-216 | axe matrix: locales by themes                               | `AX-01`, `AX-02`, `AX-05`, `AX-09`, `AX-10`          | `test(a11y): check every page in all variants` |
 | T-217 | Lighthouse CI and build check                               | `PF-01` to `PF-03`                                   | `ci(performance): enforce budgets`             |
@@ -86,9 +86,9 @@ table of its spec.
 | T-509 | Post page with highlighting and contents    | `BL-04`, `BL-05`                                       | Red/green `blog`    |
 | T-510 | RSS and empty state                         | `BL-07`, `BL-08`, `PB-02`                              | Red/green `blog`    |
 | T-511 | Example draft and `docs/content-backlog.md` | `BL-03`                                                | `docs(blog)`        |
-| T-512 | Metadata and alternates                     | `SE-01`, `SE-02`, `SE-08`                              | Red/green `seo`     |
+| T-512 | Metadata and alternates                     | `SE-01`, `SE-02`, `SE-08`, `IN-12`                     | Red/green `seo`     |
 | T-513 | Social images                               | `SE-03`, `PB-02`                                       | Red/green `seo`     |
-| T-514 | Sitemap and robots                          | `SE-04`, `SE-05`, `PB-02`                              | Red/green `seo`     |
+| T-514 | Sitemap and robots                          | `SE-04`, `SE-05`, `PB-02`, `IN-12`                     | Red/green `seo`     |
 | T-515 | JSON-LD                                     | `SE-06`, `SE-07`, `PB-02`                              | Red/green `seo`     |
 | T-516 | Tag `v0.2.0`                                | Plan                                                   | Release             |
 

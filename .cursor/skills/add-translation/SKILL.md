@@ -18,7 +18,7 @@ description: Adds or updates interface messages and content in English and Spani
 4. Write neutral, professional Spanish for an international audience. Use "tú"
    consistently. Keep the usual technical terms in English (frontend, backend,
    pipeline).
-5. In content files, set `needsReview: true` on drafted Spanish. For messages, list
-   the new Spanish strings to the author for review.
+5. In content files, set `needsReview: true` on drafted Spanish. For messages, add
+   the key to `messages/es.needs-review.json`. Only the author removes these marks.
 6. Run `npm run typecheck` and `npm run content:check`.
 7. Look at the Spanish page at 360 px. Spanish text is often longer.

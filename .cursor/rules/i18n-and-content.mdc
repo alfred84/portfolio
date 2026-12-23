@@ -11,7 +11,9 @@ alwaysApply: false
 - Every key, content file and slug exists in both locales.
 - A missing fact is `TODO(me)`, followed by what is needed:
   `TODO(me): measured result of the migration`.
-- Drafted Spanish carries `needsReview: true`. Only the author removes it.
+- Drafted Spanish carries `needsReview: true` in content files, or its key goes in
+  `messages/es.needs-review.json`. Only the author removes the mark.
+- Only the author changes `enabledLocales` and `draft`.
 - Never invent or estimate metrics, dates, employers or testimonials.
 - New projects start as `anonymized` until the author says otherwise.
 - Use full sentences with placeholders in messages. Do not join fragments,

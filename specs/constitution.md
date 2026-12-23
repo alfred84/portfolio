@@ -16,7 +16,8 @@ deep technical review of the code.
 - A missing fact is a visible `TODO(me)` placeholder, never a guess.
 - Client work follows its `confidentiality` flag everywhere: site, repository,
   tests, commit messages and image metadata.
-- Drafted Spanish copy carries `needsReview: true` until the author approves it.
+- Drafted Spanish copy is marked as unreviewed until the author approves it.
+  Unreviewed text never reaches production.
 
 ## 2. Spec first
 
