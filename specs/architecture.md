@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Draft. Rationale: [ADR 001](../docs/adr/001-architecture.md).
+Status: Approved. Rationale: [ADR 001](../docs/adr/001-architecture.md).
 
 ## Layers
 

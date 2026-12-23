@@ -1,6 +1,6 @@
 # Resume
 
-Status: Draft. Prefix: `RS`.
+Status: Approved. Prefix: `RS`.
 
 ## Context
 

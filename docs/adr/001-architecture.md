@@ -1,6 +1,6 @@
 # ADR 001: Pragmatic Clean Architecture
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-22
 
 ## Context

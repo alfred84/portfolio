@@ -1,6 +1,6 @@
 # Plan
 
-Status: Draft. The atomic breakdown is in [tasks.md](tasks.md).
+Status: Approved. The atomic breakdown is in [tasks.md](tasks.md).
 
 | Phase | Goal                                           | Branches                                                        | Exit condition                                              |
 | ----- | ---------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |

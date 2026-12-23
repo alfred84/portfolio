@@ -1,6 +1,6 @@
 # Design System
 
-Status: Draft
+Status: Approved
 
 Restrained and professional: neutral base, one accent, generous spacing, clear
 hierarchy. Tokens live in `@theme` in `src/app/globals.css`.

@@ -1,6 +1,6 @@
 # Contact
 
-Status: Draft. Prefix: `CT`.
+Status: Approved. Prefix: `CT`.
 
 ## Context
 

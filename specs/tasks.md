@@ -1,6 +1,6 @@
 # Tasks
 
-Status: Draft.
+Status: Approved.
 
 Each task is one reviewable step. **Red/green** means two commits: `test(scope)`
 with failing tests, then `feat(scope)`. A `refactor(scope)` commit follows only
@@ -17,7 +17,7 @@ table of its spec.
 - [x] T-102 Feature specs
 - [x] T-103 Plan and tasks
 - [x] T-104 `AGENTS.md`, rules and skills
-- [ ] T-105 Author review of all specs
+- [x] T-105 Author review of all specs
 
 ## Phase 2: foundation
 

@@ -1,6 +1,6 @@
 # Engineering Approach
 
-Status: Draft. Prefix: `EA`.
+Status: Approved. Prefix: `EA`.
 
 ## Context
 
