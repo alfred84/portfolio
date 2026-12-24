@@ -41,5 +41,12 @@
   "hero.contact",
   "about.experience",
   "about.certifications",
-  "about.verify"
+  "about.verify",
+  "skills.frontend",
+  "skills.backend",
+  "skills.mobile-desktop",
+  "skills.cloud-devops",
+  "skills.data",
+  "skills.ai",
+  "skills.quality"
 ]

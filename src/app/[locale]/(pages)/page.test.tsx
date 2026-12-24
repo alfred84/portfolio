@@ -40,6 +40,7 @@ vi.mock('@/composition/content', () => ({
       startYear: 2018,
       certifications: [],
     }),
+  skills: () => Promise.resolve({ frontend: [{ name: 'TypeScript' }] }),
 }));
 
 describe('HomePage', () => {

@@ -1,16 +1,18 @@
 import { getLocale, getTranslations } from 'next-intl/server';
-import { profile } from '@/composition/content';
+import { profile, skills } from '@/composition/content';
 import { siteConfig } from '@/composition/site';
 import { About } from '@/features/about/about';
 import { AvailabilityDetail } from '@/features/contact/availability-detail';
 import { Hero } from '@/features/hero/hero';
 import { SECTION_IDS } from '@/features/shell/section-links';
+import { Skills } from '@/features/skills/skills';
 import { Section } from '@/shared/ui/section';
 export default async function HomePage() {
   const locale = await getLocale();
   const t = await getTranslations('home');
   const sectionTitle = await getTranslations('shell.sections');
   const facts = await profile(locale);
+  const skillGroups = await skills(locale);
 
   return (
     <>
@@ -31,6 +33,8 @@ export default async function HomePage() {
               certifications={facts.certifications}
               now={new Date()}
             />
+          ) : id === 'skills' ? (
+            <Skills skills={skillGroups} />
           ) : id === 'contact' ? (
             <AvailabilityDetail availability={siteConfig.availability} now={new Date()} />
           ) : (

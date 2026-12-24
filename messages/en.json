@@ -46,6 +46,15 @@
     "certifications": "Certifications",
     "verify": "Verify {name}"
   },
+  "skills": {
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "mobile-desktop": "Mobile/Desktop",
+    "cloud-devops": "Cloud/DevOps",
+    "data": "Data",
+    "ai": "AI",
+    "quality": "Quality"
+  },
   "availability": {
     "status": {
       "open": "Open to work",
