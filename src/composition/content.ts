@@ -8,6 +8,7 @@ import { listProjects } from '@/application/projects/list-projects';
 import { loadProject } from '@/application/projects/load-project';
 import { loadProfile } from '@/application/profile/load-profile';
 import { selectResumeFile } from '@/application/resume/select-resume-file';
+import { linkSkillProjects } from '@/application/skill/link-skill-projects';
 import { loadSkills } from '@/application/skill/load-skills';
 import type { Locale } from '@/domain/locale/locale';
 import { createFileContentRepository } from '@/infrastructure/content/file-content-repository';
@@ -21,8 +22,13 @@ export function profile(locale: Locale) {
   return loadProfile(repository, locale);
 }
 
-export function skills(locale: Locale) {
-  return loadSkills(repository, locale);
+export async function skills(locale: Locale) {
+  const groups = await loadSkills(repository, locale);
+  const listed = await listProjects(repository, locale, {
+    featuredOnly: false,
+    isProduction: serverEnv.deployEnv === 'production',
+  });
+  return linkSkillProjects(groups, listed);
 }
 
 export function experience(locale: Locale) {

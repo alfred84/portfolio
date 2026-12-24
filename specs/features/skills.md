@@ -48,4 +48,5 @@ Filtering, tag clouds, technology logos.
 | ---------------- | -------------------------------------------------- | ------- |
 | `SK-01`, `SK-06` | `src/features/skills/skills.test.tsx`              | Covered |
 | `SK-02`, `SK-03` | `src/domain/skill/skill.test.ts`                   | Covered |
-| `SK-05`          | `src/infrastructure/content/content-check.test.ts` | Planned |
+| `SK-04`          | `src/features/skills/skills.test.tsx`              | Covered |
+| `SK-05`          | `src/infrastructure/content/content-check.test.ts` | Covered |

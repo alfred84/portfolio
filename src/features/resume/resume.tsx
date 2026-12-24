@@ -3,7 +3,8 @@ import { isPlaceholder } from '@/domain/content/placeholder';
 import { sortRoles, type Role } from '@/domain/experience/experience';
 import type { Certification } from '@/domain/profile/profile';
 import { formatFileSize } from '@/domain/resume/file-size';
-import { SKILL_CATEGORIES, type Skills } from '@/domain/skill/skill';
+import type { LinkedSkills } from '@/application/skill/link-skill-projects';
+import { SKILL_CATEGORIES } from '@/domain/skill/skill';
 import { Badge } from '@/shared/ui/badge';
 import { Container } from '@/shared/ui/container';
 import { Heading } from '@/shared/ui/heading';
@@ -21,7 +22,7 @@ interface ResumeProps {
   readonly title: string;
   readonly summary: readonly string[];
   readonly roles: readonly Role[];
-  readonly skills: Skills;
+  readonly skills: LinkedSkills;
   readonly certifications: readonly Certification[];
   readonly download?: ResumeDownload;
 }

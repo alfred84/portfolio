@@ -33,6 +33,15 @@ describe('linkSkillProjects', () => {
     ]);
   });
 
+  it('SK-04: leaves a skill without project references unlinked', () => {
+    const linked = linkSkillProjects(
+      { frontend: [{ name: 'TypeScript' }], needsReview: false },
+      visible,
+    );
+
+    expect(linked.frontend?.[0]?.projects).toEqual([]);
+  });
+
   it('SK-04: keeps at most three project links', () => {
     const linked = linkSkillProjects(
       {

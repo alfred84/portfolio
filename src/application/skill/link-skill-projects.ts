@@ -1,5 +1,10 @@
 import type { Project } from '@/domain/project/project';
-import type { Skill, SkillCategory, Skills } from '@/domain/skill/skill';
+import {
+  SKILL_CATEGORIES,
+  type Skill,
+  type SkillCategory,
+  type Skills,
+} from '@/domain/skill/skill';
 
 type SkillInput = Skill & { readonly projects?: readonly string[] };
 
@@ -20,10 +25,31 @@ export interface LinkedSkill {
 export type LinkedSkills = Partial<Record<SkillCategory, readonly LinkedSkill[]>> &
   Pick<Skills, 'needsReview'>;
 
+const MAX_LINKS = 3;
+
 /** Resolves skill project slugs to visible case studies. */
 export function linkSkillProjects(
-  _skills: SkillsInput,
-  _projects: readonly Pick<Project, 'slug' | 'title'>[],
+  skills: SkillsInput,
+  projects: readonly Pick<Project, 'slug' | 'title'>[],
 ): LinkedSkills {
-  throw new Error('not implemented');
+  const bySlug = new Map(projects.map((project) => [project.slug, project]));
+  const linked: LinkedSkills = { needsReview: skills.needsReview };
+
+  for (const category of SKILL_CATEGORIES) {
+    const items = skills[category];
+    if (!items) continue;
+
+    linked[category] = items.map((skill) => ({
+      name: skill.name,
+      context: skill.context,
+      projects: (skill.projects ?? [])
+        .flatMap((slug) => {
+          const project = bySlug.get(slug);
+          return project ? [{ slug: project.slug, title: project.title }] : [];
+        })
+        .slice(0, MAX_LINKS),
+    }));
+  }
+
+  return linked;
 }
