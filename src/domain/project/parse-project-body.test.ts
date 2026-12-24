@@ -32,6 +32,16 @@ describe('parseProjectBody', () => {
     });
   });
 
+  it('FP-05: ignores text that sits before the first section heading', () => {
+    expect(
+      parseProjectBody(
+        'Intro that is not a section.\n\n## Challenge\n\nThe notes disappeared offline.\n',
+      ),
+    ).toEqual({
+      challenge: 'The notes disappeared offline.',
+    });
+  });
+
   it('FP-07: keeps a TODO(me) section as content', () => {
     expect(parseProjectBody('## Challenge\n\nTODO(me): the problem this project solved\n')).toEqual(
       {

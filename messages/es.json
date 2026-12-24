@@ -84,7 +84,26 @@
     "title": "Proyectos",
     "draft": "Borrador",
     "empty": "Todavía no hay proyectos destacados publicados.",
-    "all": "Ver todos los proyectos"
+    "all": "Ver todos los proyectos",
+    "sections": {
+      "overview": "Descripción general",
+      "role": "Rol",
+      "challenge": "Reto",
+      "solution": "Solución",
+      "architecture": "Arquitectura",
+      "techStack": "Stack técnico",
+      "keyFeatures": "Funcionalidades clave",
+      "results": "Resultados",
+      "screenshots": "Capturas"
+    },
+    "confidential": {
+      "anonymized": "Este proyecto está anonimizado. Se omiten nombres y datos que puedan identificar a un cliente.",
+      "nda": "Este proyecto está bajo NDA. Se omiten nombres y datos que puedan identificar a un cliente."
+    },
+    "previous": "Anterior: {title}",
+    "next": "Siguiente: {title}",
+    "contact": "Contacto",
+    "neighbors": "Navegación de proyectos"
   },
   "availability": {
     "status": {

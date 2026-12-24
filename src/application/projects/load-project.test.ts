@@ -50,7 +50,7 @@ describe('loadProject', () => {
     );
 
     expect(loaded?.project.slug).toBe('second');
-    expect(loaded?.project.title).toBe('second');
+    expect(loaded?.project.title).toBe('Second');
     expect(loaded?.body.challenge).toBe('A real problem.');
     expect(loaded?.previous).toEqual({ slug: 'first', title: 'First' });
     expect(loaded?.next).toEqual({ slug: 'third', title: 'Third' });
@@ -91,6 +91,21 @@ describe('loadProject', () => {
 
     expect(loaded?.previous).toBeUndefined();
     expect(loaded?.next).toEqual({ slug: 'second', title: 'Second' });
+  });
+
+  it('has no next project on the last visible project', async () => {
+    const loaded = await loadProject(
+      repository([
+        project('first', { order: 1, title: 'First' }),
+        project('second', { order: 2, title: 'Second' }),
+      ]),
+      'en',
+      'second',
+      { isProduction: true },
+    );
+
+    expect(loaded?.previous).toEqual({ slug: 'first', title: 'First' });
+    expect(loaded?.next).toBeUndefined();
   });
 
   it('PB-02: skips a draft neighbor in production', async () => {

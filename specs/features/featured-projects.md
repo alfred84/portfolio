@@ -106,8 +106,8 @@ Filtering, search, comments, view counters.
 | `FP-01`, `FP-11`                   | `src/domain/project/project.test.ts`               | Covered |
 | `FP-02`                            | `src/application/projects/list-projects.test.ts`   | Covered |
 | `FP-03`, `FP-04`, `FP-12`          | `src/features/projects/project-card.test.tsx`      | Covered |
-| `FP-05`, `FP-07`, `FP-10`, `FP-13` | `src/features/projects/case-study.test.tsx`        | Planned |
+| `FP-05`, `FP-07`, `FP-10`, `FP-13` | `src/features/projects/case-study.test.tsx`        | Covered |
 | `FP-06`                            | `src/features/projects/table-of-contents.test.tsx` | Planned |
 | `FP-08`                            | `src/features/projects/project-media.test.tsx`     | Planned |
 | `FP-09`                            | `src/features/projects/diagram.test.tsx`           | Planned |
-| Journey and 404                    | `e2e/projects.spec.ts`                             | Planned |
+| Journey and 404                    | `e2e/projects.spec.ts`                             | Covered |

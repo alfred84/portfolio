@@ -5,6 +5,7 @@ import { loadApproach } from '@/application/approach/load-approach';
 import { loadExperience } from '@/application/experience/load-experience';
 import { loadPinnedRepositories } from '@/application/github/load-pinned-repositories';
 import { listProjects } from '@/application/projects/list-projects';
+import { loadProject } from '@/application/projects/load-project';
 import { loadProfile } from '@/application/profile/load-profile';
 import { selectResumeFile } from '@/application/resume/select-resume-file';
 import { loadSkills } from '@/application/skill/load-skills';
@@ -35,6 +36,12 @@ export function approach(locale: Locale) {
 export function projects(locale: Locale, featuredOnly: boolean) {
   return listProjects(repository, locale, {
     featuredOnly,
+    isProduction: serverEnv.deployEnv === 'production',
+  });
+}
+
+export function caseStudy(locale: Locale, slug: string) {
+  return loadProject(repository, locale, slug, {
     isProduction: serverEnv.deployEnv === 'production',
   });
 }

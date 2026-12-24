@@ -1,5 +1,12 @@
+import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
+import { isPlaceholder } from '@/domain/content/placeholder';
 import type { ProjectBody } from '@/domain/project/parse-project-body';
 import type { Project } from '@/domain/project/project';
+import { Badge } from '@/shared/ui/badge';
+import { Container } from '@/shared/ui/container';
+import { Heading } from '@/shared/ui/heading';
+import { Link } from '@/shared/ui/link';
 
 interface CaseStudyProps {
   readonly project: Project;
@@ -8,7 +15,135 @@ interface CaseStudyProps {
   readonly next?: Pick<Project, 'slug' | 'title'>;
 }
 
+function Fact({ value }: { readonly value: string }) {
+  return isPlaceholder(value) ? <Badge>{value}</Badge> : value;
+}
+
+function Paragraphs({ text }: { readonly text: string }) {
+  return text.split(/\n{2,}/).map((paragraph) => (
+    <p key={paragraph}>
+      <Fact value={paragraph} />
+    </p>
+  ));
+}
+
+function Section({ title, children }: { readonly title: string; readonly children: ReactNode }) {
+  return (
+    <section className="space-y-3">
+      <Heading level={2}>{title}</Heading>
+      {children}
+    </section>
+  );
+}
+
 /** Full write-up of one project. */
-export function CaseStudy(_props: CaseStudyProps): null {
-  throw new Error('not implemented');
+export function CaseStudy({ project, body, previous, next }: CaseStudyProps) {
+  const t = useTranslations('projects');
+  const screenshots = project.media ?? [];
+
+  return (
+    <Container className="py-section">
+      <article className="max-w-text space-y-8">
+        {project.draft ? <Badge tone="accent">{t('draft')}</Badge> : null}
+        <Heading level={1}>
+          <Fact value={project.title} />
+        </Heading>
+        {project.confidentiality !== 'public' ? (
+          <p>{t(`confidential.${project.confidentiality}`)}</p>
+        ) : null}
+        <Section title={t('sections.overview')}>
+          <p>
+            <Fact value={project.overview} />
+          </p>
+        </Section>
+        <Section title={t('sections.role')}>
+          <p>
+            <Fact value={project.role} />
+          </p>
+        </Section>
+        {body.challenge ? (
+          <Section title={t('sections.challenge')}>
+            <Paragraphs text={body.challenge} />
+          </Section>
+        ) : null}
+        {body.solution ? (
+          <Section title={t('sections.solution')}>
+            <Paragraphs text={body.solution} />
+          </Section>
+        ) : null}
+        {body.architecture ? (
+          <Section title={t('sections.architecture')}>
+            <Paragraphs text={body.architecture} />
+          </Section>
+        ) : null}
+        <Section title={t('sections.techStack')}>
+          {project.techStack.map((group) => (
+            <div key={group.category} className="space-y-2">
+              <p>
+                <Fact value={group.category} />
+              </p>
+              <ul className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li key={item}>
+                    <Badge>{item}</Badge>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </Section>
+        <Section title={t('sections.keyFeatures')}>
+          <ul className="list-disc space-y-2 pl-5">
+            {project.keyFeatures.map((feature) => (
+              <li key={feature}>
+                <Fact value={feature} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+        <Section title={t('sections.results')}>
+          <ul className="space-y-3">
+            {project.results.map((result) => (
+              <li key={result.statement}>
+                <Fact value={result.statement} />
+                {result.metric ? (
+                  <>
+                    {' '}
+                    <Fact value={result.metric} />
+                  </>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </Section>
+        {screenshots.length > 0 ? (
+          <Section title={t('sections.screenshots')}>
+            {screenshots.map((item) => (
+              <figure key={item.src} className="space-y-2">
+                {/* File images are not wired yet; alt text keeps the section readable. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.src} alt={item.alt} width={item.width} height={item.height} />
+                {item.caption ? (
+                  <figcaption>
+                    <Fact value={item.caption} />
+                  </figcaption>
+                ) : null}
+              </figure>
+            ))}
+          </Section>
+        ) : null}
+        <nav aria-label={t('neighbors')} className="flex flex-wrap gap-4">
+          {previous ? (
+            <Link href={`/projects/${previous.slug}`}>
+              {t('previous', { title: previous.title })}
+            </Link>
+          ) : null}
+          {next ? (
+            <Link href={`/projects/${next.slug}`}>{t('next', { title: next.title })}</Link>
+          ) : null}
+          <Link href="/#contact">{t('contact')}</Link>
+        </nav>
+      </article>
+    </Container>
+  );
 }

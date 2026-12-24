@@ -84,7 +84,26 @@
     "title": "Projects",
     "draft": "Draft",
     "empty": "No featured projects are published yet.",
-    "all": "View all projects"
+    "all": "View all projects",
+    "sections": {
+      "overview": "Overview",
+      "role": "Role",
+      "challenge": "Challenge",
+      "solution": "Solution",
+      "architecture": "Architecture",
+      "techStack": "Tech Stack",
+      "keyFeatures": "Key Features",
+      "results": "Results",
+      "screenshots": "Screenshots"
+    },
+    "confidential": {
+      "anonymized": "This project is anonymized. Names and details that could identify a client are omitted.",
+      "nda": "This project is under NDA. Names and details that could identify a client are omitted."
+    },
+    "previous": "Previous: {title}",
+    "next": "Next: {title}",
+    "contact": "Contact",
+    "neighbors": "Project navigation"
   },
   "availability": {
     "status": {
