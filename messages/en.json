@@ -105,7 +105,8 @@
     "contact": "Contact",
     "neighbors": "Project navigation",
     "contents": "Contents",
-    "screenshotPending": "Screenshot pending"
+    "screenshotPending": "Screenshot pending",
+    "diagramPending": "Diagram pending"
   },
   "availability": {
     "status": {

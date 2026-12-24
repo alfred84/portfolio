@@ -58,7 +58,12 @@ export async function caseStudy(locale: Locale, slug: string) {
       return file !== undefined && existsSync(file);
     });
 
-  return { ...loaded, availableMedia };
+  const diagram = loaded.project.diagram;
+  const diagramFile = diagram && 'src' in diagram ? publicMediaPath(diagram.src) : undefined;
+  const availableDiagram =
+    !diagram || 'mermaid' in diagram ? true : diagramFile !== undefined && existsSync(diagramFile);
+
+  return { ...loaded, availableMedia, availableDiagram };
 }
 
 export function pinnedRepositories(locale: Locale) {

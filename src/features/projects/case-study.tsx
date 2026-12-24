@@ -7,6 +7,7 @@ import { Badge } from '@/shared/ui/badge';
 import { Container } from '@/shared/ui/container';
 import { Heading } from '@/shared/ui/heading';
 import { Link } from '@/shared/ui/link';
+import { Diagram } from './diagram';
 import { ProjectMedia } from './project-media';
 import { TableOfContents, type TocItem } from './table-of-contents';
 
@@ -16,6 +17,7 @@ interface CaseStudyProps {
   readonly previous?: Pick<Project, 'slug' | 'title'>;
   readonly next?: Pick<Project, 'slug' | 'title'>;
   readonly availableMedia?: readonly string[];
+  readonly availableDiagram?: boolean;
 }
 
 function Fact({ value }: { readonly value: string }) {
@@ -50,7 +52,14 @@ function Section({
 }
 
 /** Full write-up of one project. */
-export function CaseStudy({ project, body, previous, next, availableMedia }: CaseStudyProps) {
+export function CaseStudy({
+  project,
+  body,
+  previous,
+  next,
+  availableMedia,
+  availableDiagram = true,
+}: CaseStudyProps) {
   const t = useTranslations('projects');
   const screenshots = project.media ?? [];
   const contents: TocItem[] = [
@@ -97,9 +106,16 @@ export function CaseStudy({ project, body, previous, next, availableMedia }: Cas
               <Paragraphs text={body.solution} />
             </Section>
           ) : null}
-          {body.architecture ? (
+          {body.architecture || project.diagram ? (
             <Section id="architecture" title={t('sections.architecture')}>
-              <Paragraphs text={body.architecture} />
+              {body.architecture ? <Paragraphs text={body.architecture} /> : null}
+              {project.diagram ? (
+                <Diagram
+                  diagram={project.diagram}
+                  available={availableDiagram}
+                  missingLabel={t('diagramPending')}
+                />
+              ) : null}
             </Section>
           ) : null}
           <Section id="tech-stack" title={t('sections.techStack')}>

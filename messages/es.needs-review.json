@@ -87,5 +87,6 @@
   "projects.contact",
   "projects.neighbors",
   "projects.contents",
-  "projects.screenshotPending"
+  "projects.screenshotPending",
+  "projects.diagramPending"
 ]

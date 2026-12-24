@@ -105,7 +105,8 @@
     "contact": "Contacto",
     "neighbors": "Navegación de proyectos",
     "contents": "Contenido",
-    "screenshotPending": "Captura pendiente"
+    "screenshotPending": "Captura pendiente",
+    "diagramPending": "Diagrama pendiente"
   },
   "availability": {
     "status": {

@@ -209,6 +209,27 @@ describe('CaseStudy', () => {
     expect(screen.getByText('The client writes locally and syncs later.')).toBeVisible();
   });
 
+  it('FP-07: keeps Architecture when only a diagram is present', () => {
+    renderWithIntl(
+      <CaseStudy
+        project={{
+          ...harbor,
+          media: undefined,
+          diagram: {
+            mermaid: 'flowchart LR\n  Client --> Queue',
+            alt: 'Sync architecture',
+            description: 'The client writes locally and syncs later.',
+          },
+        }}
+        body={{ solution: body.solution }}
+      />,
+    );
+
+    expect(screen.getByRole('heading', { name: 'Architecture' })).toBeVisible();
+    expect(screen.queryByText('A queue syncs later.')).not.toBeInTheDocument();
+    expect(screen.getByText('The client writes locally and syncs later.')).toBeVisible();
+  });
+
   it('PB-03: labels a draft', () => {
     renderWithIntl(<CaseStudy project={{ ...harbor, draft: true }} body={body} />);
 

@@ -109,5 +109,5 @@ Filtering, search, comments, view counters.
 | `FP-05`, `FP-07`, `FP-10`, `FP-13` | `src/features/projects/case-study.test.tsx`        | Covered |
 | `FP-06`                            | `src/features/projects/table-of-contents.test.tsx` | Covered |
 | `FP-08`                            | `src/features/projects/project-media.test.tsx`     | Covered |
-| `FP-09`                            | `src/features/projects/diagram.test.tsx`           | Planned |
+| `FP-09`                            | `src/features/projects/diagram.test.tsx`           | Covered |
 | Journey and 404                    | `e2e/projects.spec.ts`                             | Covered |

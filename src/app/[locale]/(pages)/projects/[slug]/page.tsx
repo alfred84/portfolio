@@ -47,6 +47,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       previous={loaded.previous}
       next={loaded.next}
       availableMedia={loaded.availableMedia}
+      availableDiagram={loaded.availableDiagram}
     />
   );
 }

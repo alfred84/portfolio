@@ -50,4 +50,18 @@ describe('ProjectMedia', () => {
     expect(screen.getByText('TODO(me): screenshot path')).toBeVisible();
     expect(screen.getByText('TODO(me): what the screenshot shows')).toBeVisible();
   });
+
+  it('FP-08: shows a screenshot caption', () => {
+    renderWithIntl(<ProjectMedia {...screenshot} available caption="Local list" />);
+
+    expect(screen.getByText('Local list')).toBeVisible();
+  });
+
+  it('FP-12: shows a TODO(me) screenshot caption as a placeholder', () => {
+    renderWithIntl(
+      <ProjectMedia {...screenshot} available caption="TODO(me): what the caption should say" />,
+    );
+
+    expect(screen.getByText('TODO(me): what the caption should say')).toBeVisible();
+  });
 });

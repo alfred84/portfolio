@@ -107,4 +107,50 @@ describe('Diagram', () => {
     });
     expect(screen.getByText('The client writes locally and syncs later.')).toBeVisible();
   });
+
+  it('FP-09: keeps a TODO(me) mermaid source and description visible', () => {
+    renderWithIntl(
+      <Diagram
+        diagram={{
+          mermaid: 'TODO(me): diagram source',
+          alt: 'Sync architecture',
+          description: 'TODO(me): diagram description',
+        }}
+        available
+        missingLabel="Diagram pending"
+      />,
+    );
+
+    expect(screen.getByText('TODO(me): diagram source')).toBeVisible();
+    expect(screen.getByText('TODO(me): diagram description')).toBeVisible();
+    expect(renderDiagram).not.toHaveBeenCalled();
+  });
+
+  it('FP-09: keeps a TODO(me) static source and alt text visible', () => {
+    renderWithIntl(
+      <Diagram
+        diagram={{
+          src: 'TODO(me): diagram path',
+          alt: 'TODO(me): what the diagram shows',
+          description: 'The client writes locally and syncs later.',
+        }}
+        available
+        missingLabel="Diagram pending"
+      />,
+    );
+
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.getByText('Diagram pending')).toBeVisible();
+    expect(screen.getByText('TODO(me): diagram path')).toBeVisible();
+    expect(screen.getByText('TODO(me): what the diagram shows')).toBeVisible();
+  });
+
+  it('PF-06: ignores an intersection that is still off screen', () => {
+    renderWithIntl(<Diagram diagram={mermaidDiagram} available missingLabel="Diagram pending" />);
+
+    if (!notify || !observed) throw new Error('Missing observer');
+    notify([{ target: observed, isIntersecting: false }]);
+
+    expect(renderDiagram).not.toHaveBeenCalled();
+  });
 });
