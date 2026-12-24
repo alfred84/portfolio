@@ -161,6 +161,39 @@ const evidenceStatement = z.object({
   evidence: z.string().min(1),
 });
 
+const resumeFiles = z.object({
+  resume: z
+    .object({
+      en: z.object({ path: z.string() }).optional(),
+      es: z.object({ path: z.string() }).optional(),
+    })
+    .optional(),
+});
+
+function publicResumePath(href: string): string {
+  return href.startsWith('/') ? `public${href}` : `public/${href}`;
+}
+
+function checkResumeFiles({ siteConfig, pathExists }: ContentCheckInput): Finding[] {
+  if (!pathExists) return [];
+  const parsed = resumeFiles.safeParse(siteConfig);
+  if (!parsed.success || !parsed.data.resume) return [];
+
+  return (['en', 'es'] as const).flatMap((locale): Finding[] => {
+    const file = parsed.data.resume?.[locale];
+    if (!file || pathExists(publicResumePath(file.path))) return [];
+
+    return [
+      {
+        severity: 'error',
+        file: 'content/site.config.ts',
+        field: `resume.${locale}.path`,
+        message: `names a missing file ${file.path}`,
+      },
+    ];
+  });
+}
+
 function checkEvidence({ documents, pathExists }: ContentCheckInput): Finding[] {
   if (!pathExists) return [];
 
@@ -230,6 +263,7 @@ export function checkContent(
     }),
 
     ...checkEvidence(input),
+    ...checkResumeFiles(input),
     ...checkMessageReview(input, blocks('es')),
     ...documents
       .filter((document) => hasFlag(document, 'needsReview'))

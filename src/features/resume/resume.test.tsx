@@ -95,4 +95,34 @@ describe('Resume', () => {
 
     expect(screen.queryByRole('link', { name: /PDF/i })).not.toBeInTheDocument();
   });
+
+  it('RS-01: shows placeholders, a past confidential role and a skill without context', () => {
+    renderWithIntl(
+      <Resume
+        name="Ada Example"
+        title="TODO(me): professional title"
+        summary={['TODO(me): first about paragraph', 'TODO(me): second about paragraph']}
+        roles={[
+          {
+            title: 'Senior engineer',
+            confidential: true,
+            description: 'A regulated payments platform',
+            start: '2021-01',
+            end: 'TODO(me): end month as YYYY-MM',
+            remote: false,
+            highlights: ['TODO(me): first impact of this role', 'Shipped the billing service.'],
+          },
+        ]}
+        skills={{ backend: [{ name: 'Node.js' }] }}
+        certifications={[{ name: 'Example certification', issuer: 'Example issuer', year: 2024 }]}
+      />,
+    );
+
+    expect(screen.getByText('TODO(me): professional title')).toBeVisible();
+    expect(screen.getByText('A regulated payments platform')).toBeVisible();
+    expect(screen.getByText('TODO(me): end month as YYYY-MM')).toBeVisible();
+    expect(screen.getByText('Node.js')).toBeVisible();
+    expect(screen.getByText('Example certification')).toBeVisible();
+    expect(screen.queryByRole('link', { name: /Verify/ })).not.toBeInTheDocument();
+  });
 });

@@ -68,6 +68,13 @@
     "methodology": "Methodology",
     "security-accessibility": "Security and accessibility"
   },
+  "resume": {
+    "summary": "Summary",
+    "experience": "Experience",
+    "skills": "Skills",
+    "download": "PDF, {language}, {size}",
+    "language": { "en": "English", "es": "Spanish" }
+  },
   "availability": {
     "status": {
       "open": "Open to work",

@@ -45,6 +45,6 @@ Generating the PDF from content, download tracking.
 
 | Requirement        | Test                                               | Status  |
 | ------------------ | -------------------------------------------------- | ------- |
-| `RS-01` to `RS-04` | `src/features/resume/resume.test.tsx`              | Planned |
-| `RS-05`            | `src/infrastructure/content/content-check.test.ts` | Planned |
-| `RS-06`            | `e2e/resume.spec.ts`                               | Planned |
+| `RS-01` to `RS-04` | `src/features/resume/resume.test.tsx`              | Covered |
+| `RS-05`            | `src/infrastructure/content/content-check.test.ts` | Covered |
+| `RS-06`            | `e2e/resume.spec.ts`                               | Covered |

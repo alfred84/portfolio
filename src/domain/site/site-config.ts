@@ -16,6 +16,22 @@ export const siteConfigSchema = z.strictObject({
     repository: orPlaceholder(webAddress),
   }),
   availability: availabilitySchema,
+  resume: z
+    .strictObject({
+      en: z
+        .strictObject({
+          path: z.string().regex(/^\/.+\.pdf$/),
+          fileName: z.string().min(1),
+        })
+        .optional(),
+      es: z
+        .strictObject({
+          path: z.string().regex(/^\/.+\.pdf$/),
+          fileName: z.string().min(1),
+        })
+        .optional(),
+    })
+    .optional(),
 });
 
 export type SiteConfig = z.infer<typeof siteConfigSchema>;

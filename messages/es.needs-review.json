@@ -57,5 +57,11 @@
   "approach.architecture",
   "approach.quality",
   "approach.methodology",
-  "approach.security-accessibility"
+  "approach.security-accessibility",
+  "resume.summary",
+  "resume.experience",
+  "resume.skills",
+  "resume.download",
+  "resume.language.en",
+  "resume.language.es"
 ]
