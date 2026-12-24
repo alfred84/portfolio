@@ -1,5 +1,6 @@
 import 'server-only';
 import path from 'node:path';
+import { loadApproach } from '@/application/approach/load-approach';
 import { loadExperience } from '@/application/experience/load-experience';
 import { loadProfile } from '@/application/profile/load-profile';
 import { loadSkills } from '@/application/skill/load-skills';
@@ -18,4 +19,8 @@ export function skills(locale: Locale) {
 
 export function experience(locale: Locale) {
   return loadExperience(repository, locale);
+}
+
+export function approach(locale: Locale) {
+  return loadApproach(repository, locale);
 }

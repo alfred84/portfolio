@@ -53,5 +53,9 @@
   "experience.remote",
   "experience.onSite",
   "experience.viewResume",
-  "experience.timeline"
+  "experience.timeline",
+  "approach.architecture",
+  "approach.quality",
+  "approach.methodology",
+  "approach.security-accessibility"
 ]

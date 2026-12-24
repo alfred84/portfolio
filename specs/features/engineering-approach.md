@@ -43,6 +43,6 @@ Long essays. Those belong to the blog.
 
 | Requirement               | Test                                               | Status  |
 | ------------------------- | -------------------------------------------------- | ------- |
-| `EA-01`, `EA-03`, `EA-05` | `src/features/approach/approach.test.tsx`          | Planned |
-| `EA-02`                   | `src/domain/approach/approach.test.ts`             | Planned |
-| `EA-04`                   | `src/infrastructure/content/content-check.test.ts` | Planned |
+| `EA-01`, `EA-03`, `EA-05` | `src/features/approach/approach.test.tsx`          | Covered |
+| `EA-02`                   | `src/domain/approach/approach.test.ts`             | Covered |
+| `EA-04`                   | `src/infrastructure/content/content-check.test.ts` | Covered |

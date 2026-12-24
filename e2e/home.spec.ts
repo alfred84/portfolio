@@ -30,3 +30,13 @@ test('AV-03: the hero and the contact section state the availability status in t
   await expect(contact.getByText('Remote')).toBeVisible();
   await expect(contact.getByText(/America\/New_York \(UTC[+-]\d{2}:\d{2}\)/)).toBeVisible();
 });
+
+test('EA-01: the approach section shows the four topics', async ({ page }) => {
+  await page.goto('/');
+  const approach = page.locator('#approach');
+
+  await expect(approach.getByRole('heading', { name: 'Architecture' })).toBeVisible();
+  await expect(approach.getByRole('heading', { name: 'Quality' })).toBeVisible();
+  await expect(approach.getByRole('heading', { name: 'Methodology' })).toBeVisible();
+  await expect(approach.getByRole('heading', { name: 'Security and accessibility' })).toBeVisible();
+});

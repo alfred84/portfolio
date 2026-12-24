@@ -62,6 +62,12 @@
     "viewResume": "Ver currículum",
     "timeline": "Puestos"
   },
+  "approach": {
+    "architecture": "Arquitectura",
+    "quality": "Calidad",
+    "methodology": "Metodología",
+    "security-accessibility": "Seguridad y accesibilidad"
+  },
   "availability": {
     "status": {
       "open": "Disponible para trabajar",

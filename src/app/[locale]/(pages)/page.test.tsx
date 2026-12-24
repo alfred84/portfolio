@@ -24,6 +24,7 @@ vi.mock('@/composition/site', () => ({
     links: {
       github: 'https://github.com/example',
       linkedin: 'https://www.linkedin.com/in/example',
+      repository: 'https://github.com/example/portfolio',
     },
   },
 }));
@@ -53,6 +54,25 @@ vi.mock('@/composition/content', () => ({
           remote: true,
           highlights: ['Led the rewrite.', 'Cut the release cycle.'],
         },
+      ],
+    }),
+  approach: () =>
+    Promise.resolve({
+      architecture: [
+        { text: 'Domain rules stay independent of the framework.' },
+        { text: 'Boundaries are enforced by lint.' },
+      ],
+      quality: [
+        { text: 'Requirements have tests named after their IDs.' },
+        { text: 'Coverage gates fail the build.' },
+      ],
+      methodology: [
+        { text: 'AI assists the work and a person reviews every change.' },
+        { text: 'Specs change before behavior changes.' },
+      ],
+      'security-accessibility': [
+        { text: 'Pages meet WCAG 2.2 AA in both themes.' },
+        { text: 'Secrets stay in server environment variables.' },
       ],
     }),
 }));

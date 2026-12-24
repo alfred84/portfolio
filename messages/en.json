@@ -62,6 +62,12 @@
     "viewResume": "View resume",
     "timeline": "Roles"
   },
+  "approach": {
+    "architecture": "Architecture",
+    "quality": "Quality",
+    "methodology": "Methodology",
+    "security-accessibility": "Security and accessibility"
+  },
   "availability": {
     "status": {
       "open": "Open to work",

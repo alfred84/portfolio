@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { orPlaceholder } from '../content/placeholder';
 
 export const APPROACH_TOPICS = [
   'architecture',
@@ -7,15 +8,21 @@ export const APPROACH_TOPICS = [
   'security-accessibility',
 ] as const;
 
-export const approachSchema = z.never();
+const statementSchema = z.strictObject({
+  text: orPlaceholder(z.string().min(1).max(160)),
+  evidence: z.string().min(1).optional(),
+});
 
-export interface Statement {
-  readonly text: string;
-  readonly evidence?: string;
-}
+const topic = z.array(statementSchema).min(2).max(4);
 
+export const approachSchema = z.strictObject({
+  architecture: topic,
+  quality: topic,
+  methodology: topic,
+  'security-accessibility': topic,
+  needsReview: z.boolean().optional(),
+});
+
+export type Statement = z.infer<typeof statementSchema>;
 export type ApproachTopic = (typeof APPROACH_TOPICS)[number];
-
-export type Approach = Readonly<Record<ApproachTopic, readonly Statement[]>> & {
-  readonly needsReview?: boolean;
-};
+export type Approach = z.infer<typeof approachSchema>;

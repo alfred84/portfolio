@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { APPROACH_TOPICS } from '@/domain/approach/approach';
 import type { ContentDocument } from '@/domain/content/content-document';
 import { isPlaceholder } from '@/domain/content/placeholder';
 import { DEFAULT_LOCALE, LOCALES, type Locale } from '@/domain/locale/locale';
@@ -153,6 +154,42 @@ function checkMessageReview(
   return [...stale, { severity: 'warning', file, message }];
 }
 
+const approachData = z.record(z.string(), z.unknown());
+const topicStatements = z.array(z.unknown());
+const evidenceStatement = z.object({
+  text: z.string(),
+  evidence: z.string().min(1),
+});
+
+function checkEvidence({ documents, pathExists }: ContentCheckInput): Finding[] {
+  if (!pathExists) return [];
+
+  return documents.flatMap((document) => {
+    if (document.collection !== 'data' || document.slug !== 'approach') return [];
+    const data = approachData.safeParse(document.data);
+    if (!data.success) return [];
+
+    return APPROACH_TOPICS.flatMap((topic) => {
+      const statements = topicStatements.safeParse(data.data[topic]);
+      if (!statements.success) return [];
+
+      return statements.data.flatMap((item, index): Finding[] => {
+        const statement = evidenceStatement.safeParse(item);
+        if (!statement.success || pathExists(statement.data.evidence)) return [];
+
+        return [
+          {
+            severity: 'error',
+            file: document.file,
+            field: `${topic}.${index}.evidence`,
+            message: `${statement.data.text} names a missing evidence path`,
+          },
+        ];
+      });
+    });
+  });
+}
+
 /**
  * Compares the languages and finds unfinished text.
  *
@@ -192,6 +229,7 @@ export function checkContent(
       return placeholders(document.file, texts, documentBlocks(document));
     }),
 
+    ...checkEvidence(input),
     ...checkMessageReview(input, blocks('es')),
     ...documents
       .filter((document) => hasFlag(document, 'needsReview'))
