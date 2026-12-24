@@ -160,6 +160,33 @@ describe('CaseStudy', () => {
     expect(screen.getByRole('link', { name: /Contact/ })).toBeVisible();
   });
 
+  it('FP-06: lists the rendered sections in the table of contents', () => {
+    renderWithIntl(<CaseStudy project={harbor} body={body} />);
+
+    const contents = screen.getByRole('navigation', { name: 'Contents' });
+    expect(contents).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Overview' })).toHaveAttribute(
+      'href',
+      expect.stringContaining('#overview'),
+    );
+    expect(screen.getByRole('heading', { name: 'Overview' })).toHaveAttribute('id', 'overview');
+    expect(screen.getByRole('heading', { name: 'Screenshots' })).toHaveAttribute(
+      'id',
+      'screenshots',
+    );
+  });
+
+  it('FP-07: leaves an omitted section out of the table of contents', () => {
+    renderWithIntl(
+      <CaseStudy project={{ ...harbor, media: undefined }} body={{ solution: body.solution }} />,
+    );
+
+    const contents = screen.getByRole('navigation', { name: 'Contents' });
+    expect(contents).toBeVisible();
+    expect(screen.queryByRole('link', { name: 'Challenge' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Solution' })).toBeVisible();
+  });
+
   it('PB-03: labels a draft', () => {
     renderWithIntl(<CaseStudy project={{ ...harbor, draft: true }} body={body} />);
 
