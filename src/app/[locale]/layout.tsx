@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { locales } from '@/composition/site';
+import { locales, siteConfig } from '@/composition/site';
+import { SiteShell } from '@/features/shell/site-shell';
 import { env } from '@/shared/config/env';
 import { fontVariables } from '@/shared/ui/fonts';
 import { ThemeProvider } from '@/shared/ui/theme-provider';
@@ -30,7 +32,13 @@ export default async function LocaleLayout({ children }: Readonly<{ children: Re
   return (
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <NextIntlClientProvider messages={null}>
+          <ThemeProvider>
+            <SiteShell site={siteConfig} locales={locales}>
+              {children}
+            </SiteShell>
+          </ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

@@ -1,1 +1,21 @@
-["meta.title", "meta.description", "home.title", "home.status"]
+[
+  "meta.title",
+  "meta.description",
+  "shell.skipToContent",
+  "shell.mainNavigation",
+  "shell.footerNavigation",
+  "shell.email",
+  "shell.builtWith",
+  "shell.sections.about",
+  "shell.sections.projects",
+  "shell.sections.skills",
+  "shell.sections.experience",
+  "shell.sections.approach",
+  "shell.sections.contact",
+  "notFound.title",
+  "notFound.description",
+  "notFound.home",
+  "home.title",
+  "home.status",
+  "home.sectionPending"
+]

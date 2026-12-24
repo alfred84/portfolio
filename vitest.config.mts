@@ -13,6 +13,8 @@ export default defineConfig({
     setupFiles: ['./vitest.setup.ts'],
     restoreMocks: true,
     unstubEnvs: true,
+    // next-intl imports `next/navigation` without an extension, which only Vite resolves.
+    server: { deps: { inline: ['next-intl'] } },
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],

@@ -146,6 +146,11 @@
 }
 
 @layer base {
+  /* Keeps anchors and focused elements clear of the sticky header. */
+  html {
+    scroll-padding-top: 5rem;
+  }
+
   body {
     @apply bg-bg font-sans text-body text-fg antialiased;
   }
