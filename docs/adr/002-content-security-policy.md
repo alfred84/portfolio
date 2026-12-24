@@ -1,6 +1,6 @@
 # ADR 002: Static pages with a CSP without nonces
 
-- Status: Accepted. The handling of inline scripts is decided by task T-208.
+- Status: Accepted. Inline scripts were decided by the test at the end.
 - Date: 2026-12-23
 
 ## Context
@@ -65,4 +65,18 @@ style attributes.
 
 ## Result of T-208
 
-Pending.
+Measured on 2026-12-23 with a production build of Next.js 16.5.3:
+
+| Page          | Rendered   | Inline scripts | Compared with                           |
+| ------------- | ---------- | -------------- | --------------------------------------- |
+| `/en`         | Build time | 9              | The same page requested again: 0 differ |
+| `/es`         | Build time | 9              | `/en`: 5 differ                         |
+| `/en/unknown` | On request | 3              | Another unknown address: 1 differs      |
+| `/unknown`    | Build time | 6              | -                                       |
+
+Hashes do not work on every page. A page rendered on request, such as the localized
+404 page, has a script that changes with the address, so its hash cannot be known
+at build time. The hashes of the other pages change with their content, and
+would need a separate header per page, written after the build for each host.
+
+Result: `script-src` uses `'unsafe-inline'`, as decided in point 5.
