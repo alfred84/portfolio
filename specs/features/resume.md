@@ -13,14 +13,14 @@ A web view and a PDF. Recruiters usually need the PDF for their own systems.
 
 ## Requirements
 
-| ID      | Requirement                                                                                          |
-| ------- | ---------------------------------------------------------------------------------------------------- |
-| `RS-01` | `/resume` shows summary, experience, skills and certifications from the same content as Home.        |
-| `RS-02` | A download link gives the English PDF. The Spanish page offers the Spanish PDF first when it exists. |
-| `RS-03` | The link text states format, language and file size.                                                 |
-| `RS-04` | The downloaded file has a descriptive name from config, not a generic one.                           |
-| `RS-05` | `content:check` fails when a configured PDF is missing. Without one, no download link is rendered.   |
-| `RS-06` | The page has a print style: no header, footer or controls, and dark text on white.                   |
+| ID      | Requirement                                                                                                                            |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `RS-01` | `/resume` shows the profile about paragraphs as the summary, plus experience, skills and certifications from the same content as Home. |
+| `RS-02` | A download link gives the English PDF. The Spanish page offers the Spanish PDF first when it exists.                                   |
+| `RS-03` | The link text states format, language and file size.                                                                                   |
+| `RS-04` | The downloaded file has a descriptive name from config, not a generic one.                                                             |
+| `RS-05` | `content:check` fails when a configured PDF is missing. Without one, no download link is rendered.                                     |
+| `RS-06` | The page has a print style: no header, footer or controls, and dark text on white.                                                     |
 
 ## Acceptance criteria
 
@@ -43,8 +43,8 @@ Generating the PDF from content, download tracking.
 
 ## Traceability
 
-| Requirement               | Test                                               | Status  |
-| ------------------------- | -------------------------------------------------- | ------- |
-| `RS-01`, `RS-02`, `RS-03` | `src/features/resume/resume.test.tsx`              | Planned |
-| `RS-04`, `RS-06`          | `e2e/resume.spec.ts`                               | Planned |
-| `RS-05`                   | `src/infrastructure/content/content-check.test.ts` | Planned |
+| Requirement        | Test                                               | Status  |
+| ------------------ | -------------------------------------------------- | ------- |
+| `RS-01` to `RS-04` | `src/features/resume/resume.test.tsx`              | Planned |
+| `RS-05`            | `src/infrastructure/content/content-check.test.ts` | Planned |
+| `RS-06`            | `e2e/resume.spec.ts`                               | Planned |
