@@ -44,6 +44,22 @@ describe('projectSchema', () => {
     expect(projectSchema.parse(valid)).toEqual(valid);
   });
 
+  it('FP-09: accepts a mermaid diagram that has alt text and a description', () => {
+    const diagram = {
+      mermaid: 'flowchart LR\n  Client --> Queue',
+      alt: 'Sync architecture',
+      description: 'The client writes locally and syncs later.',
+    };
+
+    expect(problemsOf({ ...valid, diagram })).toEqual([]);
+  });
+
+  it('FP-09: rejects a mermaid diagram without alt text and a description', () => {
+    expect(
+      problemsOf({ ...valid, diagram: { mermaid: 'flowchart LR\n  Client --> Queue' } }),
+    ).toEqual(['diagram']);
+  });
+
   it('FP-01: accepts TODO(me) placeholders in required text fields', () => {
     expect(
       problemsOf({

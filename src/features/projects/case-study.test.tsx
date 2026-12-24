@@ -190,6 +190,25 @@ describe('CaseStudy', () => {
     );
   });
 
+  it('FP-09: shows a diagram description in the architecture section', () => {
+    renderWithIntl(
+      <CaseStudy
+        project={{
+          ...harbor,
+          diagram: {
+            src: '/projects/offline-notes/architecture.svg',
+            alt: 'Sync architecture',
+            description: 'The client writes locally and syncs later.',
+          },
+        }}
+        body={body}
+      />,
+    );
+
+    expect(screen.getByRole('heading', { name: 'Architecture' })).toBeVisible();
+    expect(screen.getByText('The client writes locally and syncs later.')).toBeVisible();
+  });
+
   it('PB-03: labels a draft', () => {
     renderWithIntl(<CaseStudy project={{ ...harbor, draft: true }} body={body} />);
 
