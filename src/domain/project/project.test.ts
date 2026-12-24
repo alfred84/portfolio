@@ -71,9 +71,9 @@ describe('projectSchema', () => {
   });
 
   it('FP-01: rejects an unknown field, which is usually a misspelled one', () => {
-    expect(problemsOf({ ...valid, tecnologies: [] }).join(' ')).toMatch(
-      /tecnologies|unrecognized/i,
-    );
+    const result = projectSchema.safeParse({ ...valid, tecnologies: [] });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues.map((issue) => issue.message).join(' ')).toMatch(/tecnologies/);
   });
 
   it('FP-11: rejects a repository link on an anonymized project', () => {

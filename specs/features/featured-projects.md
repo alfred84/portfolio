@@ -103,7 +103,7 @@ Filtering, search, comments, view counters.
 
 | Requirement                        | Test                                               | Status  |
 | ---------------------------------- | -------------------------------------------------- | ------- |
-| `FP-01`, `FP-11`                   | `src/domain/project/project.test.ts`               | Planned |
+| `FP-01`, `FP-11`                   | `src/domain/project/project.test.ts`               | Covered |
 | `FP-02`                            | `src/application/projects/list-projects.test.ts`   | Planned |
 | `FP-03`, `FP-04`, `FP-12`          | `src/features/projects/project-card.test.tsx`      | Planned |
 | `FP-05`, `FP-07`, `FP-10`, `FP-13` | `src/features/projects/case-study.test.tsx`        | Planned |
