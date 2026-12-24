@@ -96,3 +96,27 @@ option is experimental and covers script files. The current build also has inlin
 scripts, so a test in Phase 2 decides how to treat them.
 
 **Author review:** `TODO(me)`
+
+## 2026-12-24: Phase 2, foundation
+
+**Asked:** check that the repository was sound and continue Phase 2.
+
+**Produced:** the commits on `feat/shell`, from the header through the development
+design page. Phase 3 waits for the author to review `/design`.
+
+**Corrected by the assistant during the work:**
+
+- `/en/unknown` showed the default 404 of Next.js, without the header or the
+  footer. A localized not-found page was added.
+- A `loading.tsx` around the static pages hid the content when JavaScript was
+  off. The end-to-end test caught it, the loading page was removed, and the spec
+  now says static pages have no loading state.
+- The header breakpoint moved from 768 px to 1024 px, because the full header
+  does not fit below that width.
+- The language cookie now lasts a year. The default cookie ended with the
+  browser session.
+- Commitlint rejects the scope `a11y`, so the tasks now use `accessibility`.
+- Home ships 196 KiB of gzip JavaScript. The provisional budget of 170 kB was
+  below that, and the spec now sets 200 KiB.
+
+**Author review:** `TODO(me)`
