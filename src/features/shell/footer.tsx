@@ -6,6 +6,7 @@ import { Badge } from '@/shared/ui/badge';
 import { Container } from '@/shared/ui/container';
 import { Link } from '@/shared/ui/link';
 import { Preferences } from './preferences';
+import type { SectionLabels } from './section-ids';
 import { SectionLinks } from './section-links';
 
 interface FooterProps {
@@ -32,6 +33,15 @@ function ProfileLink({ value, href = value, children }: ProfileLinkProps) {
 
 export function Footer({ name, links, locales }: FooterProps) {
   const t = useTranslations('shell');
+  const sections = useTranslations('shell.sections');
+  const labels: SectionLabels = {
+    about: sections('about'),
+    projects: sections('projects'),
+    skills: sections('skills'),
+    experience: sections('experience'),
+    approach: sections('approach'),
+    contact: sections('contact'),
+  };
 
   return (
     <footer className="border-t border-border py-10 text-small text-fg-muted">
@@ -39,7 +49,7 @@ export function Footer({ name, links, locales }: FooterProps) {
         <div className="space-y-4">
           <p className="font-semibold text-fg">{name}</p>
           <nav aria-label={t('footerNavigation')}>
-            <SectionLinks className="flex flex-wrap gap-x-5 gap-y-1" />
+            <SectionLinks className="flex flex-wrap gap-x-5 gap-y-1" labels={labels} />
           </nav>
           <p>
             {t.rich('builtWith', {

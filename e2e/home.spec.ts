@@ -53,6 +53,15 @@ test('CT-01: the contact section shows availability, email, GitHub and LinkedIn'
   await expect(contact.getByRole('form')).toHaveCount(0);
 });
 
+test('SH-03: the Skills link is current when Skills fills the viewport', async ({ page }) => {
+  await page.goto('/en');
+  await page.locator('#skills').scrollIntoViewIfNeeded();
+
+  await expect(
+    page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Skills' }),
+  ).toHaveAttribute('aria-current', 'location');
+});
+
 test('EA-01: the approach section shows the four topics', async ({ page }) => {
   await page.goto('/');
   const approach = page.locator('#approach');

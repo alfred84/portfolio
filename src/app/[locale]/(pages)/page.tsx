@@ -5,7 +5,7 @@ import { About } from '@/features/about/about';
 import { Approach } from '@/features/approach/approach';
 import { ContactLinks } from '@/features/contact/contact-links';
 import { Hero } from '@/features/hero/hero';
-import { SECTION_IDS } from '@/features/shell/section-links';
+import { SECTION_IDS } from '@/features/shell/section-ids';
 import { Experience } from '@/features/experience/experience';
 import { Skills } from '@/features/skills/skills';
 import { Section } from '@/shared/ui/section';

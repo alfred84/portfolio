@@ -12,6 +12,7 @@ interface LinkProps {
   readonly variant?: 'text' | 'plain' | ControlVariant;
   readonly download?: boolean;
   readonly className?: string;
+  readonly 'aria-current'?: 'location';
   readonly children: ReactNode;
 }
 
@@ -30,25 +31,32 @@ function linkStyles(variant: NonNullable<LinkProps['variant']>): string {
  * Internal addresses have no language prefix: `/projects`, `/#contact`. Opens in the
  * same tab in every case, so the back button always works.
  */
-export function Link({ href, variant = 'text', download, className, children }: LinkProps) {
+export function Link({
+  href,
+  variant = 'text',
+  download,
+  className,
+  children,
+  'aria-current': ariaCurrent,
+}: LinkProps) {
   const styles = clsx(linkStyles(variant), className);
 
   if (EXTERNAL.test(href)) {
     return (
-      <a href={href} rel="noopener noreferrer" className={styles}>
+      <a href={href} rel="noopener noreferrer" aria-current={ariaCurrent} className={styles}>
         {children}
       </a>
     );
   }
   if (download || OTHER_SCHEME.test(href)) {
     return (
-      <a href={href} download={download} className={styles}>
+      <a href={href} download={download} aria-current={ariaCurrent} className={styles}>
         {children}
       </a>
     );
   }
   return (
-    <LocaleLink href={href} className={styles}>
+    <LocaleLink href={href} aria-current={ariaCurrent} className={styles}>
       {children}
     </LocaleLink>
   );

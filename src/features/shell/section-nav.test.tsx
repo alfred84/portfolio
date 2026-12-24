@@ -1,7 +1,17 @@
 import { screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderWithIntl } from '@/shared/testing/render-with-intl';
-import { SECTION_IDS, SectionLinks } from './section-links';
+import { SECTION_IDS, type SectionLabels } from './section-ids';
+import { SectionLinks } from './section-links';
+
+const labels: SectionLabels = {
+  about: 'About',
+  projects: 'Projects',
+  skills: 'Skills',
+  experience: 'Experience',
+  approach: 'Approach',
+  contact: 'Contact',
+};
 
 const pathname = vi.hoisted(() => ({ current: '/' }));
 
@@ -51,7 +61,7 @@ function renderNav() {
   return renderWithIntl(
     <>
       <nav aria-label="Main">
-        <SectionLinks />
+        <SectionLinks labels={labels} />
       </nav>
       {SECTION_IDS.map((id) => (
         <section key={id} id={id} aria-label={id} />
