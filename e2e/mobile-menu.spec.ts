@@ -42,8 +42,8 @@ test('SH-06: a link closes the menu and shows its section', async ({ page }) => 
   await expect(page.getByRole('heading', { level: 2, name: 'Approach' })).toBeInViewport();
 });
 
-test.describe('from 768 px', () => {
-  test.use({ viewport: { width: 768, height: 740 } });
+test.describe('from 1024 px', () => {
+  test.use({ viewport: { width: 1024, height: 740 } });
 
   test('SH-05: the links are in the header and there is no menu button', async ({ page }) => {
     await page.goto('/en');

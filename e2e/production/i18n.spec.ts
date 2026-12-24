@@ -28,4 +28,5 @@ test('IN-12, IN-13: no page mentions the disabled locale', async ({ page }) => {
   expect(response?.headers().link ?? '').not.toContain('hreflang');
   await expect(page.locator('link[hreflang]')).toHaveCount(0);
   await expect(page.locator('a[href^="/es"]')).toHaveCount(0);
+  await expect(page.getByText('Español')).toHaveCount(0);
 });

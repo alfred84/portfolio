@@ -1,7 +1,13 @@
 import { screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { renderWithIntl } from '@/shared/testing/render-with-intl';
 import { Footer } from './footer';
+
+vi.mock('next/navigation', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  usePathname: () => '/en',
+  useRouter: () => ({}),
+}));
 
 const links = {
   github: 'https://github.com/example',
@@ -14,6 +20,14 @@ const linkIn = (name: RegExp | string) =>
   within(screen.getByRole('contentinfo')).getByRole('link', { name });
 
 describe('Footer', () => {
+  it('SH-08: has the theme toggle and the language switcher', () => {
+    renderWithIntl(<Footer name="Ada Example" links={links} locales={['en', 'es']} />);
+
+    const footer = screen.getByRole('contentinfo');
+    expect(within(footer).getByRole('group', { name: 'Theme' })).toBeVisible();
+    expect(linkIn('Español')).toBeVisible();
+  });
+
   it('SH-08: links to the profiles, the email and the source code', () => {
     renderWithIntl(<Footer name="Ada Example" links={links} locales={['en']} />);
 

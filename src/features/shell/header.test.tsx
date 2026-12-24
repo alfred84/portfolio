@@ -1,9 +1,23 @@
 import { screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { renderWithIntl } from '@/shared/testing/render-with-intl';
 import { Header } from './header';
 
+vi.mock('next/navigation', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  usePathname: () => '/en',
+  useRouter: () => ({}),
+}));
+
 describe('Header', () => {
+  it('SH-01: has the theme toggle and the language switcher', () => {
+    renderWithIntl(<Header name="Ada Example" locales={['en', 'es']} />);
+
+    const banner = screen.getByRole('banner');
+    expect(within(banner).getByRole('group', { name: 'Theme' })).toBeVisible();
+    expect(within(banner).getByRole('link', { name: 'Español' })).toBeVisible();
+  });
+
   it('SH-01: shows the name as the link to Home', () => {
     renderWithIntl(<Header name="Ada Example" locales={['en']} />);
 
