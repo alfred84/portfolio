@@ -78,24 +78,25 @@ table of its spec.
 
 ## Phase 5: contact, blog, SEO
 
-| Task  | Work                                        | Spec                                                   | Commit              |
-| ----- | ------------------------------------------- | ------------------------------------------------------ | ------------------- |
-| T-501 | Contact message schema                      | `CT-02`, `CT-12`                                       | Red/green `contact` |
-| T-502 | `SendContactMessage` with fake ports        | `CT-03`, `CT-05` to `CT-09`                            | Red/green `contact` |
-| T-503 | Resend and console notifiers                | `CT-12`, `SC-05`                                       | Red/green `contact` |
-| T-504 | Turnstile verifier                          | `CT-06`                                                | Red/green `contact` |
-| T-505 | Upstash and in-memory rate limiters         | `CT-07`, `CT-08`                                       | Red/green `contact` |
-| T-506 | Server Action and redacted logs             | `CT-13`                                                | Red/green `contact` |
-| T-507 | Accessible form                             | `CT-04`, `CT-10`, `CT-11`, `CT-14`, `AX-08`            | Red/green `contact` |
-| T-508 | Post schema, listing, tags, header link     | `BL-01` to `BL-03`, `BL-06`, `BL-09`, `PB-02`, `PB-03` | Red/green `blog`    |
-| T-509 | Post page with highlighting and contents    | `BL-04`, `BL-05`                                       | Red/green `blog`    |
-| T-510 | RSS and empty state                         | `BL-07`, `BL-08`, `PB-02`                              | Red/green `blog`    |
-| T-511 | Example draft and `docs/content-backlog.md` | `BL-03`                                                | `docs(blog)`        |
-| T-512 | Metadata and alternates                     | `SE-01`, `SE-02`, `SE-08`, `IN-12`                     | Red/green `seo`     |
-| T-513 | Social images                               | `SE-03`, `PB-02`                                       | Red/green `seo`     |
-| T-514 | Sitemap and robots                          | `SE-04`, `SE-05`, `PB-02`, `IN-12`                     | Red/green `seo`     |
-| T-515 | JSON-LD                                     | `SE-06`, `SE-07`, `PB-02`                              | Red/green `seo`     |
-| T-516 | Tag `v0.2.0`                                | Plan                                                   | Release             |
+| Task  | Work                                                     | Spec                                                   | Commit              |
+| ----- | -------------------------------------------------------- | ------------------------------------------------------ | ------------------- |
+| T-501 | Contact message schema                                   | `CT-02`, `CT-12`                                       | Red/green `contact` |
+| T-502 | `SendContactMessage` with fake ports                     | `CT-03`, `CT-05` to `CT-09`                            | Red/green `contact` |
+| T-503 | Resend and console notifiers                             | `CT-12`, `SC-05`                                       | Red/green `contact` |
+| T-504 | Turnstile verifier                                       | `CT-06`                                                | Red/green `contact` |
+| T-505 | Upstash and in-memory rate limiters                      | `CT-07`, `CT-08`                                       | Red/green `contact` |
+| T-506 | Server Action and redacted logs                          | `CT-13`                                                | Red/green `contact` |
+| T-507 | Accessible form                                          | `CT-04`, `CT-10`, `CT-11`, `CT-14`, `AX-08`            | Red/green `contact` |
+| T-508 | Post schema, listing, tags, header link                  | `BL-01` to `BL-03`, `BL-06`, `BL-09`, `PB-02`, `PB-03` | Red/green `blog`    |
+| T-509 | Post page with highlighting and contents                 | `BL-04`, `BL-05`                                       | Red/green `blog`    |
+| T-510 | RSS and empty state                                      | `BL-07`, `BL-08`, `PB-02`                              | Red/green `blog`    |
+| T-511 | Example draft and `docs/content-backlog.md`              | `BL-03`                                                | `docs(blog)`        |
+| T-512 | Metadata and alternates                                  | `SE-01`, `SE-02`, `SE-08`, `IN-12`                     | Red/green `seo`     |
+| T-513 | Social images                                            | `SE-03`, `PB-02`                                       | Red/green `seo`     |
+| T-514 | Sitemap and robots                                       | `SE-04`, `SE-05`, `PB-02`, `IN-12`                     | Red/green `seo`     |
+| T-515 | JSON-LD                                                  | `SE-06`, `SE-07`, `PB-02`                              | Red/green `seo`     |
+| T-517 | Generic favicon until the author supplies the final mark | `SE-09`                                                | Red/green `seo`     |
+| T-516 | Tag `v0.2.0`                                             | Plan                                                   | Release             |
 
 ## Phase 6: hardening and release
 
