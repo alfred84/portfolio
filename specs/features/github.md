@@ -1,6 +1,6 @@
 # Pinned Repositories
 
-Status: Draft. Prefix: `GH`.
+Status: Approved. Prefix: `GH`.
 
 ## Context
 
@@ -8,7 +8,7 @@ A curated list of public repositories the author chooses. Optional GitHub data
 may enrich the list at build time. The site works when that data is missing.
 
 The list is an extra Home block after Approach and before Contact. It is not a
-header section, so the shell ids stay unchanged. This placement waits for review.
+header section, so the shell ids stay unchanged.
 
 ## User stories
 
