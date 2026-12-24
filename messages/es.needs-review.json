@@ -66,5 +66,9 @@
   "resume.language.es",
   "github.title",
   "github.open",
-  "github.stars"
+  "github.stars",
+  "projects.title",
+  "projects.draft",
+  "projects.empty",
+  "projects.all"
 ]
