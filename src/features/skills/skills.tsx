@@ -1,11 +1,12 @@
 import { useTranslations } from 'next-intl';
+import type { LinkedSkills } from '@/application/skill/link-skill-projects';
 import { isPlaceholder } from '@/domain/content/placeholder';
 import { SKILL_CATEGORIES, type Skills as SkillGroups } from '@/domain/skill/skill';
 import { Badge } from '@/shared/ui/badge';
 import { Heading } from '@/shared/ui/heading';
 
 interface SkillsProps {
-  readonly skills: SkillGroups;
+  readonly skills: SkillGroups | LinkedSkills;
 }
 
 export function Skills({ skills }: SkillsProps) {

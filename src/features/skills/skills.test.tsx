@@ -40,6 +40,50 @@ describe('Skills', () => {
     expect(screen.queryByRole('heading', { name: 'Cloud/DevOps' })).not.toBeInTheDocument();
   });
 
+  it('SK-04: links a skill to the referenced case study by title', () => {
+    renderWithIntl(
+      <Skills
+        skills={{
+          frontend: [
+            {
+              name: 'TypeScript',
+              projects: [{ slug: 'offline-notes', title: 'Offline notes' }],
+            },
+          ],
+        }}
+      />,
+    );
+
+    expect(screen.getByRole('link', { name: 'Offline notes' })).toHaveAttribute(
+      'href',
+      '/en/projects/offline-notes',
+    );
+  });
+
+  it('SK-04: shows at most three project links', () => {
+    renderWithIntl(
+      <Skills
+        skills={{
+          frontend: [
+            {
+              name: 'TypeScript',
+              projects: [
+                { slug: 'one', title: 'One' },
+                { slug: 'two', title: 'Two' },
+                { slug: 'three', title: 'Three' },
+                { slug: 'four', title: 'Four' },
+              ],
+            },
+          ],
+        }}
+      />,
+    );
+
+    expect(screen.getByRole('link', { name: 'One' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Three' })).toBeVisible();
+    expect(screen.queryByRole('link', { name: 'Four' })).not.toBeInTheDocument();
+  });
+
   it('SK-01: category names follow the locale', () => {
     renderWithIntl(<Skills skills={skills} />, 'es');
 
