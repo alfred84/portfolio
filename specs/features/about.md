@@ -1,6 +1,6 @@
 # About
 
-Status: Draft. Prefix: `AB`.
+Status: Approved. Prefix: `AB`.
 
 ## Context
 

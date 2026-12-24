@@ -1,6 +1,6 @@
 # Publishing
 
-Status: Draft. Prefix: `PB`.
+Status: Approved. Prefix: `PB`.
 
 ## Context
 

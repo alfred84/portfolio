@@ -1,6 +1,6 @@
 # Experience
 
-Status: Draft. Prefix: `EX`.
+Status: Approved. Prefix: `EX`.
 
 ## Context
 

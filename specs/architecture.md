@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Draft. Rationale: [ADR 001](../docs/adr/001-architecture.md).
+Status: Approved. Rationale: [ADR 001](../docs/adr/001-architecture.md).
 
 ## Layers
 
@@ -87,6 +87,6 @@ e2e/                      # Playwright journeys
 
 | Requirement        | Test                                        | Status  |
 | ------------------ | ------------------------------------------- | ------- |
-| `AR-01` to `AR-06` | `npm run lint` (`eslint-plugin-boundaries`) | Planned |
+| `AR-01` to `AR-06` | `npm run lint` (`eslint-plugin-boundaries`) | Covered |
 | `AR-07`            | `npm run build` (`server-only`)             | Planned |
 | `AR-08`            | Checked in review                           | Planned |

@@ -1,6 +1,6 @@
 # Site Shell
 
-Status: Draft. Prefix: `SH`.
+Status: Approved. Prefix: `SH`.
 
 ## Context
 

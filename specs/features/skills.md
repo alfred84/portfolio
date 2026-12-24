@@ -1,6 +1,6 @@
 # Technical Skills
 
-Status: Draft. Prefix: `SK`.
+Status: Approved. Prefix: `SK`.
 
 ## Context
 

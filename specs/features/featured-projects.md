@@ -1,6 +1,6 @@
 # Featured Projects
 
-Status: Draft. Prefix: `FP`.
+Status: Approved. Prefix: `FP`.
 
 ## Context
 

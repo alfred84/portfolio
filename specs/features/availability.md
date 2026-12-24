@@ -1,6 +1,6 @@
 # Availability
 
-Status: Draft. Prefix: `AV`.
+Status: Approved. Prefix: `AV`.
 
 ## Context
 

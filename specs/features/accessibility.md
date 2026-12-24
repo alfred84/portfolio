@@ -1,6 +1,6 @@
 # Accessibility
 
-Status: Draft. Prefix: `AX`.
+Status: Approved. Prefix: `AX`.
 
 ## Context
 

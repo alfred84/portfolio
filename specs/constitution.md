@@ -1,6 +1,6 @@
 # Constitution
 
-Status: Draft
+Status: Approved
 
 Non-negotiable principles. If a spec, rule or task conflicts with this file,
 this file wins.

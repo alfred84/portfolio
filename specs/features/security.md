@@ -1,6 +1,6 @@
 # Security
 
-Status: Draft. Prefix: `SC`. Form hardening is in [contact.md](contact.md).
+Status: Approved. Prefix: `SC`. Form hardening is in [contact.md](contact.md).
 
 ## Context
 

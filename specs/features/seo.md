@@ -1,6 +1,6 @@
 # SEO
 
-Status: Draft. Prefix: `SE`.
+Status: Approved. Prefix: `SE`.
 
 ## Context
 

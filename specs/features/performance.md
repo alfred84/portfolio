@@ -1,6 +1,6 @@
 # Performance
 
-Status: Draft. Prefix: `PF`.
+Status: Approved. Prefix: `PF`.
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Design System
 
-Status: Draft
+Status: Approved
 
 Restrained and professional: neutral base, one accent, generous spacing, clear
 hierarchy. Tokens live in `@theme` in `src/app/globals.css`.
@@ -9,17 +9,17 @@ hierarchy. Tokens live in `@theme` in `src/app/globals.css`.
 
 Ratios are WCAG contrast against `bg` / `surface`.
 
-| Token        | Light                   | Dark                    | Use                          |
-| ------------ | ----------------------- | ----------------------- | ---------------------------- |
-| `bg`         | `#ffffff`               | `#0b1120`               | Page                         |
-| `surface`    | `#f8fafc`               | `#131c2e`               | Cards, code                  |
-| `text`       | `#0f172a` (17.85/17.06) | `#e6edf6` (15.97/14.44) | Body, headings               |
-| `text-muted` | `#475569` (7.58/7.24)   | `#a3b1c6` (8.66/7.83)   | Secondary text               |
-| `control`    | `#64748b` (4.76/4.55)   | `#7486a3` (5.09/4.61)   | Input and button borders     |
-| `border`     | `#e2e8f0`               | `#25324a`               | Decorative separators only   |
-| `accent`     | `#0f766e` (5.47/5.23)   | `#5eead4` (12.73/11.51) | Links, primary button, focus |
-| `on-accent`  | `#ffffff` (5.47)        | `#0b1120` (12.73)       | Text on `accent`             |
-| `danger`     | `#b91c1c` (6.47/6.18)   | `#fca5a5` (9.92/8.97)   | Errors                       |
+| Token       | Light                   | Dark                    | Use                          |
+| ----------- | ----------------------- | ----------------------- | ---------------------------- |
+| `bg`        | `#ffffff`               | `#0b1120`               | Page                         |
+| `surface`   | `#f8fafc`               | `#131c2e`               | Cards, code                  |
+| `fg`        | `#0f172a` (17.85/17.06) | `#e6edf6` (15.97/14.44) | Body, headings               |
+| `fg-muted`  | `#475569` (7.58/7.24)   | `#a3b1c6` (8.66/7.83)   | Secondary text               |
+| `control`   | `#64748b` (4.76/4.55)   | `#7486a3` (5.09/4.61)   | Input and button borders     |
+| `border`    | `#e2e8f0`               | `#25324a`               | Decorative separators only   |
+| `accent`    | `#0f766e` (5.47/5.23)   | `#5eead4` (12.73/11.51) | Links, primary button, focus |
+| `on-accent` | `#ffffff` (5.47)        | `#0b1120` (12.73)       | Text on `accent`             |
+| `danger`    | `#b91c1c` (6.47/6.18)   | `#fca5a5` (9.92/8.97)   | Errors                       |
 
 ## Type, spacing and shape
 
@@ -66,12 +66,12 @@ locale routes.
 | Requirement                        | Test                                                  | Status  |
 | ---------------------------------- | ----------------------------------------------------- | ------- |
 | `DS-01`                            | `src/shared/ui/tokens.test.ts`, axe                   | Planned |
-| `DS-02`                            | `src/shared/ui/tokens.test.ts`                        | Planned |
-| `DS-03`                            | `src/shared/ui/heading.test.tsx`                      | Planned |
-| `DS-04`                            | `src/shared/ui/link.test.tsx`                         | Planned |
+| `DS-02`                            | `src/shared/ui/tokens.test.ts`                        | Covered |
+| `DS-03`                            | `src/shared/ui/heading.test.tsx`                      | Covered |
+| `DS-04`                            | `src/shared/ui/link.test.tsx`                         | Covered |
 | `DS-05`, `DS-06`, `DS-10`, `DS-11` | `e2e/design-system.spec.ts`                           | Planned |
-| `DS-07`                            | `src/shared/ui/icon.test.tsx`                         | Planned |
-| `DS-08`                            | `src/shared/ui/placeholder.test.tsx`                  | Planned |
+| `DS-07`                            | `src/shared/ui/icon.test.tsx`                         | Covered |
+| `DS-08`                            | `src/shared/ui/placeholder.test.tsx`                  | Covered |
 | `DS-09`                            | `e2e/theme.spec.ts`                                   | Planned |
 | `DS-12`                            | `src/features/design-preview/design-preview.test.tsx` | Planned |
 | `DS-13`                            | `e2e/design-system.spec.ts`                           | Planned |

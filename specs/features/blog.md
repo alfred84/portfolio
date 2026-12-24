@@ -1,6 +1,6 @@
 # Blog
 
-Status: Draft. Prefix: `BL`.
+Status: Approved. Prefix: `BL`.
 
 ## Context
 

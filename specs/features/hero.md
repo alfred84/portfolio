@@ -1,6 +1,6 @@
 # Hero
 
-Status: Draft. Prefix: `HR`.
+Status: Approved. Prefix: `HR`.
 
 ## Context
 
