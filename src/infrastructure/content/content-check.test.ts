@@ -288,6 +288,32 @@ describe('checkContent', () => {
       );
     });
 
+    it('GH-04: names a pinned repository that has no Spanish description', () => {
+      const findings = check({
+        ...complete,
+        siteConfig: {
+          name: 'Ada',
+          links: { email: 'ada@example.com' },
+          pinnedRepositories: [
+            {
+              name: 'harbor',
+              url: 'https://github.com/example/harbor',
+              tech: ['TypeScript'],
+              description: { en: 'Keeps local notes in the browser.' },
+            },
+          ],
+        },
+      });
+
+      expect(findings).toEqual([
+        expect.objectContaining({
+          severity: 'error',
+          file: 'content/site.config.ts',
+          field: 'pinnedRepositories.0.description.es',
+        }),
+      ]);
+    });
+
     it('RS-05: fails when a configured resume PDF is missing', () => {
       const findings = checkContent(
         {

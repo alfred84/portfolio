@@ -52,4 +52,35 @@ describe('siteConfigSchema', () => {
   it('rejects an unknown field, which is usually a misspelled one', () => {
     expect(siteConfigSchema.safeParse({ ...valid, avalability: {} }).success).toBe(false);
   });
+
+  it('GH-04: rejects a pinned repository without a Spanish description', () => {
+    const pinnedRepositories = [
+      {
+        name: 'harbor',
+        url: 'https://github.com/example/harbor',
+        tech: ['TypeScript'],
+        description: { en: 'Keeps local notes in the browser.' },
+      },
+    ];
+
+    expect(problemsOf({ ...valid, pinnedRepositories }).join(' ')).toMatch(
+      /pinnedRepositories.*description.*es|description\.es/,
+    );
+  });
+
+  it('GH-08: rejects a pinned repository URL that is not an https GitHub address', () => {
+    const pinnedRepositories = [
+      {
+        name: 'harbor',
+        url: 'http://github.com/example/harbor',
+        tech: ['TypeScript'],
+        description: {
+          en: 'Keeps local notes in the browser.',
+          es: 'Guarda notas locales en el navegador.',
+        },
+      },
+    ];
+
+    expect(problemsOf({ ...valid, pinnedRepositories }).join(' ')).toMatch(/pinnedRepositories/);
+  });
 });
