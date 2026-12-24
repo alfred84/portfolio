@@ -3,8 +3,37 @@
     "title": "Portfolio",
     "description": "Portfolio website, in development."
   },
+  "shell": {
+    "skipToContent": "Skip to content",
+    "mainNavigation": "Main",
+    "footerNavigation": "Footer",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "theme": { "label": "Theme", "system": "System", "light": "Light", "dark": "Dark" },
+    "email": "Email",
+    "builtWith": "Built with Next.js, TypeScript and Tailwind CSS. See the <source>source code</source>.",
+    "sections": {
+      "about": "About",
+      "projects": "Projects",
+      "skills": "Skills",
+      "experience": "Experience",
+      "approach": "Approach",
+      "contact": "Contact"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This address does not exist or has moved.",
+    "home": "Go to the home page"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "This page could not be shown. Trying again may solve it.",
+    "retry": "Try again"
+  },
   "home": {
     "title": "Portfolio",
-    "status": "This site is in development."
+    "status": "This site is in development.",
+    "sectionPending": "This section is in development."
   }
 }

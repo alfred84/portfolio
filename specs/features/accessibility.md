@@ -55,7 +55,7 @@ AAA conformance, accessibility overlays.
 
 | Requirement                                 | Test                                         | Status  |
 | ------------------------------------------- | -------------------------------------------- | ------- |
-| `AX-01`, `AX-02`, `AX-05`, `AX-09`, `AX-10` | `e2e/a11y.spec.ts`                           | Planned |
+| `AX-01`, `AX-02`, `AX-05`, `AX-09`, `AX-10` | `e2e/a11y.spec.ts`                           | Covered |
 | `AX-03`, `AX-04`                            | `e2e/keyboard.spec.ts`                       | Planned |
 | `AX-06`, `AX-07`, `AX-11`                   | `e2e/design-system.spec.ts`                  | Planned |
 | `AX-08`                                     | `src/features/contact/contact-form.test.tsx` | Planned |

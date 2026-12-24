@@ -13,7 +13,7 @@ export function Section({ id, title, children }: SectionProps) {
   const headingId = `${id}-heading`;
 
   return (
-    <section id={id} aria-labelledby={headingId} className="scroll-mt-16 py-section">
+    <section id={id} aria-labelledby={headingId} className="py-section">
       <Container>
         <Heading level={2} id={headingId}>
           {title}

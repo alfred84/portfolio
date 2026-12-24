@@ -3,8 +3,37 @@
     "title": "Portafolio",
     "description": "Sitio de portafolio, en desarrollo."
   },
+  "shell": {
+    "skipToContent": "Saltar al contenido",
+    "mainNavigation": "Principal",
+    "footerNavigation": "Pie de página",
+    "menu": "Menú",
+    "closeMenu": "Cerrar menú",
+    "theme": { "label": "Tema", "system": "Sistema", "light": "Claro", "dark": "Oscuro" },
+    "email": "Correo electrónico",
+    "builtWith": "Hecho con Next.js, TypeScript y Tailwind CSS. Consulta el <source>código fuente</source>.",
+    "sections": {
+      "about": "Sobre mí",
+      "projects": "Proyectos",
+      "skills": "Habilidades",
+      "experience": "Experiencia",
+      "approach": "Enfoque",
+      "contact": "Contacto"
+    }
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "Esta dirección no existe o ha cambiado.",
+    "home": "Ir a la página de inicio"
+  },
+  "error": {
+    "title": "Algo salió mal",
+    "description": "No se pudo mostrar esta página. Reintentar puede resolverlo.",
+    "retry": "Reintentar"
+  },
   "home": {
     "title": "Portafolio",
-    "status": "Este sitio está en desarrollo."
+    "status": "Este sitio está en desarrollo.",
+    "sectionPending": "Esta sección está en desarrollo."
   }
 }

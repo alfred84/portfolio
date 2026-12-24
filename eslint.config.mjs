@@ -14,7 +14,14 @@ const layer = (type, allowed) => ({
 });
 
 export default defineConfig([
-  globalIgnores(['.next/', 'coverage/', 'playwright-report/', 'test-results/', 'next-env.d.ts']),
+  globalIgnores([
+    '.next/',
+    '.lighthouseci/',
+    'coverage/',
+    'playwright-report/',
+    'test-results/',
+    'next-env.d.ts',
+  ]),
 
   // Next.js, React, React Hooks and import rules. Also registers the jsx-a11y plugin.
   ...nextVitals,

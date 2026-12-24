@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
-import NextLink from 'next/link';
 import type { ReactNode } from 'react';
+import { LocaleLink } from '@/shared/i18n/navigation';
 import { controlStyles, type ControlVariant } from './control-styles';
 
 const EXTERNAL = /^(?:https?:)?\/\//i;
@@ -26,7 +26,10 @@ function linkStyles(variant: NonNullable<LinkProps['variant']>): string {
   }
 }
 
-/** Opens in the same tab in every case, so the back button always works. */
+/**
+ * Internal addresses have no language prefix: `/projects`, `/#contact`. Opens in the
+ * same tab in every case, so the back button always works.
+ */
 export function Link({ href, variant = 'text', download, className, children }: LinkProps) {
   const styles = clsx(linkStyles(variant), className);
 
@@ -45,8 +48,8 @@ export function Link({ href, variant = 'text', download, className, children }: 
     );
   }
   return (
-    <NextLink href={href} className={styles}>
+    <LocaleLink href={href} className={styles}>
       {children}
-    </NextLink>
+    </LocaleLink>
   );
 }

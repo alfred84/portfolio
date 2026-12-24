@@ -15,8 +15,11 @@ wins over every other document.
 | `npm run test:coverage` | All unit tests with coverage gates            |
 | `npm run test:e2e`      | Builds the site, then runs Playwright and axe |
 | `npm run format`        | Prettier                                      |
+| `npm run content:check` | Parity, placeholders and review flags         |
+| `npm run check:build`   | Static pages and the JavaScript budget        |
+| `npm run lighthouse`    | Lighthouse CI against the budgets             |
 
-`content:check`, `lighthouse` and `analyze` arrive with the tasks that need them.
+`analyze` arrives with the task that needs it.
 
 ## Workflow
 

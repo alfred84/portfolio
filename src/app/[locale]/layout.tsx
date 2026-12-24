@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { NextIntlClientProvider } from 'next-intl';
+import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { locales } from '@/composition/site';
+import { locales, siteConfig } from '@/composition/site';
+import { SiteShell } from '@/features/shell/site-shell';
 import { env } from '@/shared/config/env';
 import { fontVariables } from '@/shared/ui/fonts';
 import { ThemeProvider } from '@/shared/ui/theme-provider';
@@ -26,11 +28,19 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LocaleLayout({ children }: Readonly<{ children: ReactNode }>) {
   const locale = await getLocale();
+  const { error } = await getMessages();
 
   return (
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        {/* Only `error.tsx` reads messages in the browser. Other texts arrive as props. */}
+        <NextIntlClientProvider messages={{ error }}>
+          <ThemeProvider>
+            <SiteShell site={siteConfig} locales={locales}>
+              {children}
+            </SiteShell>
+          </ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
