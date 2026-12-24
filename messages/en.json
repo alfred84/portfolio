@@ -36,6 +36,11 @@
     "status": "This site is in development.",
     "sectionPending": "This section is in development."
   },
+  "hero": {
+    "viewProjects": "View projects",
+    "downloadResume": "Download resume",
+    "contact": "Contact"
+  },
   "availability": {
     "status": {
       "open": "Open to work",

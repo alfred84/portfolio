@@ -32,13 +32,13 @@ describe('Hero', () => {
 
     expect(screen.getByRole('link', { name: 'View projects' })).toHaveAttribute(
       'href',
-      '/en/#projects',
+      '/en#projects',
     );
     expect(screen.getByRole('link', { name: 'Download resume' })).toHaveAttribute(
       'href',
       '/resume.pdf',
     );
-    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/en/#contact');
+    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/en#contact');
   });
 
   it('HR-03: hides the download action when no resume file is configured', () => {
@@ -61,7 +61,7 @@ describe('Hero', () => {
 
     expect(screen.getByRole('link', { name: 'Ver proyectos' })).toHaveAttribute(
       'href',
-      '/es/#projects',
+      '/es#projects',
     );
     expect(screen.getByRole('link', { name: 'Contacto' })).toBeVisible();
   });

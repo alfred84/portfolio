@@ -7,8 +7,23 @@ test('home page responds and shows its main heading', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 
-test('AV-03: the contact section states the availability status in text', async ({ page }) => {
+test('HR first screen: name, title, value proposition and the primary action are visible at 360 by 740', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/');
+
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByText('TODO(me): professional title')).toBeVisible();
+  await expect(page.getByText('TODO(me): one-line value proposition')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'View projects' })).toBeVisible();
+});
+
+test('AV-03: the hero and the contact section state the availability status in text', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.getByText('Open to work').first()).toBeVisible();
   const contact = page.locator('#contact');
 
   await expect(contact.getByText('Open to work')).toBeVisible();

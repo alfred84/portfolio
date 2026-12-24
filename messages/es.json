@@ -36,6 +36,11 @@
     "status": "Este sitio está en desarrollo.",
     "sectionPending": "Esta sección está en desarrollo."
   },
+  "hero": {
+    "viewProjects": "Ver proyectos",
+    "downloadResume": "Descargar currículum",
+    "contact": "Contacto"
+  },
   "availability": {
     "status": {
       "open": "Disponible para trabajar",

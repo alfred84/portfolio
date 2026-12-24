@@ -35,5 +35,8 @@
   "availability.engagementTypes",
   "availability.engagement.full-time",
   "availability.engagement.contract",
-  "availability.engagement.collaboration"
+  "availability.engagement.collaboration",
+  "hero.viewProjects",
+  "hero.downloadResume",
+  "hero.contact"
 ]

@@ -1,21 +1,26 @@
-import { useTranslations } from 'next-intl';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { profile } from '@/composition/content';
 import { siteConfig } from '@/composition/site';
 import { AvailabilityDetail } from '@/features/contact/availability-detail';
+import { Hero } from '@/features/hero/hero';
 import { SECTION_IDS } from '@/features/shell/section-links';
-import { Container } from '@/shared/ui/container';
-import { Heading } from '@/shared/ui/heading';
 import { Section } from '@/shared/ui/section';
-
-export default function HomePage() {
-  const t = useTranslations('home');
-  const sectionTitle = useTranslations('shell.sections');
+export default async function HomePage() {
+  const locale = await getLocale();
+  const t = await getTranslations('home');
+  const sectionTitle = await getTranslations('shell.sections');
+  const facts = await profile(locale);
 
   return (
     <>
-      <Container className="py-section">
-        <Heading level={1}>{t('title')}</Heading>
-        <p className="mt-4 text-fg-muted">{t('status')}</p>
-      </Container>
+      <Hero
+        name={siteConfig.name}
+        title={facts.title}
+        valueProposition={facts.valueProposition}
+        status={siteConfig.availability.status}
+        github={siteConfig.links.github}
+        linkedin={siteConfig.links.linkedin}
+      />
       {SECTION_IDS.map((id) => (
         <Section key={id} id={id} title={sectionTitle(id)}>
           {id === 'contact' ? (

@@ -3,24 +3,47 @@ import { describe, expect, it, vi } from 'vitest';
 import { renderWithIntl } from '@/shared/testing/render-with-intl';
 import HomePage from './page';
 
+vi.mock('next-intl/server', () => ({
+  getLocale: () => Promise.resolve('en'),
+  getTranslations: (namespace: string) =>
+    Promise.resolve((key: string) => {
+      if (namespace === 'home') return 'This section is in development.';
+      return key;
+    }),
+}));
+
 vi.mock('@/composition/site', () => ({
   siteConfig: {
+    name: 'Ada Example',
     availability: {
       status: 'open',
       remote: true,
       timeZone: 'America/New_York',
       engagementTypes: ['full-time'],
     },
+    links: {
+      github: 'https://github.com/example',
+      linkedin: 'https://www.linkedin.com/in/example',
+    },
   },
+}));
+
+vi.mock('@/composition/content', () => ({
+  profile: () =>
+    Promise.resolve({
+      title: 'Senior software engineer',
+      valueProposition: 'I design and ship reliable web products.',
+    }),
 }));
 
 describe('HomePage', () => {
   it.each(['en', 'es'] as const)(
     'has a single level-one heading and every linked section in %s',
-    (locale) => {
-      renderWithIntl(<HomePage />, locale);
+    async (locale) => {
+      renderWithIntl(await HomePage(), locale);
 
       expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+      expect(screen.getByRole('heading', { level: 1, name: 'Ada Example' })).toBeVisible();
       expect(screen.getAllByRole('region').map(({ id }) => id)).toEqual([
         'about',
         'projects',
