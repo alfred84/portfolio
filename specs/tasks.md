@@ -41,7 +41,7 @@ table of its spec.
 | T-216 | axe matrix: locales by themes                                      | `AX-01`, `AX-02`, `AX-05`, `AX-09`, `AX-10`          | `test(accessibility): check every page in all variants` |
 | T-217 | Lighthouse CI and build check                                      | `PF-01` to `PF-03`                                   | `ci(performance): enforce budgets`                      |
 | T-218 | Development-only `/design` page                                    | `DS-12`, `DS-13`                                     | Red/green `design-preview`                              |
-| T-219 | **Author reviews `/design`; Phase 3 waits for approval**           | `DS-01`, `DS-12`                                     | `docs(spec)` with the changes                           |
+| T-219 | Author reviewed `/design` and approved the palette and primitives  | `DS-01`, `DS-12`                                     | `docs(spec)` with the changes                           |
 
 ## Phase 3: home sections
 

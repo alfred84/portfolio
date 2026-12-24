@@ -57,9 +57,9 @@ Ratios are WCAG contrast against `bg` / `surface`.
 server, which hides content until hydration and delays LCP. The largest element
 of a page is never animated.
 
-The palette is approved as a starting point. The author reviews it on `/design`
-before Phase 3. The page is a tool, so it is in English only and outside the
-locale routes.
+The author reviewed `/design` on 24 December 2026 and approved the palette and
+the primitives as proposed. The page is a tool, so it is in English only and
+outside the locale routes.
 
 ## Traceability
 
