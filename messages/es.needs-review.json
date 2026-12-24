@@ -63,5 +63,8 @@
   "resume.skills",
   "resume.download",
   "resume.language.en",
-  "resume.language.es"
+  "resume.language.es",
+  "github.title",
+  "github.open",
+  "github.stars"
 ]

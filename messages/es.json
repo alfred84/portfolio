@@ -75,6 +75,11 @@
     "download": "PDF, {language}, {size}",
     "language": { "en": "inglés", "es": "español" }
   },
+  "github": {
+    "title": "Repositorios destacados",
+    "open": "Abrir {name} en GitHub",
+    "stars": "{count, plural, one {{value} estrella} other {{value} estrellas}}"
+  },
   "availability": {
     "status": {
       "open": "Disponible para trabajar",

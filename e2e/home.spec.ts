@@ -62,6 +62,15 @@ test('SH-03: the Skills link is current when Skills fills the viewport', async (
   ).toHaveAttribute('aria-current', 'location');
 });
 
+test('GH-03: Home shows TODO(me) until pinned repositories are supplied', async ({ page }) => {
+  await page.goto('/en');
+  const github = page.locator('#github');
+
+  await expect(github.getByRole('heading', { name: 'Pinned repositories' })).toBeVisible();
+  await expect(github.getByText('TODO(me): repository name')).toBeVisible();
+  await expect(github.getByRole('link')).toHaveCount(0);
+});
+
 test('EA-01: the approach section shows the four topics', async ({ page }) => {
   await page.goto('/');
   const approach = page.locator('#approach');

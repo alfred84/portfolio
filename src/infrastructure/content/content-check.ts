@@ -174,6 +174,34 @@ function publicResumePath(href: string): string {
   return href.startsWith('/') ? `public${href}` : `public/${href}`;
 }
 
+const pinnedDescriptions = z.object({
+  pinnedRepositories: z
+    .array(
+      z.object({
+        description: z.object({ es: z.string().optional() }).optional(),
+      }),
+    )
+    .optional(),
+});
+
+function checkPinnedDescriptions({ siteConfig }: ContentCheckInput): Finding[] {
+  const parsed = pinnedDescriptions.safeParse(siteConfig);
+  if (!parsed.success || !parsed.data.pinnedRepositories) return [];
+
+  return parsed.data.pinnedRepositories.flatMap((repository, index): Finding[] => {
+    if (repository.description?.es) return [];
+
+    return [
+      {
+        severity: 'error',
+        file: 'content/site.config.ts',
+        field: `pinnedRepositories.${index}.description.es`,
+        message: 'is missing, but the English description exists',
+      },
+    ];
+  });
+}
+
 function checkResumeFiles({ siteConfig, pathExists }: ContentCheckInput): Finding[] {
   if (!pathExists) return [];
   const parsed = resumeFiles.safeParse(siteConfig);
@@ -263,6 +291,7 @@ export function checkContent(
     }),
 
     ...checkEvidence(input),
+    ...checkPinnedDescriptions(input),
     ...checkResumeFiles(input),
     ...checkMessageReview(input, blocks('es')),
     ...documents

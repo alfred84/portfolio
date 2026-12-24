@@ -94,6 +94,31 @@ describe('loadPinnedRepositories', () => {
     expect(loaded[0]?.stars).toBeUndefined();
   });
 
+  it('GH-06: returns an empty list when no repositories are configured', async () => {
+    await expect(
+      loadPinnedRepositories(
+        undefined,
+        'en',
+        stats(() => Promise.resolve({ stars: 1, language: 'Go' })),
+      ),
+    ).resolves.toEqual([]);
+  });
+
+  it('GH-06: skips GitHub data when the URL is not a repository address', async () => {
+    let calls = 0;
+    const loaded = await loadPinnedRepositories(
+      [{ ...harbor, url: 'https://example.com/harbor' }],
+      'en',
+      stats(() => {
+        calls += 1;
+        return Promise.resolve({ stars: 1, language: 'Go' });
+      }),
+    );
+
+    expect(calls).toBe(0);
+    expect(loaded[0]?.stars).toBeUndefined();
+  });
+
   it('GH-07: reads GitHub data only through the stats port', async () => {
     const seen: string[] = [];
     await loadPinnedRepositories(

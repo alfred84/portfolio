@@ -58,9 +58,10 @@ and featured case studies (those belong to [featured-projects.md](featured-proje
 
 | Requirement               | Test                                                      | Status  |
 | ------------------------- | --------------------------------------------------------- | ------- |
-| `GH-01`, `GH-03`, `GH-08` | `src/features/github/pinned-repositories.test.tsx`        | Planned |
-| `GH-02`                   | Checked in review against `content/site.config.ts`        | Planned |
-| `GH-04`                   | `src/domain/site/site-config.test.ts`                     | Planned |
-| `GH-04`                   | `src/infrastructure/content/content-check.test.ts`        | Planned |
-| `GH-05`, `GH-06`, `GH-07` | `src/application/github/load-pinned-repositories.test.ts` | Planned |
-| First-list criterion      | `e2e/home.spec.ts`                                        | Planned |
+| `GH-01`, `GH-03`, `GH-08` | `src/features/github/pinned-repositories.test.tsx`        | Covered |
+| `GH-02`                   | Checked in review against `content/site.config.ts`        | Covered |
+| `GH-04`                   | `src/domain/site/site-config.test.ts`                     | Covered |
+| `GH-04`                   | `src/infrastructure/content/content-check.test.ts`        | Covered |
+| `GH-05`, `GH-06`, `GH-07` | `src/application/github/load-pinned-repositories.test.ts` | Covered |
+| First-list criterion      | `src/features/github/pinned-repositories.test.tsx`        | Covered |
+| Placeholder criterion     | `e2e/home.spec.ts`                                        | Covered |

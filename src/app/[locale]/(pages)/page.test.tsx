@@ -57,6 +57,7 @@ vi.mock('@/composition/content', () => ({
         },
       ],
     }),
+  pinnedRepositories: () => Promise.resolve([]),
   approach: () =>
     Promise.resolve({
       architecture: [
@@ -92,6 +93,7 @@ describe('HomePage', () => {
         'skills',
         'experience',
         'approach',
+        'github',
         'contact',
       ]);
       const contact = within(screen.getByRole('region', { name: /contact|contacto/i }));

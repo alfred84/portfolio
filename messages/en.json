@@ -75,6 +75,11 @@
     "download": "PDF, {language}, {size}",
     "language": { "en": "English", "es": "Spanish" }
   },
+  "github": {
+    "title": "Pinned repositories",
+    "open": "Open {name} on GitHub",
+    "stars": "{count, plural, one {{value} star} other {{value} stars}}"
+  },
   "availability": {
     "status": {
       "open": "Open to work",
