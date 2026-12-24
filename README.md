@@ -29,6 +29,10 @@ The E2E tests need a browser once: `npx playwright install --no-shell chromium`.
 | `npm test`, `test:coverage` | Unit tests, without and with coverage gates   |
 | `npm run test:e2e`          | Playwright and axe against a production build |
 
+## Roadmap
+
+- Replace the generic favicon with the author's final mark.
+
 ## License
 
 Source code is under the [MIT License](LICENSE). Personal content and assets
