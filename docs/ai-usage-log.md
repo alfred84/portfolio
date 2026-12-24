@@ -120,3 +120,18 @@ design page. Phase 3 waits for the author to review `/design`.
   below that, and the spec now sets 200 KiB.
 
 **Author review:** `TODO(me)`
+
+## 2026-12-24: Author contact facts
+
+**Asked:** record the LinkedIn URL, public email and time zone the author supplied.
+
+**Produced:** `feat(content): record public contact details and time zone` on
+`feat/author-facts`, branched from `main` after Phase 2 was merged.
+
+**Decided by the author:** the public email, the LinkedIn profile and Eastern
+Time, stored as `America/New_York`.
+
+**Left out:** a phone number. The approved contact surface lists email, GitHub
+and LinkedIn, so the number was not written into the repository.
+
+**Author review:** `TODO(me)`
