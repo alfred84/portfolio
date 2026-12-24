@@ -288,6 +288,29 @@ describe('checkContent', () => {
       );
     });
 
+    it('RS-05: fails when a configured resume PDF is missing', () => {
+      const findings = checkContent(
+        {
+          ...complete,
+          siteConfig: {
+            name: 'Ada',
+            links: { email: 'ada@example.com' },
+            resume: { en: { path: '/resume-en.pdf', fileName: 'Ada-Example-Resume.pdf' } },
+          },
+          pathExists: (path) => path !== 'public/resume-en.pdf',
+        },
+        { strict: false },
+      );
+
+      expect(findings).toEqual([
+        expect.objectContaining({
+          severity: 'error',
+          file: 'content/site.config.ts',
+          field: 'resume.en.path',
+        }),
+      ]);
+    });
+
     it('IN-15: reports a listed key that no longer exists', () => {
       expect(checkStrict({ ...complete, unreviewedMessages: ['nav.old'] })).toEqual([
         expect.objectContaining({
