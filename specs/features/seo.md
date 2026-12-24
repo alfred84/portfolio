@@ -56,4 +56,4 @@ Paid search, analytics, search console setup.
 | `SE-03`                   | `e2e/seo.spec.ts`                                  | Planned |
 | `SE-04`, `SE-05`          | `src/shared/seo/sitemap.test.ts`, `robots.test.ts` | Planned |
 | `SE-06`, `SE-07`          | `src/shared/seo/json-ld.test.ts`                   | Planned |
-| `SE-09`                   | `e2e/favicon.spec.ts`                              | Planned |
+| `SE-09`                   | `e2e/favicon.spec.ts`                              | Covered |
