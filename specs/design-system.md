@@ -73,5 +73,5 @@ locale routes.
 | `DS-07`                            | `src/shared/ui/icon.test.tsx`                         | Covered |
 | `DS-08`                            | `src/shared/ui/placeholder.test.tsx`                  | Covered |
 | `DS-09`                            | `e2e/theme.spec.ts`                                   | Covered |
-| `DS-12`                            | `src/features/design-preview/design-preview.test.tsx` | Planned |
-| `DS-13`                            | `e2e/design-system.spec.ts`                           | Planned |
+| `DS-12`                            | `src/features/design-preview/design-preview.test.tsx` | Covered |
+| `DS-13`                            | `e2e/design-system.spec.ts`                           | Covered |
