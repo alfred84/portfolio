@@ -21,6 +21,9 @@
   "notFound.title",
   "notFound.description",
   "notFound.home",
+  "error.title",
+  "error.description",
+  "error.retry",
   "home.title",
   "home.status",
   "home.sectionPending"

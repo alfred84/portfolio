@@ -64,4 +64,4 @@ Search, breadcrumbs in the header, mega menus.
 | `SH-03`                   | `src/features/shell/section-nav.test.tsx`                             | Planned |
 | `SH-05`, `SH-06`          | `src/features/shell/mobile-menu.test.tsx`, `e2e/mobile-menu.spec.ts`  | Covered |
 | `SH-07`                   | `src/features/shell/theme-toggle.test.tsx`, `e2e/preferences.spec.ts` | Covered |
-| `SH-10`                   | `src/features/shell/status-pages.test.tsx`                            | Planned |
+| `SH-10`                   | `src/features/shell/status-pages.test.tsx`, `e2e/navigation.spec.ts`  | Covered |

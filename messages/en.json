@@ -26,6 +26,11 @@
     "description": "This address does not exist or has moved.",
     "home": "Go to the home page"
   },
+  "error": {
+    "title": "Something went wrong",
+    "description": "This page could not be shown. Trying again may solve it.",
+    "retry": "Try again"
+  },
   "home": {
     "title": "Portfolio",
     "status": "This site is in development.",

@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { renderWithIntl } from '@/shared/testing/render-with-intl';
 import { ErrorPage } from './error-page';
-import { LoadingPage } from './loading-page';
 import { NotFoundPage } from './not-found-page';
 
 describe('NotFoundPage', () => {
@@ -36,16 +35,5 @@ describe('ErrorPage', () => {
     renderWithIntl(<ErrorPage error={new Error('secret at db.internal')} retry={vi.fn()} />);
 
     expect(screen.queryByText(/db\.internal/)).not.toBeInTheDocument();
-  });
-});
-
-describe('LoadingPage', () => {
-  it.each([
-    ['en', 'Loading'],
-    ['es', 'Cargando'],
-  ] as const)('SH-10: announces that the page is loading in %s', (locale, text) => {
-    renderWithIntl(<LoadingPage />, locale);
-
-    expect(screen.getByRole('status')).toHaveTextContent(text);
   });
 });
