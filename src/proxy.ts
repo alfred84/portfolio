@@ -1,5 +1,5 @@
 import createMiddleware from 'next-intl/middleware';
-import { locales } from '@/composition/locales';
+import { locales } from '@/composition/site';
 import { DEFAULT_LOCALE } from '@/domain/locale/locale';
 
 /** Redirects `/` to the saved language, then the browser language, then English. */
