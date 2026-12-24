@@ -72,7 +72,7 @@ Attachments, automatic replies, storing messages.
 | ---------------------------------- | ------------------------------------------------------ | ------- |
 | `CT-02`, `CT-12`                   | `src/domain/contact/contact-message.test.ts`           | Planned |
 | `CT-03`, `CT-05` to `CT-09`        | `src/application/contact/send-contact-message.test.ts` | Planned |
-| `CT-01`                            | `src/features/contact/contact-links.test.tsx`          | Planned |
+| `CT-01`                            | `src/features/contact/contact-links.test.tsx`          | Covered |
 | `CT-04`, `CT-10`, `CT-11`, `CT-14` | `src/features/contact/contact-form.test.tsx`           | Planned |
 | `CT-13`                            | `src/features/contact/contact-action.test.ts`          | Planned |
 | Journey with mocked delivery       | `e2e/contact.spec.ts`                                  | Planned |

@@ -31,6 +31,28 @@ test('AV-03: the hero and the contact section state the availability status in t
   await expect(contact.getByText(/America\/New_York \(UTC[+-]\d{2}:\d{2}\)/)).toBeVisible();
 });
 
+test('CT-01: the contact section shows availability, email, GitHub and LinkedIn', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const contact = page.locator('#contact');
+
+  await expect(contact.getByText('Open to work')).toBeVisible();
+  await expect(contact.getByRole('link', { name: 'Email' })).toHaveAttribute(
+    'href',
+    'mailto:alfredo840819@gmail.com',
+  );
+  await expect(contact.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/alfred84',
+  );
+  await expect(contact.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/in/alfredo-saltaren-412352197',
+  );
+  await expect(contact.getByRole('form')).toHaveCount(0);
+});
+
 test('EA-01: the approach section shows the four topics', async ({ page }) => {
   await page.goto('/');
   const approach = page.locator('#approach');

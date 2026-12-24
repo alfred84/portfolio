@@ -24,6 +24,7 @@ vi.mock('@/composition/site', () => ({
     links: {
       github: 'https://github.com/example',
       linkedin: 'https://www.linkedin.com/in/example',
+      email: 'ada@example.com',
       repository: 'https://github.com/example/portfolio',
     },
   },
@@ -93,11 +94,14 @@ describe('HomePage', () => {
         'approach',
         'contact',
       ]);
+      const contact = within(screen.getByRole('region', { name: /contact|contacto/i }));
       expect(
-        within(screen.getByRole('region', { name: /contact|contacto/i })).getByText(
-          locale === 'en' ? 'Open to work' : 'Disponible para trabajar',
-        ),
+        contact.getByText(locale === 'en' ? 'Open to work' : 'Disponible para trabajar'),
       ).toBeVisible();
+      expect(contact.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+        'href',
+        'https://github.com/example',
+      );
     },
   );
 });

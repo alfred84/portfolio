@@ -3,7 +3,7 @@ import { approach, experience, profile, skills } from '@/composition/content';
 import { siteConfig } from '@/composition/site';
 import { About } from '@/features/about/about';
 import { Approach } from '@/features/approach/approach';
-import { AvailabilityDetail } from '@/features/contact/availability-detail';
+import { ContactLinks } from '@/features/contact/contact-links';
 import { Hero } from '@/features/hero/hero';
 import { SECTION_IDS } from '@/features/shell/section-links';
 import { Experience } from '@/features/experience/experience';
@@ -44,7 +44,11 @@ export default async function HomePage() {
           ) : id === 'approach' ? (
             <Approach approach={working} repository={siteConfig.links.repository} />
           ) : id === 'contact' ? (
-            <AvailabilityDetail availability={siteConfig.availability} now={new Date()} />
+            <ContactLinks
+              availability={siteConfig.availability}
+              links={siteConfig.links}
+              now={new Date()}
+            />
           ) : (
             <p className="text-fg-muted">{t('sectionPending')}</p>
           )}
