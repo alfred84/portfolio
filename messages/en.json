@@ -104,7 +104,8 @@
     "next": "Next: {title}",
     "contact": "Contact",
     "neighbors": "Project navigation",
-    "contents": "Contents"
+    "contents": "Contents",
+    "screenshotPending": "Screenshot pending"
   },
   "availability": {
     "status": {

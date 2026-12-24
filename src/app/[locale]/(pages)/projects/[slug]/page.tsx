@@ -46,6 +46,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       body={loaded.body}
       previous={loaded.previous}
       next={loaded.next}
+      availableMedia={loaded.availableMedia}
     />
   );
 }

@@ -1,5 +1,5 @@
 import 'server-only';
-import { statSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { loadApproach } from '@/application/approach/load-approach';
 import { loadExperience } from '@/application/experience/load-experience';
@@ -40,10 +40,25 @@ export function projects(locale: Locale, featuredOnly: boolean) {
   });
 }
 
-export function caseStudy(locale: Locale, slug: string) {
-  return loadProject(repository, locale, slug, {
+function publicMediaPath(src: string): string | undefined {
+  if (!src.startsWith('/') || src.includes('..')) return undefined;
+  return path.join(process.cwd(), 'public', src.slice(1));
+}
+
+export async function caseStudy(locale: Locale, slug: string) {
+  const loaded = await loadProject(repository, locale, slug, {
     isProduction: serverEnv.deployEnv === 'production',
   });
+  if (!loaded) return undefined;
+
+  const availableMedia = (loaded.project.media ?? [])
+    .map((item) => item.src)
+    .filter((src) => {
+      const file = publicMediaPath(src);
+      return file !== undefined && existsSync(file);
+    });
+
+  return { ...loaded, availableMedia };
 }
 
 export function pinnedRepositories(locale: Locale) {

@@ -7,6 +7,7 @@ import { Badge } from '@/shared/ui/badge';
 import { Container } from '@/shared/ui/container';
 import { Heading } from '@/shared/ui/heading';
 import { Link } from '@/shared/ui/link';
+import { ProjectMedia } from './project-media';
 import { TableOfContents, type TocItem } from './table-of-contents';
 
 interface CaseStudyProps {
@@ -14,6 +15,7 @@ interface CaseStudyProps {
   readonly body: ProjectBody;
   readonly previous?: Pick<Project, 'slug' | 'title'>;
   readonly next?: Pick<Project, 'slug' | 'title'>;
+  readonly availableMedia?: readonly string[];
 }
 
 function Fact({ value }: { readonly value: string }) {
@@ -48,7 +50,7 @@ function Section({
 }
 
 /** Full write-up of one project. */
-export function CaseStudy({ project, body, previous, next }: CaseStudyProps) {
+export function CaseStudy({ project, body, previous, next, availableMedia }: CaseStudyProps) {
   const t = useTranslations('projects');
   const screenshots = project.media ?? [];
   const contents: TocItem[] = [
@@ -143,16 +145,18 @@ export function CaseStudy({ project, body, previous, next }: CaseStudyProps) {
           {screenshots.length > 0 ? (
             <Section id="screenshots" title={t('sections.screenshots')}>
               {screenshots.map((item) => (
-                <figure key={item.src} className="space-y-2">
-                  {/* File images are not wired yet; alt text keeps the section readable. */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.src} alt={item.alt} width={item.width} height={item.height} />
-                  {item.caption ? (
-                    <figcaption>
-                      <Fact value={item.caption} />
-                    </figcaption>
-                  ) : null}
-                </figure>
+                <ProjectMedia
+                  key={item.src}
+                  src={item.src}
+                  alt={item.alt}
+                  width={item.width}
+                  height={item.height}
+                  caption={item.caption}
+                  missingLabel={t('screenshotPending')}
+                  available={
+                    availableMedia ? availableMedia.includes(item.src) : !isPlaceholder(item.src)
+                  }
+                />
               ))}
             </Section>
           ) : null}

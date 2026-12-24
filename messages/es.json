@@ -104,7 +104,8 @@
     "next": "Siguiente: {title}",
     "contact": "Contacto",
     "neighbors": "Navegación de proyectos",
-    "contents": "Contenido"
+    "contents": "Contenido",
+    "screenshotPending": "Captura pendiente"
   },
   "availability": {
     "status": {
