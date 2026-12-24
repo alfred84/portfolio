@@ -4,6 +4,8 @@
   "shell.skipToContent",
   "shell.mainNavigation",
   "shell.footerNavigation",
+  "shell.menu",
+  "shell.closeMenu",
   "shell.email",
   "shell.builtWith",
   "shell.sections.about",

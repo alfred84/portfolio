@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import type { Locale } from '@/domain/locale/locale';
 import { Container } from '@/shared/ui/container';
 import { Link } from '@/shared/ui/link';
+import { MobileMenu } from './mobile-menu';
 import { SectionLinks } from './section-links';
 
 interface HeaderProps {
@@ -22,6 +23,13 @@ export function Header({ name }: HeaderProps) {
         <nav aria-label={t('mainNavigation')} className="hidden md:block noscript:block">
           <SectionLinks className="flex flex-wrap gap-x-5 text-small" />
         </nav>
+        <div className="md:hidden noscript:hidden">
+          <MobileMenu label={t('menu')} closeLabel={t('closeMenu')}>
+            <nav aria-label={t('mainNavigation')}>
+              <SectionLinks className="[&_a]:min-h-11 [&_a]:w-full" />
+            </nav>
+          </MobileMenu>
+        </div>
       </Container>
     </header>
   );

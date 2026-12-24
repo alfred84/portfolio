@@ -7,6 +7,8 @@
     "skipToContent": "Saltar al contenido",
     "mainNavigation": "Principal",
     "footerNavigation": "Pie de página",
+    "menu": "Menú",
+    "closeMenu": "Cerrar menú",
     "email": "Correo electrónico",
     "builtWith": "Hecho con Next.js, TypeScript y Tailwind CSS. Consulta el <source>código fuente</source>.",
     "sections": {

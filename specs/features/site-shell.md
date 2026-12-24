@@ -54,11 +54,11 @@ Search, breadcrumbs in the header, mega menus.
 
 ## Traceability
 
-| Requirement               | Test                                                    | Status  |
-| ------------------------- | ------------------------------------------------------- | ------- |
-| `SH-01`, `SH-08`          | `src/features/shell/header.test.tsx`, `footer.test.tsx` | Planned |
-| `SH-02`, `SH-04`, `SH-09` | `e2e/navigation.spec.ts`                                | Covered |
-| `SH-03`                   | `src/features/shell/section-nav.test.tsx`               | Planned |
-| `SH-05`, `SH-06`          | `src/features/shell/mobile-menu.test.tsx`               | Planned |
-| `SH-07`                   | `src/features/shell/theme-toggle.test.tsx`              | Planned |
-| `SH-10`                   | `src/features/shell/status-pages.test.tsx`              | Planned |
+| Requirement               | Test                                                                 | Status  |
+| ------------------------- | -------------------------------------------------------------------- | ------- |
+| `SH-01`, `SH-08`          | `src/features/shell/header.test.tsx`, `footer.test.tsx`              | Planned |
+| `SH-02`, `SH-04`, `SH-09` | `e2e/navigation.spec.ts`                                             | Covered |
+| `SH-03`                   | `src/features/shell/section-nav.test.tsx`                            | Planned |
+| `SH-05`, `SH-06`          | `src/features/shell/mobile-menu.test.tsx`, `e2e/mobile-menu.spec.ts` | Covered |
+| `SH-07`                   | `src/features/shell/theme-toggle.test.tsx`                           | Planned |
+| `SH-10`                   | `src/features/shell/status-pages.test.tsx`                           | Planned |
