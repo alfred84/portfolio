@@ -33,7 +33,7 @@ describe('profileSchema', () => {
   });
 
   it('HR-01: rejects a missing title', () => {
-    expect(problemsOf({ valueProposition: valid.valueProposition })).toEqual(['title']);
+    expect(problemsOf({ ...valid, title: undefined })).toEqual(['title']);
   });
 
   it.each([2, 3, 4])('AB-01: accepts %s about paragraphs', (count) => {

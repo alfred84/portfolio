@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { profile } from '@/composition/content';
 import { siteConfig } from '@/composition/site';
+import { About } from '@/features/about/about';
 import { AvailabilityDetail } from '@/features/contact/availability-detail';
 import { Hero } from '@/features/hero/hero';
 import { SECTION_IDS } from '@/features/shell/section-links';
@@ -23,7 +24,14 @@ export default async function HomePage() {
       />
       {SECTION_IDS.map((id) => (
         <Section key={id} id={id} title={sectionTitle(id)}>
-          {id === 'contact' ? (
+          {id === 'about' ? (
+            <About
+              paragraphs={facts.about}
+              startYear={facts.startYear}
+              certifications={facts.certifications}
+              now={new Date()}
+            />
+          ) : id === 'contact' ? (
             <AvailabilityDetail availability={siteConfig.availability} now={new Date()} />
           ) : (
             <p className="text-fg-muted">{t('sectionPending')}</p>

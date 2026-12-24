@@ -33,6 +33,12 @@ vi.mock('@/composition/content', () => ({
     Promise.resolve({
       title: 'Senior software engineer',
       valueProposition: 'I design and ship reliable web products.',
+      about: [
+        'I build web products with a focus on maintainable architecture.',
+        'I work closely with product and design to keep delivery predictable.',
+      ],
+      startYear: 2018,
+      certifications: [],
     }),
 }));
 

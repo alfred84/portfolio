@@ -42,7 +42,7 @@ Personal photo gallery, hobbies, testimonials.
 
 ## Traceability
 
-| Requirement               | Test                                 | Status  |
-| ------------------------- | ------------------------------------ | ------- |
-| `AB-01`, `AB-02`, `AB-03` | `src/features/about/about.test.tsx`  | Planned |
-| `AB-04`                   | `src/domain/profile/profile.test.ts` | Planned |
+| Requirement               | Test                                                                                   | Status  |
+| ------------------------- | -------------------------------------------------------------------------------------- | ------- |
+| `AB-01`, `AB-02`, `AB-03` | `src/features/about/about.test.tsx`                                                    | Covered |
+| `AB-04`                   | `src/domain/profile/profile.test.ts`, `src/domain/profile/years-of-experience.test.ts` | Covered |

@@ -41,6 +41,11 @@
     "downloadResume": "Descargar currículum",
     "contact": "Contacto"
   },
+  "about": {
+    "experience": "{years, plural, one {# año de experiencia} other {# años de experiencia}}",
+    "certifications": "Certificaciones",
+    "verify": "Verificar {name}"
+  },
   "availability": {
     "status": {
       "open": "Disponible para trabajar",

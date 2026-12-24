@@ -1,4 +1,7 @@
 {
   "title": "TODO(me): professional title",
-  "valueProposition": "TODO(me): one-line value proposition"
+  "valueProposition": "TODO(me): one-line value proposition",
+  "about": ["TODO(me): first about paragraph", "TODO(me): second about paragraph"],
+  "startYear": "TODO(me): year professional experience started",
+  "certifications": []
 }

@@ -41,6 +41,11 @@
     "downloadResume": "Download resume",
     "contact": "Contact"
   },
+  "about": {
+    "experience": "{years, plural, one {# year of experience} other {# years of experience}}",
+    "certifications": "Certifications",
+    "verify": "Verify {name}"
+  },
   "availability": {
     "status": {
       "open": "Open to work",
