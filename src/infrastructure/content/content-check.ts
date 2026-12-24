@@ -13,6 +13,8 @@ export interface ContentCheckInput {
   /** Keys of the Spanish messages that the author has not approved yet. */
   readonly unreviewedMessages: readonly string[];
   readonly documents: readonly ContentDocument[];
+  /** Whether a repository path exists. Used to check approach evidence. */
+  readonly pathExists?: (path: string) => boolean;
 }
 
 export interface Finding {

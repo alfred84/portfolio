@@ -238,6 +238,56 @@ describe('checkContent', () => {
       ]);
     });
 
+    it('EA-04: names a statement whose evidence path is missing', () => {
+      const approach = {
+        architecture: [
+          { text: 'Domain rules stay independent.', evidence: 'specs/missing.md' },
+          { text: 'Boundaries are enforced by lint.' },
+        ],
+      };
+      const documents = [
+        ...complete.documents,
+        {
+          collection: 'data' as const,
+          locale: 'en' as const,
+          slug: 'approach',
+          file: 'content/en/approach.json',
+          data: approach,
+          body: '',
+        },
+        {
+          collection: 'data' as const,
+          locale: 'es' as const,
+          slug: 'approach',
+          file: 'content/es/approach.json',
+          data: approach,
+          body: '',
+        },
+      ];
+      const findings = checkContent(
+        {
+          ...complete,
+          documents,
+          pathExists: (path) => path !== 'specs/missing.md',
+        },
+        { strict: false },
+      );
+
+      expect(findings).toEqual([
+        expect.objectContaining({
+          severity: 'error',
+          file: 'content/en/approach.json',
+        }),
+        expect.objectContaining({
+          severity: 'error',
+          file: 'content/es/approach.json',
+        }),
+      ]);
+      expect(findings.map(({ message }) => message).join(' ')).toContain(
+        'Domain rules stay independent.',
+      );
+    });
+
     it('IN-15: reports a listed key that no longer exists', () => {
       expect(checkStrict({ ...complete, unreviewedMessages: ['nav.old'] })).toEqual([
         expect.objectContaining({
