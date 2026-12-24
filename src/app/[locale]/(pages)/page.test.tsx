@@ -1,7 +1,18 @@
-import { screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { renderWithIntl } from '@/shared/testing/render-with-intl';
 import HomePage from './page';
+
+vi.mock('@/composition/site', () => ({
+  siteConfig: {
+    availability: {
+      status: 'open',
+      remote: true,
+      timeZone: 'America/New_York',
+      engagementTypes: ['full-time'],
+    },
+  },
+}));
 
 describe('HomePage', () => {
   it.each(['en', 'es'] as const)(
@@ -18,6 +29,11 @@ describe('HomePage', () => {
         'approach',
         'contact',
       ]);
+      expect(
+        within(screen.getByRole('region', { name: /contact|contacto/i })).getByText(
+          locale === 'en' ? 'Open to work' : 'Disponible para trabajar',
+        ),
+      ).toBeVisible();
     },
   );
 });

@@ -35,5 +35,20 @@
     "title": "Portafolio",
     "status": "Este sitio está en desarrollo.",
     "sectionPending": "Esta sección está en desarrollo."
+  },
+  "availability": {
+    "status": {
+      "open": "Disponible para trabajar",
+      "selective": "Disponible de forma selectiva",
+      "unavailable": "No disponible por ahora"
+    },
+    "remote": "En remoto",
+    "notRemote": "No es remoto",
+    "engagementTypes": "Tipos de colaboración",
+    "engagement": {
+      "full-time": "Tiempo completo",
+      "contract": "Contrato",
+      "collaboration": "Colaboración"
+    }
   }
 }

@@ -1,4 +1,6 @@
 import { useTranslations } from 'next-intl';
+import { siteConfig } from '@/composition/site';
+import { AvailabilityDetail } from '@/features/contact/availability-detail';
 import { SECTION_IDS } from '@/features/shell/section-links';
 import { Container } from '@/shared/ui/container';
 import { Heading } from '@/shared/ui/heading';
@@ -16,7 +18,11 @@ export default function HomePage() {
       </Container>
       {SECTION_IDS.map((id) => (
         <Section key={id} id={id} title={sectionTitle(id)}>
-          <p className="text-fg-muted">{t('sectionPending')}</p>
+          {id === 'contact' ? (
+            <AvailabilityDetail availability={siteConfig.availability} now={new Date()} />
+          ) : (
+            <p className="text-fg-muted">{t('sectionPending')}</p>
+          )}
         </Section>
       ))}
     </>

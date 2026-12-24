@@ -47,7 +47,8 @@ Calendar booking, automatic status changes by date.
 
 ## Traceability
 
-| Requirement               | Test                                                                                             | Status  |
-| ------------------------- | ------------------------------------------------------------------------------------------------ | ------- |
-| `AV-01`, `AV-02`, `AV-05` | `src/domain/availability/availability.test.ts`                                                   | Planned |
-| `AV-03`, `AV-04`          | `src/shared/ui/availability-badge.test.tsx`, `src/features/contact/availability-detail.test.tsx` | Planned |
+| Requirement      | Test                                                                                              | Status  |
+| ---------------- | ------------------------------------------------------------------------------------------------- | ------- |
+| `AV-01`, `AV-02` | `src/domain/availability/availability.test.ts`                                                    | Covered |
+| `AV-03`          | `src/shared/ui/availability-badge.test.tsx`                                                       | Covered |
+| `AV-04`, `AV-05` | `src/features/contact/availability-detail.test.tsx`, `src/domain/availability/utc-offset.test.ts` | Covered |
