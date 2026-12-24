@@ -80,6 +80,12 @@
     "open": "Open {name} on GitHub",
     "stars": "{count, plural, one {{value} star} other {{value} stars}}"
   },
+  "projects": {
+    "title": "Projects",
+    "draft": "Draft",
+    "empty": "No featured projects are published yet.",
+    "all": "View all projects"
+  },
   "availability": {
     "status": {
       "open": "Open to work",

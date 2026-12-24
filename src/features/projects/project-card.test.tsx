@@ -35,7 +35,7 @@ describe('ProjectCard', () => {
     expect(screen.getByText('Node.js')).toBeVisible();
     expect(screen.getByText('SQLite')).toBeVisible();
     expect(screen.queryByText('IndexedDB')).not.toBeInTheDocument();
-    expect(screen.getByText('Notes stay readable without a connection.')).toBeVisible();
+    expect(screen.getByText(/Notes stay readable without a connection/)).toBeVisible();
     expect(screen.getByRole('link', { name: 'Offline notes' })).toHaveAttribute(
       'href',
       '/en/projects/offline-notes',

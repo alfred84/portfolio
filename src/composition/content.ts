@@ -4,6 +4,7 @@ import path from 'node:path';
 import { loadApproach } from '@/application/approach/load-approach';
 import { loadExperience } from '@/application/experience/load-experience';
 import { loadPinnedRepositories } from '@/application/github/load-pinned-repositories';
+import { listProjects } from '@/application/projects/list-projects';
 import { loadProfile } from '@/application/profile/load-profile';
 import { selectResumeFile } from '@/application/resume/select-resume-file';
 import { loadSkills } from '@/application/skill/load-skills';
@@ -29,6 +30,13 @@ export function experience(locale: Locale) {
 
 export function approach(locale: Locale) {
   return loadApproach(repository, locale);
+}
+
+export function projects(locale: Locale, featuredOnly: boolean) {
+  return listProjects(repository, locale, {
+    featuredOnly,
+    isProduction: serverEnv.deployEnv === 'production',
+  });
 }
 
 export function pinnedRepositories(locale: Locale) {

@@ -58,6 +58,7 @@ vi.mock('@/composition/content', () => ({
       ],
     }),
   pinnedRepositories: () => Promise.resolve([]),
+  projects: () => Promise.resolve([]),
   approach: () =>
     Promise.resolve({
       architecture: [
