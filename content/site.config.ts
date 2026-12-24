@@ -9,8 +9,8 @@ export const siteConfig: SiteConfig = {
 
   links: {
     github: 'https://github.com/alfred84',
-    linkedin: 'TODO(me): LinkedIn profile URL',
-    email: 'TODO(me): public email address',
+    linkedin: 'https://www.linkedin.com/in/alfredo-saltaren-412352197',
+    email: 'alfredo840819@gmail.com',
     repository: 'https://github.com/alfred84/portfolio',
   },
 
@@ -18,7 +18,7 @@ export const siteConfig: SiteConfig = {
     // open, selective or unavailable
     status: 'open',
     remote: true,
-    timeZone: 'TODO(me): IANA time zone, for example "Europe/Madrid"',
+    timeZone: 'America/New_York',
     engagementTypes: ['full-time', 'contract', 'collaboration'],
   },
 };
