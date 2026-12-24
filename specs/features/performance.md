@@ -12,18 +12,19 @@ A slow portfolio argues against its author. Budgets are enforced in CI.
 
 ## Budgets
 
-| Metric                                  | Budget   | Enforced by                      |
-| --------------------------------------- | -------- | -------------------------------- |
-| LCP                                     | < 2.5 s  | Lighthouse CI                    |
-| CLS                                     | < 0.1    | Lighthouse CI                    |
-| TBT, lab substitute for INP             | < 200 ms | Lighthouse CI                    |
-| INP                                     | < 200 ms | Field data after release         |
-| Lighthouse, all four categories         | >= 95    | Lighthouse CI, median of 3 runs  |
-| Initial JavaScript per page, compressed | 170 kB   | Bundle check in CI (provisional) |
+| Metric                            | Budget   | Enforced by                     |
+| --------------------------------- | -------- | ------------------------------- |
+| LCP                               | < 2.5 s  | Lighthouse CI                   |
+| CLS                               | < 0.1    | Lighthouse CI                   |
+| TBT, lab substitute for INP       | < 200 ms | Lighthouse CI                   |
+| INP                               | < 200 ms | Field data after release        |
+| Lighthouse, all four categories   | >= 95    | Lighthouse CI, median of 3 runs |
+| Initial JavaScript per page, gzip | 200 KiB  | Bundle check in CI              |
 
-INP needs real interactions, so Lighthouse cannot measure it. The JavaScript
-budget is provisional: Phase 2 measures the real baseline and this spec is
-updated with it.
+INP needs real interactions, so Lighthouse cannot measure it. Phase 2 measured
+Home at 196 KiB of gzip JavaScript on 24 December 2026. The budget is 200 KiB,
+so a patch of the framework does not fail the gate without a review. The
+earlier 170 kB figure was provisional and below that baseline.
 
 ## Requirements
 
@@ -56,6 +57,6 @@ Service worker, offline support.
 
 | Requirement        | Test                           | Status  |
 | ------------------ | ------------------------------ | ------- |
-| `PF-01`            | `lighthouserc.json` in CI      | Planned |
-| `PF-02`, `PF-03`   | `scripts/check-build.ts` in CI | Planned |
+| `PF-01`            | `lighthouserc.json` in CI      | Covered |
+| `PF-02`, `PF-03`   | `scripts/check-build.ts` in CI | Covered |
 | `PF-04` to `PF-07` | `e2e/performance.spec.ts`      | Planned |
