@@ -65,7 +65,7 @@ locale routes.
 
 | Requirement                        | Test                                                  | Status  |
 | ---------------------------------- | ----------------------------------------------------- | ------- |
-| `DS-01`                            | `src/shared/ui/tokens.test.ts`, axe                   | Planned |
+| `DS-01`                            | `src/shared/ui/tokens.test.ts`, `e2e/a11y.spec.ts`    | Covered |
 | `DS-02`                            | `src/shared/ui/tokens.test.ts`                        | Covered |
 | `DS-03`                            | `src/shared/ui/heading.test.tsx`                      | Covered |
 | `DS-04`                            | `src/shared/ui/link.test.tsx`                         | Covered |
