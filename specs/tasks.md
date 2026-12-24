@@ -56,7 +56,7 @@ table of its spec.
 | T-307 | Contact links without the form            | `CT-01`                     | Red/green `contact`      |
 | T-308 | Resume page, download and print style     | `RS-01` to `RS-06`          | Red/green `resume`       |
 | T-309 | Active-section highlight                  | `SH-03`                     | Red/green `shell`        |
-| T-310 | Pinned repositories, optional GitHub data | Spec to add before starting | Red/green `github`       |
+| T-310 | Pinned repositories, optional GitHub data | `GH-01` to `GH-08`          | Red/green `github`       |
 
 ## Phase 4: projects
 
