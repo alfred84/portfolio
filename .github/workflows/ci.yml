@@ -51,6 +51,26 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
+  performance:
+    name: Performance budgets
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      DEPLOY_ENV: preview
+      PORT: '3000'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm run check:build
+      # ubuntu-latest already has Chrome, which Lighthouse CI uses.
+      - run: npm run lighthouse
+
   audit:
     name: Dependency audit
     runs-on: ubuntu-latest
