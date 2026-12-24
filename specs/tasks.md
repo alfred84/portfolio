@@ -27,8 +27,8 @@ table of its spec.
 | T-202 | Color, type, spacing tokens with a contrast test                   | `DS-01`, `DS-02`                                     | Red/green `tokens`                                     |
 | T-203 | `Container`, `Section`, `Heading`, `Link`, `Button`                | `DS-03` to `DS-06`                                   | Red/green `ui`                                         |
 | T-204 | `Card`, `Badge`, `Icon`, `Prose`, `Skeleton`, `Placeholder`        | `DS-07`, `DS-08`                                     | Red/green `ui`                                         |
-| T-205 | Locale routing, root redirect, typed messages                      | `IN-01` to `IN-03`, `IN-05`, `IN-11` to `IN-14`      | Red/green `i18n`                                       |
-| T-206 | Locale-aware dates and numbers                                     | `IN-10`                                              | Red/green `i18n`                                       |
+| T-205 | Locale routing, root redirect, typed messages                      | `IN-01` to `IN-03`, `IN-05`, `IN-11` to `IN-14`      | Red/green `locale`                                     |
+| T-206 | Locale-aware dates and numbers                                     | `IN-10`                                              | Red/green `locale`                                     |
 | T-207 | Theme provider without flash                                       | `DS-09`                                              | Red/green `theme`                                      |
 | T-208 | Security headers, Report-Only CSP and test of inline script hashes | `SC-01`, `SC-02`                                     | Red/green `security`, then `docs(adr)` with the result |
 | T-209 | Server-only environment module                                     | `SC-04`, `AR-07`, `PB-04`                            | Red/green `env`                                        |
