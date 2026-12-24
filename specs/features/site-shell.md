@@ -24,7 +24,7 @@ Header, footer and navigation shared by every page.
 | `SH-07` | The theme toggle offers system, light and dark, and exposes the current choice to assistive technology.                   |
 | `SH-08` | The footer has the same main links, GitHub, LinkedIn, email, both toggles and a "Built with" repository link.             |
 | `SH-09` | Anchored sections are not hidden behind the sticky header.                                                                |
-| `SH-10` | Localized `not-found`, `error` (with retry) and `loading` states keep the shell visible.                                  |
+| `SH-10` | Localized `not-found` and `error` (with retry) states keep the shell visible. Static pages have no `loading` state.       |
 
 Section ids: `about`, `projects`, `skills`, `experience`, `approach`, `contact`.
 
@@ -41,6 +41,8 @@ Section ids: `about`, `projects`, `skills`, `experience`, `approach`, `contact`.
 
 ## Edge cases
 
+- `loading.tsx` around a static page hides its content without JavaScript, against
+  `DS-11`. Only a page rendered on request may add one, and there is none today.
 - Without JavaScript, links work and the header shows no broken controls.
 - At 200% zoom and at 320 px width, nothing overlaps or scrolls sideways.
 

@@ -37,7 +37,7 @@ table of its spec.
 | T-212 | Header, footer, skip link                                          | `AR-08`, `SH-01`, `SH-02`, `SH-04`, `SH-08`, `SH-09` | Red/green `shell`                                      |
 | T-213 | Mobile menu                                                        | `SH-05`, `SH-06`                                     | Red/green `shell`                                      |
 | T-214 | Theme toggle and language switcher                                 | `SH-07`, `IN-04`, `IN-13`                            | Red/green `shell`                                      |
-| T-215 | Localized not-found, error and loading pages                       | `SH-10`                                              | Red/green `shell`                                      |
+| T-215 | Localized not-found and error pages                                | `SH-10`                                              | Red/green `shell`                                      |
 | T-216 | axe matrix: locales by themes                                      | `AX-01`, `AX-02`, `AX-05`, `AX-09`, `AX-10`          | `test(a11y): check every page in all variants`         |
 | T-217 | Lighthouse CI and build check                                      | `PF-01` to `PF-03`                                   | `ci(performance): enforce budgets`                     |
 | T-218 | Development-only `/design` page                                    | `DS-12`, `DS-13`                                     | Red/green `design-preview`                             |
