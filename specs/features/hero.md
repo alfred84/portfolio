@@ -46,6 +46,6 @@ Photo, typing effects, background video.
 
 | Requirement            | Test                                 | Status  |
 | ---------------------- | ------------------------------------ | ------- |
-| `HR-01` to `HR-04`     | `src/features/hero/hero.test.tsx`    | Planned |
-| `HR-05`                | `src/domain/profile/profile.test.ts` | Planned |
-| First-screen criterion | `e2e/home.spec.ts`                   | Planned |
+| `HR-01` to `HR-04`     | `src/features/hero/hero.test.tsx`    | Covered |
+| `HR-05`                | `src/domain/profile/profile.test.ts` | Covered |
+| First-screen criterion | `e2e/home.spec.ts`                   | Covered |

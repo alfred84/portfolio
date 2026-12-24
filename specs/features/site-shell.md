@@ -61,7 +61,7 @@ Search, breadcrumbs in the header, mega menus.
 | `SH-01`                   | `src/features/shell/header.test.tsx`                                  | Planned |
 | `SH-08`                   | `src/features/shell/footer.test.tsx`                                  | Covered |
 | `SH-02`, `SH-04`, `SH-09` | `e2e/navigation.spec.ts`                                              | Covered |
-| `SH-03`                   | `src/features/shell/section-nav.test.tsx`                             | Planned |
+| `SH-03`                   | `src/features/shell/section-nav.test.tsx`, `e2e/home.spec.ts`         | Covered |
 | `SH-05`, `SH-06`          | `src/features/shell/mobile-menu.test.tsx`, `e2e/mobile-menu.spec.ts`  | Covered |
 | `SH-07`                   | `src/features/shell/theme-toggle.test.tsx`, `e2e/preferences.spec.ts` | Covered |
 | `SH-10`                   | `src/features/shell/status-pages.test.tsx`, `e2e/navigation.spec.ts`  | Covered |

@@ -35,5 +35,64 @@
     "title": "Portfolio",
     "status": "This site is in development.",
     "sectionPending": "This section is in development."
+  },
+  "hero": {
+    "viewProjects": "View projects",
+    "downloadResume": "Download resume",
+    "contact": "Contact"
+  },
+  "about": {
+    "experience": "{years, plural, one {# year of experience} other {# years of experience}}",
+    "certifications": "Certifications",
+    "verify": "Verify {name}"
+  },
+  "skills": {
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "mobile-desktop": "Mobile/Desktop",
+    "cloud-devops": "Cloud/DevOps",
+    "data": "Data",
+    "ai": "AI",
+    "quality": "Quality"
+  },
+  "experience": {
+    "present": "Present",
+    "remote": "Remote",
+    "onSite": "On site",
+    "viewResume": "View resume",
+    "timeline": "Roles"
+  },
+  "approach": {
+    "architecture": "Architecture",
+    "quality": "Quality",
+    "methodology": "Methodology",
+    "security-accessibility": "Security and accessibility"
+  },
+  "resume": {
+    "summary": "Summary",
+    "experience": "Experience",
+    "skills": "Skills",
+    "download": "PDF, {language}, {size}",
+    "language": { "en": "English", "es": "Spanish" }
+  },
+  "github": {
+    "title": "Pinned repositories",
+    "open": "Open {name} on GitHub",
+    "stars": "{count, plural, one {{value} star} other {{value} stars}}"
+  },
+  "availability": {
+    "status": {
+      "open": "Open to work",
+      "selective": "Open to selected work",
+      "unavailable": "Not available for new work"
+    },
+    "remote": "Remote",
+    "notRemote": "Not remote",
+    "engagementTypes": "Engagement types",
+    "engagement": {
+      "full-time": "Full-time",
+      "contract": "Contract",
+      "collaboration": "Collaboration"
+    }
   }
 }

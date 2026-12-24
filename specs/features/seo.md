@@ -23,6 +23,7 @@ Search engines and link previews must show the right page in the right language.
 | `SE-06` | JSON-LD: `Person` and `WebSite` on Home, `BlogPosting` on posts, `CreativeWork` on projects, `BreadcrumbList` on inner pages.    |
 | `SE-07` | JSON-LD is escaped so that content cannot close the script element.                                                              |
 | `SE-08` | Confidential projects show nothing in metadata, images or JSON-LD that the page itself hides.                                    |
+| `SE-09` | `/favicon.ico` returns 200 with an image. A generic mark is acceptable until the author supplies the final icon.                 |
 
 ## Acceptance criteria
 
@@ -31,6 +32,8 @@ Search engines and link previews must show the right page in the right language.
 - **Preview.** Given a preview deployment, then `robots.txt` disallows `/`.
 - **Escaping.** Given a title with `</script>`, then the JSON-LD parses and the
   page has no extra script element.
+- **Favicon.** Given the site, when a browser requests `/favicon.ico`, then the
+  response is 200 and the body is an image.
 
 ## Edge cases
 
@@ -53,3 +56,4 @@ Paid search, analytics, search console setup.
 | `SE-03`                   | `e2e/seo.spec.ts`                                  | Planned |
 | `SE-04`, `SE-05`          | `src/shared/seo/sitemap.test.ts`, `robots.test.ts` | Planned |
 | `SE-06`, `SE-07`          | `src/shared/seo/json-ld.test.ts`                   | Planned |
+| `SE-09`                   | `e2e/favicon.spec.ts`                              | Covered |

@@ -35,5 +35,64 @@
     "title": "Portafolio",
     "status": "Este sitio está en desarrollo.",
     "sectionPending": "Esta sección está en desarrollo."
+  },
+  "hero": {
+    "viewProjects": "Ver proyectos",
+    "downloadResume": "Descargar currículum",
+    "contact": "Contacto"
+  },
+  "about": {
+    "experience": "{years, plural, one {# año de experiencia} other {# años de experiencia}}",
+    "certifications": "Certificaciones",
+    "verify": "Verificar {name}"
+  },
+  "skills": {
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "mobile-desktop": "Móvil/Escritorio",
+    "cloud-devops": "Cloud/DevOps",
+    "data": "Datos",
+    "ai": "IA",
+    "quality": "Calidad"
+  },
+  "experience": {
+    "present": "Actualidad",
+    "remote": "En remoto",
+    "onSite": "Presencial",
+    "viewResume": "Ver currículum",
+    "timeline": "Puestos"
+  },
+  "approach": {
+    "architecture": "Arquitectura",
+    "quality": "Calidad",
+    "methodology": "Metodología",
+    "security-accessibility": "Seguridad y accesibilidad"
+  },
+  "resume": {
+    "summary": "Resumen",
+    "experience": "Experiencia",
+    "skills": "Habilidades",
+    "download": "PDF, {language}, {size}",
+    "language": { "en": "inglés", "es": "español" }
+  },
+  "github": {
+    "title": "Repositorios destacados",
+    "open": "Abrir {name} en GitHub",
+    "stars": "{count, plural, one {{value} estrella} other {{value} estrellas}}"
+  },
+  "availability": {
+    "status": {
+      "open": "Disponible para trabajar",
+      "selective": "Disponible de forma selectiva",
+      "unavailable": "No disponible por ahora"
+    },
+    "remote": "En remoto",
+    "notRemote": "No es remoto",
+    "engagementTypes": "Tipos de colaboración",
+    "engagement": {
+      "full-time": "Tiempo completo",
+      "contract": "Contrato",
+      "collaboration": "Colaboración"
+    }
   }
 }

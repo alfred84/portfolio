@@ -42,7 +42,7 @@ reused. A removed requirement stays in the table marked `Removed`.
 | `SK`   | skills               | `AX`   | accessibility |
 | `EX`   | experience           | `PF`   | performance   |
 | `EA`   | engineering-approach | `SC`   | security      |
-| `PB`   | publishing           |        |               |
+| `PB`   | publishing           | `GH`   | github        |
 
 Architecture rules use `AR` and design-system rules use `DS`.
 

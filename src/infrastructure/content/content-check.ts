@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { APPROACH_TOPICS } from '@/domain/approach/approach';
 import type { ContentDocument } from '@/domain/content/content-document';
 import { isPlaceholder } from '@/domain/content/placeholder';
 import { DEFAULT_LOCALE, LOCALES, type Locale } from '@/domain/locale/locale';
@@ -13,6 +14,8 @@ export interface ContentCheckInput {
   /** Keys of the Spanish messages that the author has not approved yet. */
   readonly unreviewedMessages: readonly string[];
   readonly documents: readonly ContentDocument[];
+  /** Whether a repository path exists. Used to check approach evidence. */
+  readonly pathExists?: (path: string) => boolean;
 }
 
 export interface Finding {
@@ -151,6 +154,103 @@ function checkMessageReview(
   return [...stale, { severity: 'warning', file, message }];
 }
 
+const approachData = z.record(z.string(), z.unknown());
+const topicStatements = z.array(z.unknown());
+const evidenceStatement = z.object({
+  text: z.string(),
+  evidence: z.string().min(1),
+});
+
+const resumeFiles = z.object({
+  resume: z
+    .object({
+      en: z.object({ path: z.string() }).optional(),
+      es: z.object({ path: z.string() }).optional(),
+    })
+    .optional(),
+});
+
+function publicResumePath(href: string): string {
+  return href.startsWith('/') ? `public${href}` : `public/${href}`;
+}
+
+const pinnedDescriptions = z.object({
+  pinnedRepositories: z
+    .array(
+      z.object({
+        description: z.object({ es: z.string().optional() }).optional(),
+      }),
+    )
+    .optional(),
+});
+
+function checkPinnedDescriptions({ siteConfig }: ContentCheckInput): Finding[] {
+  const parsed = pinnedDescriptions.safeParse(siteConfig);
+  if (!parsed.success || !parsed.data.pinnedRepositories) return [];
+
+  return parsed.data.pinnedRepositories.flatMap((repository, index): Finding[] => {
+    if (repository.description?.es) return [];
+
+    return [
+      {
+        severity: 'error',
+        file: 'content/site.config.ts',
+        field: `pinnedRepositories.${index}.description.es`,
+        message: 'is missing, but the English description exists',
+      },
+    ];
+  });
+}
+
+function checkResumeFiles({ siteConfig, pathExists }: ContentCheckInput): Finding[] {
+  if (!pathExists) return [];
+  const parsed = resumeFiles.safeParse(siteConfig);
+  if (!parsed.success || !parsed.data.resume) return [];
+
+  return (['en', 'es'] as const).flatMap((locale): Finding[] => {
+    const file = parsed.data.resume?.[locale];
+    if (!file || pathExists(publicResumePath(file.path))) return [];
+
+    return [
+      {
+        severity: 'error',
+        file: 'content/site.config.ts',
+        field: `resume.${locale}.path`,
+        message: `names a missing file ${file.path}`,
+      },
+    ];
+  });
+}
+
+function checkEvidence({ documents, pathExists }: ContentCheckInput): Finding[] {
+  if (!pathExists) return [];
+
+  return documents.flatMap((document) => {
+    if (document.collection !== 'data' || document.slug !== 'approach') return [];
+    const data = approachData.safeParse(document.data);
+    if (!data.success) return [];
+
+    return APPROACH_TOPICS.flatMap((topic) => {
+      const statements = topicStatements.safeParse(data.data[topic]);
+      if (!statements.success) return [];
+
+      return statements.data.flatMap((item, index): Finding[] => {
+        const statement = evidenceStatement.safeParse(item);
+        if (!statement.success || pathExists(statement.data.evidence)) return [];
+
+        return [
+          {
+            severity: 'error',
+            file: document.file,
+            field: `${topic}.${index}.evidence`,
+            message: `${statement.data.text} names a missing evidence path`,
+          },
+        ];
+      });
+    });
+  });
+}
+
 /**
  * Compares the languages and finds unfinished text.
  *
@@ -190,6 +290,9 @@ export function checkContent(
       return placeholders(document.file, texts, documentBlocks(document));
     }),
 
+    ...checkEvidence(input),
+    ...checkPinnedDescriptions(input),
+    ...checkResumeFiles(input),
     ...checkMessageReview(input, blocks('es')),
     ...documents
       .filter((document) => hasFlag(document, 'needsReview'))

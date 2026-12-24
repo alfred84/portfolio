@@ -160,6 +160,22 @@
     outline-offset: 2px;
   }
 
+  @media print {
+    header,
+    footer {
+      display: none !important;
+    }
+
+    :root,
+    [data-theme],
+    html,
+    body {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      color-scheme: light;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,

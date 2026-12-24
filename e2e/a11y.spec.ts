@@ -6,6 +6,8 @@ const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const PAGES = [
   { path: '/en', lang: 'en' },
   { path: '/es', lang: 'es' },
+  { path: '/en/resume', lang: 'en' },
+  { path: '/es/resume', lang: 'es' },
   { path: '/en/unknown', lang: 'en' },
   { path: '/es/unknown', lang: 'es' },
 ] as const;

@@ -1,0 +1,9 @@
+{
+  "frontend": [
+    {
+      "name": "TODO(me): habilidad de frontend",
+      "context": "TODO(me): dónde se usó esta habilidad"
+    }
+  ],
+  "needsReview": true
+}

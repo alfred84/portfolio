@@ -1,0 +1,44 @@
+import { useTranslations } from 'next-intl';
+import { isPlaceholder } from '@/domain/content/placeholder';
+import { SKILL_CATEGORIES, type Skills as SkillGroups } from '@/domain/skill/skill';
+import { Badge } from '@/shared/ui/badge';
+import { Heading } from '@/shared/ui/heading';
+
+interface SkillsProps {
+  readonly skills: SkillGroups;
+}
+
+export function Skills({ skills }: SkillsProps) {
+  const t = useTranslations('skills');
+
+  return (
+    <div className="space-y-8">
+      {SKILL_CATEGORIES.flatMap((category) => {
+        const items = skills[category] ?? [];
+        if (items.length === 0) return [];
+
+        return [
+          <section key={category}>
+            <Heading level={3}>{t(category)}</Heading>
+            <ul className="mt-4 space-y-3">
+              {items.map((skill) => (
+                <li key={skill.name}>
+                  {isPlaceholder(skill.name) ? <Badge>{skill.name}</Badge> : <p>{skill.name}</p>}
+                  {skill.context ? (
+                    <p className="text-fg-muted">
+                      {isPlaceholder(skill.context) ? (
+                        <Badge>{skill.context}</Badge>
+                      ) : (
+                        skill.context
+                      )}
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>,
+        ];
+      })}
+    </div>
+  );
+}

@@ -1,0 +1,21 @@
+{
+  "architecture": [
+    { "text": "TODO(me): first architecture statement" },
+    { "text": "TODO(me): second architecture statement" }
+  ],
+  "quality": [
+    { "text": "TODO(me): first quality statement" },
+    { "text": "TODO(me): second quality statement" }
+  ],
+  "methodology": [
+    {
+      "text": "TODO(me): how the AI-assisted workflow works, with human review",
+      "evidence": "docs/ai-usage-log.md"
+    },
+    { "text": "TODO(me): second methodology statement" }
+  ],
+  "security-accessibility": [
+    { "text": "TODO(me): first security and accessibility statement" },
+    { "text": "TODO(me): second security and accessibility statement" }
+  ]
+}

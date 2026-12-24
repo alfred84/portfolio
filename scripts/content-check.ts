@@ -4,7 +4,9 @@
  *   npm run content:check                              development and CI
  *   CHECK_PLACEHOLDERS=strict npm run content:check    before a production release
  */
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { z } from 'zod';
 import { parseContent } from '@/domain/content/parse-content';
 import { LOCALES } from '@/domain/locale/locale';
@@ -38,6 +40,7 @@ const findings = checkContent(
     messages: { en: await readJson('messages/en.json'), es: await readJson('messages/es.json') },
     unreviewedMessages: parseContent(z.array(z.string()), await readJson(reviewFile), reviewFile),
     documents: documents.flat(),
+    pathExists: (relative) => existsSync(path.join(process.cwd(), relative)),
   },
   { strict },
 );

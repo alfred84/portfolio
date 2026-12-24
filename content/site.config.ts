@@ -21,4 +21,16 @@ export const siteConfig: SiteConfig = {
     timeZone: 'America/New_York',
     engagementTypes: ['full-time', 'contract', 'collaboration'],
   },
+
+  pinnedRepositories: [
+    {
+      name: 'TODO(me): repository name',
+      url: 'TODO(me): repository URL',
+      tech: ['TODO(me): technology'],
+      description: {
+        en: 'TODO(me): what this repository does',
+        es: 'TODO(me): qué hace este repositorio',
+      },
+    },
+  ],
 };

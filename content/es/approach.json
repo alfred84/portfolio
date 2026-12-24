@@ -1,0 +1,22 @@
+{
+  "architecture": [
+    { "text": "TODO(me): primera afirmación de arquitectura" },
+    { "text": "TODO(me): segunda afirmación de arquitectura" }
+  ],
+  "quality": [
+    { "text": "TODO(me): primera afirmación de calidad" },
+    { "text": "TODO(me): segunda afirmación de calidad" }
+  ],
+  "methodology": [
+    {
+      "text": "TODO(me): cómo funciona el flujo asistido por IA, con revisión humana",
+      "evidence": "docs/ai-usage-log.md"
+    },
+    { "text": "TODO(me): segunda afirmación de metodología" }
+  ],
+  "security-accessibility": [
+    { "text": "TODO(me): primera afirmación de seguridad y accesibilidad" },
+    { "text": "TODO(me): segunda afirmación de seguridad y accesibilidad" }
+  ],
+  "needsReview": true
+}

@@ -1,0 +1,17 @@
+{
+  "roles": [
+    {
+      "title": "TODO(me): título del puesto actual",
+      "confidential": false,
+      "company": "TODO(me): nombre de la empresa, o marcar el puesto como confidencial",
+      "start": "TODO(me): mes de inicio como YYYY-MM",
+      "end": null,
+      "remote": true,
+      "highlights": [
+        "TODO(me): primer impacto de este puesto",
+        "TODO(me): segundo impacto de este puesto"
+      ]
+    }
+  ],
+  "needsReview": true
+}
