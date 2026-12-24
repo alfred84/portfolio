@@ -135,3 +135,17 @@ Time, stored as `America/New_York`.
 and LinkedIn, so the number was not written into the repository.
 
 **Author review:** `TODO(me)`
+
+## 2026-12-24: Generic favicon
+
+**Asked:** evaluate a generic favicon and leave the final mark for later.
+
+**Produced:** `SE-09`, a failing end-to-end test, and a temporary `AS` icon in
+`public/favicon.ico` on `feat/favicon`. The replacement is on the README roadmap.
+
+**Corrected by the assistant during the work:** putting the icon in `src/app`
+made local typecheck fail while `next dev` was running, because the generated
+route types imported unused handler symbols. Serving `public/favicon.ico`
+avoids that and still answers `/favicon.ico`.
+
+**Author review:** `TODO(me)`
