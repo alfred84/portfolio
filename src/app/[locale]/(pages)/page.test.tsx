@@ -41,6 +41,20 @@ vi.mock('@/composition/content', () => ({
       certifications: [],
     }),
   skills: () => Promise.resolve({ frontend: [{ name: 'TypeScript' }] }),
+  experience: () =>
+    Promise.resolve({
+      roles: [
+        {
+          title: 'Staff engineer',
+          confidential: false,
+          company: 'Public Co',
+          start: '2024-03',
+          end: null,
+          remote: true,
+          highlights: ['Led the rewrite.', 'Cut the release cycle.'],
+        },
+      ],
+    }),
 }));
 
 describe('HomePage', () => {

@@ -82,6 +82,40 @@ describe('experienceSchema', () => {
     ).toEqual([]);
   });
 
+  it('EX-04: a confidential role needs a neutral description', () => {
+    expect(
+      problemsOf({
+        roles: [
+          {
+            title: current.title,
+            confidential: true,
+            start: current.start,
+            end: current.end,
+            remote: current.remote,
+            highlights: current.highlights,
+          },
+        ],
+      }),
+    ).toEqual(['roles.0.description']);
+  });
+
+  it('EX-02: a public role needs a company name', () => {
+    expect(
+      problemsOf({
+        roles: [
+          {
+            title: current.title,
+            confidential: false,
+            start: current.start,
+            end: current.end,
+            remote: current.remote,
+            highlights: current.highlights,
+          },
+        ],
+      }),
+    ).toEqual(['roles.0.company']);
+  });
+
   it('rejects an end date before the start date', () => {
     expect(problemsOf({ roles: [{ ...recent, start: '2024-02', end: '2021-01' }] })).toEqual([
       'roles.0.end',

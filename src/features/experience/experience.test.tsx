@@ -62,9 +62,9 @@ describe('Experience', () => {
   it('EX-01: renders roles as an ordered list, current first', () => {
     renderWithIntl(<Experience roles={[past, current]} />);
 
-    const items = screen.getAllByRole('listitem');
-    expect(items[0]).toHaveTextContent('Staff engineer');
-    expect(items[1]).toHaveTextContent('Senior engineer');
+    expect(
+      screen.getAllByRole('heading', { level: 3 }).map(({ textContent }) => textContent),
+    ).toEqual(['Staff engineer', 'Senior engineer']);
   });
 
   it('EX-06: months and Present follow the locale', () => {

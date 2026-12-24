@@ -55,6 +55,13 @@
     "ai": "AI",
     "quality": "Quality"
   },
+  "experience": {
+    "present": "Present",
+    "remote": "Remote",
+    "onSite": "On site",
+    "viewResume": "View resume",
+    "timeline": "Roles"
+  },
   "availability": {
     "status": {
       "open": "Open to work",

@@ -1,0 +1,13 @@
+{
+  "roles": [
+    {
+      "title": "TODO(me): current role title",
+      "confidential": false,
+      "company": "TODO(me): company name, or mark the role confidential",
+      "start": "TODO(me): start month as YYYY-MM",
+      "end": null,
+      "remote": true,
+      "highlights": ["TODO(me): first impact of this role", "TODO(me): second impact of this role"]
+    }
+  ]
+}

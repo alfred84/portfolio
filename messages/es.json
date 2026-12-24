@@ -55,6 +55,13 @@
     "ai": "IA",
     "quality": "Calidad"
   },
+  "experience": {
+    "present": "Actualidad",
+    "remote": "En remoto",
+    "onSite": "Presencial",
+    "viewResume": "Ver currículum",
+    "timeline": "Puestos"
+  },
   "availability": {
     "status": {
       "open": "Disponible para trabajar",

@@ -45,5 +45,5 @@ Expandable roles, company logos.
 
 | Requirement               | Test                                          | Status  |
 | ------------------------- | --------------------------------------------- | ------- |
-| `EX-01`, `EX-03`, `EX-04` | `src/domain/experience/experience.test.ts`    | Planned |
-| `EX-02`, `EX-05`, `EX-06` | `src/features/experience/experience.test.tsx` | Planned |
+| `EX-01`, `EX-03`, `EX-04` | `src/domain/experience/experience.test.ts`    | Covered |
+| `EX-02`, `EX-05`, `EX-06` | `src/features/experience/experience.test.tsx` | Covered |

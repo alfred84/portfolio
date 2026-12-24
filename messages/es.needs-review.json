@@ -48,5 +48,10 @@
   "skills.cloud-devops",
   "skills.data",
   "skills.ai",
-  "skills.quality"
+  "skills.quality",
+  "experience.present",
+  "experience.remote",
+  "experience.onSite",
+  "experience.viewResume",
+  "experience.timeline"
 ]

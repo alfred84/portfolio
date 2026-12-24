@@ -1,5 +1,6 @@
 import 'server-only';
 import path from 'node:path';
+import { loadExperience } from '@/application/experience/load-experience';
 import { loadProfile } from '@/application/profile/load-profile';
 import { loadSkills } from '@/application/skill/load-skills';
 import type { Locale } from '@/domain/locale/locale';
@@ -13,4 +14,8 @@ export function profile(locale: Locale) {
 
 export function skills(locale: Locale) {
   return loadSkills(repository, locale);
+}
+
+export function experience(locale: Locale) {
+  return loadExperience(repository, locale);
 }
