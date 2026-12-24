@@ -103,7 +103,8 @@
     "previous": "Anterior: {title}",
     "next": "Siguiente: {title}",
     "contact": "Contacto",
-    "neighbors": "Navegación de proyectos"
+    "neighbors": "Navegación de proyectos",
+    "contents": "Contenido"
   },
   "availability": {
     "status": {

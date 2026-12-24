@@ -184,7 +184,10 @@ describe('CaseStudy', () => {
     const contents = screen.getByRole('navigation', { name: 'Contents' });
     expect(contents).toBeVisible();
     expect(screen.queryByRole('link', { name: 'Challenge' })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Solution' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Solution' })).toHaveAttribute(
+      'href',
+      expect.stringContaining('#solution'),
+    );
   });
 
   it('PB-03: labels a draft', () => {

@@ -47,7 +47,7 @@ afterEach(() => {
 function renderToc() {
   return renderWithIntl(
     <>
-      <TableOfContents items={ITEMS} />
+      <TableOfContents items={ITEMS} label="Contents" />
       {ITEMS.map((item) => (
         <section key={item.id} id={item.id} aria-label={item.label} />
       ))}
@@ -105,7 +105,8 @@ describe('TableOfContents', () => {
   it('FP-06: collapses behind a disclosure for small screens', () => {
     renderToc();
 
-    expect(screen.getByRole('button', { name: 'Contents' })).toBeVisible();
+    expect(screen.getByRole('checkbox', { name: 'Contents' })).toBeInTheDocument();
+    expect(screen.getByText('Contents')).toBeVisible();
     expect(screen.getByRole('navigation', { name: 'Contents' }).className).toMatch(/sticky/);
   });
 
