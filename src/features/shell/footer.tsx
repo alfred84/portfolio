@@ -5,12 +5,12 @@ import type { SiteConfig } from '@/domain/site/site-config';
 import { Badge } from '@/shared/ui/badge';
 import { Container } from '@/shared/ui/container';
 import { Link } from '@/shared/ui/link';
+import { Preferences } from './preferences';
 import { SectionLinks } from './section-links';
 
 interface FooterProps {
   readonly name: string;
   readonly links: SiteConfig['links'];
-  /** Languages the visitor can choose. With one, there is no switcher. */
   readonly locales: readonly Locale[];
 }
 
@@ -30,7 +30,7 @@ function ProfileLink({ value, href = value, children }: ProfileLinkProps) {
   );
 }
 
-export function Footer({ name, links }: FooterProps) {
+export function Footer({ name, links, locales }: FooterProps) {
   const t = useTranslations('shell');
 
   return (
@@ -47,19 +47,22 @@ export function Footer({ name, links }: FooterProps) {
             })}
           </p>
         </div>
-        <ul className="flex flex-wrap items-start gap-x-5 gap-y-2">
-          <li>
-            <ProfileLink value={links.github}>GitHub</ProfileLink>
-          </li>
-          <li>
-            <ProfileLink value={links.linkedin}>LinkedIn</ProfileLink>
-          </li>
-          <li>
-            <ProfileLink value={links.email} href={`mailto:${links.email}`}>
-              {t('email')}
-            </ProfileLink>
-          </li>
-        </ul>
+        <div className="space-y-4">
+          <ul className="flex flex-wrap items-start gap-x-5 gap-y-2">
+            <li>
+              <ProfileLink value={links.github}>GitHub</ProfileLink>
+            </li>
+            <li>
+              <ProfileLink value={links.linkedin}>LinkedIn</ProfileLink>
+            </li>
+            <li>
+              <ProfileLink value={links.email} href={`mailto:${links.email}`}>
+                {t('email')}
+              </ProfileLink>
+            </li>
+          </ul>
+          <Preferences locales={locales} />
+        </div>
       </Container>
     </footer>
   );

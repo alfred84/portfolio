@@ -9,6 +9,7 @@
     "footerNavigation": "Footer",
     "menu": "Menu",
     "closeMenu": "Close menu",
+    "theme": { "label": "Theme", "system": "System", "light": "Light", "dark": "Dark" },
     "email": "Email",
     "builtWith": "Built with Next.js, TypeScript and Tailwind CSS. See the <source>source code</source>.",
     "sections": {

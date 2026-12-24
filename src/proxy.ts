@@ -1,12 +1,11 @@
 import createMiddleware from 'next-intl/middleware';
 import { locales } from '@/composition/site';
-import { DEFAULT_LOCALE } from '@/domain/locale/locale';
+import { routing } from '@/shared/i18n/routing';
 
 /** Redirects `/` to the saved language, then the browser language, then English. */
 export default createMiddleware({
+  ...routing,
   locales,
-  defaultLocale: DEFAULT_LOCALE,
-  localePrefix: 'always',
   // Pages add their own `hreflang`, and only for languages that are active.
   alternateLinks: false,
 });

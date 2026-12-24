@@ -3,15 +3,16 @@ import type { Locale } from '@/domain/locale/locale';
 import { Container } from '@/shared/ui/container';
 import { Link } from '@/shared/ui/link';
 import { MobileMenu } from './mobile-menu';
+import { Preferences } from './preferences';
 import { SectionLinks } from './section-links';
 
 interface HeaderProps {
   readonly name: string;
-  /** Languages the visitor can choose. With one, there is no switcher. */
   readonly locales: readonly Locale[];
 }
 
-export function Header({ name }: HeaderProps) {
+/** Without JavaScript the menu cannot open, so the full navigation is always visible. */
+export function Header({ name, locales }: HeaderProps) {
   const t = useTranslations('shell');
 
   return (
@@ -20,14 +21,21 @@ export function Header({ name }: HeaderProps) {
         <Link href="/" variant="plain" className="font-semibold">
           {name}
         </Link>
-        <nav aria-label={t('mainNavigation')} className="hidden md:block noscript:block">
-          <SectionLinks className="flex flex-wrap gap-x-5 text-small" />
-        </nav>
-        <div className="md:hidden noscript:hidden">
+        <div className="hidden items-center gap-5 lg:flex noscript:flex noscript:flex-wrap">
+          <nav aria-label={t('mainNavigation')}>
+            <SectionLinks className="flex flex-wrap gap-x-5 text-small" />
+          </nav>
+          <Preferences locales={locales} />
+        </div>
+        <div className="lg:hidden noscript:hidden">
           <MobileMenu label={t('menu')} closeLabel={t('closeMenu')}>
             <nav aria-label={t('mainNavigation')}>
               <SectionLinks className="[&_a]:min-h-11 [&_a]:w-full" />
             </nav>
+            <Preferences
+              locales={locales}
+              className="mt-4 justify-between border-t border-border pt-4"
+            />
           </MobileMenu>
         </div>
       </Container>

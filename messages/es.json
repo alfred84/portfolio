@@ -9,6 +9,7 @@
     "footerNavigation": "Pie de página",
     "menu": "Menú",
     "closeMenu": "Cerrar menú",
+    "theme": { "label": "Tema", "system": "Sistema", "light": "Claro", "dark": "Oscuro" },
     "email": "Correo electrónico",
     "builtWith": "Hecho con Next.js, TypeScript y Tailwind CSS. Consulta el <source>código fuente</source>.",
     "sections": {
