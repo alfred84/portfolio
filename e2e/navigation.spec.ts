@@ -20,6 +20,17 @@ test('SH-02: a section link works from any page', async ({ page }) => {
   await expect(page.getByRole('region', { name: 'Projects' })).toBeInViewport();
 });
 
+test('SH-10: an unknown page keeps the shell, in the language of the address', async ({ page }) => {
+  const response = await page.goto('/es/unknown');
+
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole('banner')).toBeVisible();
+  await expect(page.getByRole('contentinfo')).toBeVisible();
+  await expect(
+    page.getByRole('main').getByRole('heading', { level: 1, name: 'Página no encontrada' }),
+  ).toBeVisible();
+});
+
 test('SH-09: the sticky header does not cover the heading of a section', async ({ page }) => {
   await page.goto('/en#skills');
 
