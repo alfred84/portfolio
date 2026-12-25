@@ -26,7 +26,7 @@ export function ProjectCard({ project, headingLevel = 3 }: ProjectCardProps) {
   const result = project.results[0];
 
   return (
-    <Card as="article" className="relative space-y-3">
+    <Card as="article" className="card-lift relative space-y-3">
       {project.draft ? <Badge tone="accent">{t('draft')}</Badge> : null}
       <Heading level={headingLevel}>
         <Link
