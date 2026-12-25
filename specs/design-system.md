@@ -61,17 +61,34 @@ The author reviewed `/design` on 24 December 2026 and approved the palette and
 the primitives as proposed. The page is a tool, so it is in English only and
 outside the locale routes.
 
+## Motion
+
+Motion is CSS only. First-load JavaScript does not include an animation library.
+A project card that leads to a case study lifts with `transform` on hover and on
+keyboard focus. Nothing fades in from hidden HTML. Under reduced motion the card
+does not move and the page does not smooth-scroll.
+
+## Acceptance criteria
+
+- **Card.** Given a project card, when the pointer hovers it, then it moves with
+  `transform` only and the motion ends within 300 ms.
+- **Visible.** Given JavaScript is off, then every heading and paragraph in
+  `main` is fully opaque.
+- **Reduced motion.** Given `prefers-reduced-motion: reduce`, then hovering a
+  project card does not move it.
+
 ## Traceability
 
-| Requirement                        | Test                                                  | Status  |
-| ---------------------------------- | ----------------------------------------------------- | ------- |
-| `DS-01`                            | `src/shared/ui/tokens.test.ts`, `e2e/a11y.spec.ts`    | Covered |
-| `DS-02`                            | `src/shared/ui/tokens.test.ts`                        | Covered |
-| `DS-03`                            | `src/shared/ui/heading.test.tsx`                      | Covered |
-| `DS-04`                            | `src/shared/ui/link.test.tsx`                         | Covered |
-| `DS-05`, `DS-06`, `DS-10`, `DS-11` | `e2e/design-system.spec.ts`                           | Planned |
-| `DS-07`                            | `src/shared/ui/icon.test.tsx`                         | Covered |
-| `DS-08`                            | `src/shared/ui/placeholder.test.tsx`                  | Covered |
-| `DS-09`                            | `e2e/theme.spec.ts`                                   | Covered |
-| `DS-12`                            | `src/features/design-preview/design-preview.test.tsx` | Covered |
-| `DS-13`                            | `e2e/design-system.spec.ts`                           | Covered |
+| Requirement      | Test                                                  | Status  |
+| ---------------- | ----------------------------------------------------- | ------- |
+| `DS-01`          | `src/shared/ui/tokens.test.ts`, `e2e/a11y.spec.ts`    | Covered |
+| `DS-02`          | `src/shared/ui/tokens.test.ts`                        | Covered |
+| `DS-03`          | `src/shared/ui/heading.test.tsx`                      | Covered |
+| `DS-04`          | `src/shared/ui/link.test.tsx`                         | Covered |
+| `DS-05`, `DS-06` | `e2e/design-system.spec.ts`                           | Planned |
+| `DS-10`, `DS-11` | `e2e/design-system.spec.ts`                           | Covered |
+| `DS-07`          | `src/shared/ui/icon.test.tsx`                         | Covered |
+| `DS-08`          | `src/shared/ui/placeholder.test.tsx`                  | Covered |
+| `DS-09`          | `e2e/theme.spec.ts`                                   | Covered |
+| `DS-12`          | `src/features/design-preview/design-preview.test.tsx` | Covered |
+| `DS-13`          | `e2e/design-system.spec.ts`                           | Covered |

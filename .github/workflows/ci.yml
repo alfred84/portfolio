@@ -28,6 +28,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run content:check
+      - run: npm run content:check -- --strict
       - run: npm run test:coverage
 
   e2e:

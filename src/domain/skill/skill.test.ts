@@ -26,4 +26,12 @@ describe('skillsSchema', () => {
   it('SK-02: accepts a marked placeholder as the skill name', () => {
     expect(problemsOf({ frontend: [{ name: 'TODO(me): frontend skill' }] })).toEqual([]);
   });
+
+  it('SK-04: accepts project slugs on a skill', () => {
+    expect(
+      problemsOf({
+        frontend: [{ name: 'TypeScript', projects: ['offline-notes'] }],
+      }),
+    ).toEqual([]);
+  });
 });

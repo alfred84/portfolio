@@ -14,6 +14,7 @@ export const SKILL_CATEGORIES = [
 const skillSchema = z.strictObject({
   name: orPlaceholder(z.string().min(1)),
   context: orPlaceholder(z.string().min(1).max(100)).optional(),
+  projects: z.array(orPlaceholder(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/))).optional(),
 });
 
 const category = z.array(skillSchema);

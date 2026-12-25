@@ -145,6 +145,24 @@
   }
 }
 
+/* Transform, not Tailwind translate: Tailwind 4 writes the `translate` property,
+   and DS-10 allows motion only on opacity and transform. */
+.card-lift {
+  transition: transform 200ms;
+}
+
+.card-lift:hover,
+.card-lift:focus-within {
+  transform: translateY(-0.125rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-lift:hover,
+  .card-lift:focus-within {
+    transform: none;
+  }
+}
+
 @layer base {
   /* Keeps anchors and focused elements clear of the sticky header. */
   html {

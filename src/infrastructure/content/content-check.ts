@@ -222,6 +222,46 @@ function checkResumeFiles({ siteConfig, pathExists }: ContentCheckInput): Findin
   });
 }
 
+function checkSkillProjects({ documents }: ContentCheckInput): Finding[] {
+  return documents.flatMap((document) => {
+    if (document.collection !== 'data' || document.slug !== 'skills') return [];
+
+    const slugs = new Set(
+      documents
+        .filter((item) => item.collection === 'projects' && item.locale === document.locale)
+        .map((item) => item.slug),
+    );
+    const groups =
+      typeof document.data === 'object' && document.data !== null
+        ? Object.values(document.data as Record<string, unknown>)
+        : [];
+
+    return groups.flatMap((group, groupIndex) => {
+      if (!Array.isArray(group)) return [];
+
+      return group.flatMap((skill, skillIndex): Finding[] => {
+        if (typeof skill !== 'object' || skill === null || !('projects' in skill)) return [];
+        const projects = (skill as { projects?: unknown; name?: unknown }).projects;
+        const name = (skill as { name?: unknown }).name;
+        if (!Array.isArray(projects) || typeof name !== 'string') return [];
+
+        return projects.flatMap((slug, projectIndex): Finding[] => {
+          if (typeof slug !== 'string' || slugs.has(slug)) return [];
+
+          return [
+            {
+              severity: 'error',
+              file: document.file,
+              field: `${groupIndex}.${skillIndex}.projects.${projectIndex}`,
+              message: `${name} references an unknown project ${slug}`,
+            },
+          ];
+        });
+      });
+    });
+  });
+}
+
 function checkEvidence({ documents, pathExists }: ContentCheckInput): Finding[] {
   if (!pathExists) return [];
 
@@ -290,6 +330,7 @@ export function checkContent(
       return placeholders(document.file, texts, documentBlocks(document));
     }),
 
+    ...checkSkillProjects(input),
     ...checkEvidence(input),
     ...checkPinnedDescriptions(input),
     ...checkResumeFiles(input),

@@ -1,11 +1,13 @@
 import { useTranslations } from 'next-intl';
+import type { LinkedSkills } from '@/application/skill/link-skill-projects';
 import { isPlaceholder } from '@/domain/content/placeholder';
 import { SKILL_CATEGORIES, type Skills as SkillGroups } from '@/domain/skill/skill';
 import { Badge } from '@/shared/ui/badge';
 import { Heading } from '@/shared/ui/heading';
+import { Link } from '@/shared/ui/link';
 
 interface SkillsProps {
-  readonly skills: SkillGroups;
+  readonly skills: SkillGroups | LinkedSkills;
 }
 
 export function Skills({ skills }: SkillsProps) {
@@ -32,6 +34,19 @@ export function Skills({ skills }: SkillsProps) {
                         skill.context
                       )}
                     </p>
+                  ) : null}
+                  {skill.projects && skill.projects.length > 0 ? (
+                    <ul className="mt-2 flex flex-wrap gap-3">
+                      {skill.projects.slice(0, 3).flatMap((project) =>
+                        typeof project === 'string'
+                          ? []
+                          : [
+                              <li key={project.slug}>
+                                <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+                              </li>,
+                            ],
+                      )}
+                    </ul>
                   ) : null}
                 </li>
               ))}

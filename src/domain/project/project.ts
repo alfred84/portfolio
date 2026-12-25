@@ -30,6 +30,8 @@ const diagramSchema = z.union([
   }),
   z.strictObject({
     mermaid: text,
+    alt: text,
+    description: text,
   }),
 ]);
 

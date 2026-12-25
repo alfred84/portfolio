@@ -8,6 +8,10 @@ const PAGES = [
   { path: '/es', lang: 'es' },
   { path: '/en/resume', lang: 'en' },
   { path: '/es/resume', lang: 'es' },
+  { path: '/en/projects', lang: 'en' },
+  { path: '/es/projects', lang: 'es' },
+  { path: '/en/projects/offline-first-desktop-management-system', lang: 'en' },
+  { path: '/es/projects/offline-first-desktop-management-system', lang: 'es' },
   { path: '/en/unknown', lang: 'en' },
   { path: '/es/unknown', lang: 'es' },
 ] as const;

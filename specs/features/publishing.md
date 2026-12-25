@@ -65,9 +65,14 @@ Scheduled publishing, private preview links.
 | Requirement               | Test                                                                 | Status  |
 | ------------------------- | -------------------------------------------------------------------- | ------- |
 | `PB-01`, `PB-02`, `PB-08` | `src/domain/publishing/visibility.test.ts`, `e2e/publishing.spec.ts` | Planned |
+| `PB-08`                   | `src/application/skill/link-skill-projects.test.ts`                  | Covered |
 | `PB-02`                   | `src/application/projects/list-projects.test.ts`                     | Covered |
+| `PB-02`                   | `src/application/projects/load-project.test.ts`                      | Covered |
+| `PB-02`                   | `e2e/production/projects.spec.ts`                                    | Covered |
 | `PB-03`                   | `src/application/projects/list-projects.test.ts`                     | Covered |
+| `PB-03`                   | `src/application/projects/load-project.test.ts`                      | Covered |
+| `PB-03`                   | `e2e/projects.spec.ts`                                               | Covered |
 | `PB-03`                   | `e2e/publishing.spec.ts`                                             | Planned |
 | `PB-04`                   | `src/shared/config/deploy-env.test.ts`                               | Covered |
 | `PB-05`, `PB-06`, `PB-07` | `src/infrastructure/content/content-check.test.ts`                   | Covered |
-| `PB-09`                   | Deployment configuration, checked in review                          | Planned |
+| `PB-09`                   | `.github/workflows/ci.yml`, `scripts/prebuild.ts`                    | Covered |

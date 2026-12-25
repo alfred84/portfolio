@@ -337,6 +337,31 @@ describe('checkContent', () => {
       ]);
     });
 
+    it('SK-05: names a skill that references an unknown project', () => {
+      const skills = (locale: Locale): ContentDocument => ({
+        collection: 'data',
+        locale,
+        slug: 'skills',
+        file: `content/${locale}/skills.json`,
+        data: { frontend: [{ name: 'TypeScript', projects: ['unknown-notes'] }] },
+        body: '',
+      });
+
+      const findings = check({
+        ...complete,
+        documents: [...complete.documents, skills('en'), skills('es')],
+      });
+
+      expect(
+        findings.some(
+          (finding) =>
+            finding.severity === 'error' &&
+            finding.file === 'content/en/skills.json' &&
+            finding.message.includes('TypeScript'),
+        ),
+      ).toBe(true);
+    });
+
     it('IN-15: reports a listed key that no longer exists', () => {
       expect(checkStrict({ ...complete, unreviewedMessages: ['nav.old'] })).toEqual([
         expect.objectContaining({

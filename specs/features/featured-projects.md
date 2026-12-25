@@ -18,24 +18,24 @@ taken and the outcome, first as a card and then as a full case study.
 One MDX file per project and locale: `content/<locale>/projects/<slug>.mdx`.
 Frontmatter holds the structured fields. The body holds the long sections.
 
-| Field             | Type                                                        | Required |
-| ----------------- | ----------------------------------------------------------- | -------- |
-| `slug`            | kebab-case, equal to the file name                          | yes      |
-| `title`           | text, up to 80 characters                                   | yes      |
-| `period`          | start `YYYY-MM`, optional end                               | yes      |
-| `featured`        | boolean                                                     | yes      |
-| `order`           | positive integer, unique                                    | yes      |
-| `draft`           | boolean, see [publishing.md](publishing.md)                 | yes      |
-| `overview`        | text, up to 240 characters                                  | yes      |
-| `role`            | text                                                        | yes      |
-| `techStack`       | groups of `category` and `items`                            | yes      |
-| `keyFeatures`     | list, 1 to 8                                                | yes      |
-| `results`         | list of `statement` with optional `metric`                  | yes      |
-| `media`           | list of `src`, `alt`, `width`, `height`, optional `caption` | no       |
-| `diagram`         | `src`, `alt`, `description`, or Mermaid source              | no       |
-| `links`           | optional `repo`, `demo`                                     | no       |
-| `confidentiality` | `public`, `anonymized` or `nda`                             | yes      |
-| `needsReview`     | boolean                                                     | no       |
+| Field             | Type                                                                   | Required |
+| ----------------- | ---------------------------------------------------------------------- | -------- |
+| `slug`            | kebab-case, equal to the file name                                     | yes      |
+| `title`           | text, up to 80 characters                                              | yes      |
+| `period`          | start `YYYY-MM`, optional end                                          | yes      |
+| `featured`        | boolean                                                                | yes      |
+| `order`           | positive integer, unique                                               | yes      |
+| `draft`           | boolean, see [publishing.md](publishing.md)                            | yes      |
+| `overview`        | text, up to 240 characters                                             | yes      |
+| `role`            | text                                                                   | yes      |
+| `techStack`       | groups of `category` and `items`                                       | yes      |
+| `keyFeatures`     | list, 1 to 8                                                           | yes      |
+| `results`         | list of `statement` with optional `metric`                             | yes      |
+| `media`           | list of `src`, `alt`, `width`, `height`, optional `caption`            | no       |
+| `diagram`         | `src`, `alt`, `description`, or `mermaid` with `alt` and `description` | no       |
+| `links`           | optional `repo`, `demo`                                                | no       |
+| `confidentiality` | `public`, `anonymized` or `nda`                                        | yes      |
+| `needsReview`     | boolean                                                                | no       |
 
 Body sections: Challenge, Solution, Architecture.
 
@@ -106,8 +106,8 @@ Filtering, search, comments, view counters.
 | `FP-01`, `FP-11`                   | `src/domain/project/project.test.ts`               | Covered |
 | `FP-02`                            | `src/application/projects/list-projects.test.ts`   | Covered |
 | `FP-03`, `FP-04`, `FP-12`          | `src/features/projects/project-card.test.tsx`      | Covered |
-| `FP-05`, `FP-07`, `FP-10`, `FP-13` | `src/features/projects/case-study.test.tsx`        | Planned |
-| `FP-06`                            | `src/features/projects/table-of-contents.test.tsx` | Planned |
-| `FP-08`                            | `src/features/projects/project-media.test.tsx`     | Planned |
-| `FP-09`                            | `src/features/projects/diagram.test.tsx`           | Planned |
-| Journey and 404                    | `e2e/projects.spec.ts`                             | Planned |
+| `FP-05`, `FP-07`, `FP-10`, `FP-13` | `src/features/projects/case-study.test.tsx`        | Covered |
+| `FP-06`                            | `src/features/projects/table-of-contents.test.tsx` | Covered |
+| `FP-08`                            | `src/features/projects/project-media.test.tsx`     | Covered |
+| `FP-09`                            | `src/features/projects/diagram.test.tsx`           | Covered |
+| Journey and 404                    | `e2e/projects.spec.ts`                             | Covered |

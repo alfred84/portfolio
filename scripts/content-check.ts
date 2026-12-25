@@ -1,8 +1,8 @@
 /**
  * Compares the languages and reports unfinished content.
  *
- *   npm run content:check                              development and CI
- *   CHECK_PLACEHOLDERS=strict npm run content:check    before a production release
+ *   npm run content:check                              development
+ *   npm run content:check -- --strict                  CI and a production release
  */
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
@@ -24,7 +24,7 @@ async function readJson(file: string): Promise<unknown> {
 const format = ({ severity, file, field, message }: Finding) =>
   `${severity.padEnd(7)} ${file}${field ? ` > ${field}` : ''}: ${message}`;
 
-const strict = process.env.CHECK_PLACEHOLDERS === 'strict';
+const strict = process.env.CHECK_PLACEHOLDERS === 'strict' || process.argv.includes('--strict');
 const repository = createFileContentRepository(process.cwd());
 const siteConfig = parseContent(siteConfigSchema, source, 'content/site.config.ts');
 
