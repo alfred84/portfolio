@@ -33,7 +33,13 @@ export function createConfig(deployEnv: 'preview' | 'production') {
       // Tests always run against a production build, never the dev server.
       command: 'npm run build && npm run start',
       url: baseURL,
-      env: { PORT, NEXT_PUBLIC_SITE_URL: baseURL, DEPLOY_ENV: deployEnv },
+      env: {
+        PORT,
+        NEXT_PUBLIC_SITE_URL: baseURL,
+        DEPLOY_ENV: deployEnv,
+        // Production E2E still builds with draft fixtures, so it opts out of PB-09.
+        ...(isProduction ? { CHECK_PLACEHOLDERS: 'default' } : {}),
+      },
       reuseExistingServer: false,
       timeout: 180_000,
     },
